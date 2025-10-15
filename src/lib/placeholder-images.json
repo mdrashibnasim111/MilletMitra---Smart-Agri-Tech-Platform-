@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prod_001",
+      "description": "A bowl of pearl millet grains.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "pearl millet"
+    },
+    {
+      "id": "prod_002",
+      "description": "A pile of finger millet grains.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "finger millet"
+    },
+    {
+      "id": "prod_003",
+      "description": "Foxtail millet in a rustic setting.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "foxtail millet"
+    },
+    {
+      "id": "prod_004",
+      "description": "Sorghum grains in a sack.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "sorghum grains"
+    },
+    {
+      "id": "prod_005",
+      "description": "A close-up of kodo millet.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "kodo millet"
+    },
+    {
+      "id": "prod_006",
+      "description": "Barnyard millet in a wooden bowl.",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "barnyard millet"
+    },
+    {
+      "id": "prod_007",
+      "description": "A package of organic millet flour.",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "millet flour"
+    },
+    {
+      "id": "prod_008",
+      "description": "Ready-to-eat millet porridge.",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "millet porridge"
+    },
+    {
+      "id": "user_1",
+      "description": "Profile picture for a farmer.",
+      "imageUrl": "https://picsum.photos/seed/201/100/100",
+      "imageHint": "farmer portrait"
+    },
+    {
+      "id": "user_2",
+      "description": "Profile picture for a buyer.",
+      "imageUrl": "https://picsum.photos/seed/202/100/100",
+      "imageHint": "person shopping"
+    },
+    {
+      "id": "user_3",
+      "description": "Profile picture for a processor.",
+      "imageUrl": "https://picsum.photos/seed/203/100/100",
+      "imageHint": "factory worker"
+    },
+    {
+      "id": "hero_image",
+      "description": "A vibrant field of millet crops at sunset.",
+      "imageUrl": "https://picsum.photos/seed/301/1600/900",
+      "imageHint": "millet field"
+    }
+  ]
 }
