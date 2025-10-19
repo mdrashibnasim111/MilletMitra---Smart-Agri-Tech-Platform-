@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -8,8 +9,7 @@ import {
   Menu,
   ShoppingCart,
   UserCircle,
-  Wheat,
-  X,
+  Home,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -26,8 +26,8 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '../icons';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/#products', label: 'Products' },
+  { href: '/home', label: 'Home' },
+  { href: '/home#products', label: 'Products' },
   { href: '/dashboard', label: 'Dashboard' },
 ];
 

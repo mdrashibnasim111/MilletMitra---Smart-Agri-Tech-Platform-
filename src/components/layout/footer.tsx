@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Logo } from '../icons';
 
@@ -18,7 +19,7 @@ export function Footer() {
           <div>
             <h3 className="font-headline font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/#products" className="text-muted-foreground hover:text-foreground">Products</Link></li>
+              <li><Link href="/home#products" className="text-muted-foreground hover:text-foreground">Products</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-foreground">About Us</Link></li>
               <li><Link href="/login" className="text-muted-foreground hover:text-foreground">Login</Link></li>
               <li><Link href="/dashboard" className="text-muted-foreground hover:text-foreground">Dashboard</Link></li>

@@ -1,173 +1,168 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, HeartHandshake, Leaf, LineChart, ShoppingCart } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { products } from '@/lib/data';
-import { ProductCard } from '@/components/product-card';
+
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { ArrowRight, Check, Languages, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Logo, TractorIcon } from '@/components/icons';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Logo } from '@/components/icons';
 
-const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
+const languages = [
+  { id: 'en', name: 'English' },
+  { id: 'hi', name: 'हिंदी (Hindi)' },
+  { id: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
+  { id: 'mr', name: 'मराठी (Marathi)' },
+];
 
-export default function Home() {
+const roles = ['Farmer', 'FPO', 'Startup', 'Consumer'];
+
+export default function OnboardingPage() {
+  const [step, setStep] = useState(1);
+  const router = useRouter();
+
+  const handleNext = () => {
+    if (step < 3) {
+      setStep(step + 1);
+    } else {
+      router.push('/login');
+    }
+  };
+
+  const totalSteps = 3;
+  const progress = (step / totalSteps) * 100;
+
   return (
-    <div className="flex flex-col min-h-[100dvh]">
-      <section className="relative w-full pt-12 md:pt-24 lg:pt-32">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-            <div className="flex flex-col justify-center space-y-4">
-              <div className="space-y-4">
-                <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-accent to-primary">
-                  Connecting Millet Farmers to the Nation
-                </h1>
-                <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  Shree Anna Connect is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform.
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button asChild size="lg">
-                  <Link href="#products">
-                    Explore Products
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="secondary">
-                  <Link href="#">Join as a Farmer</Link>
-                </Button>
-              </div>
-            </div>
-            <div className="relative">
-              {heroImage &&
-                <Image
-                  src={heroImage.imageUrl}
-                  alt="Millet field"
-                  width={1600}
-                  height={900}
-                  className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full"
-                  data-ai-hint={heroImage.imageHint}
-                  priority
-                />
-              }
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
-            </div>
+    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)] py-12 px-4">
+      <Card className="w-full max-w-lg mx-auto">
+        <CardHeader>
+          <div className="flex justify-center mb-4">
+            <Logo className="h-12 w-12 text-primary" />
           </div>
-        </div>
-      </section>
+          <Progress value={progress} className="w-full h-2 mb-4" />
+        </CardHeader>
 
-      <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-5xl">Why Shree Anna Connect?</h2>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                We empower every link in the millet supply chain, from farm to fork, ensuring quality, transparency, and fair prices.
-              </p>
-            </div>
-          </div>
-          <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-3 mt-12">
-            <div className="grid gap-1 text-center p-6 rounded-lg">
-              <div className="mx-auto w-16 h-16 rounded-full bg-background flex items-center justify-center mb-4">
-                <Leaf className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold font-headline">Farm-to-Fork Traceability</h3>
-              <p className="text-sm text-muted-foreground">
-                Scan a QR code to know the journey of your food, ensuring quality and authenticity.
-              </p>
-            </div>
-            <div className="grid gap-1 text-center p-6 rounded-lg">
-              <div className="mx-auto w-16 h-16 rounded-full bg-background flex items-center justify-center mb-4">
-                <HeartHandshake className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold font-headline">Fair Prices for Farmers</h3>
-              <p className="text-sm text-muted-foreground">
-                By eliminating middlemen, we ensure farmers get the compensation they deserve for their hard work.
-              </p>
-            </div>
-            <div className="grid gap-1 text-center p-6 rounded-lg">
-              <div className="mx-auto w-16 h-16 rounded-full bg-background flex items-center justify-center mb-4">
-                <LineChart className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold font-headline">Promoting Millet Entrepreneurship</h3>
-              <p className="text-sm text-muted-foreground">
-                A dedicated platform for startups and processors to source raw materials and sell value-added products.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="products" className="w-full py-12 md:py-24 lg:py-32">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-5xl">Featured Products</h2>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Explore a wide range of raw and processed millet products directly from our trusted partners.
-              </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-12">
-            {products.slice(0, 4).map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Button size="lg" variant="outline">
-              <Link href="#">View All Products</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section id="join" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
-        <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
-          <div className="space-y-3">
-            <h2 className="text-3xl font-bold font-headline tracking-tighter md:text-4xl/tight">Join Our Growing Platform</h2>
-            <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Are you a farmer, a processor, or a buyer? We have a place for you.
-            </p>
-          </div>
-          <div className="mx-auto w-full max-w-4xl grid sm:grid-cols-3 gap-6 mt-8">
-            <Card className="text-left">
-              <CardHeader>
-                <TractorIcon className="w-10 h-10 text-primary mb-2" />
-                <CardTitle className="font-headline">Farmers & SHGs</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">List your produce, get fair pricing, and connect with a national market.</p>
-                <Button variant="link" className="px-0 mt-2">
-                  <Link href="#">Register as a Farmer <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </CardContent>
-            </Card>
-            <Card className="text-left">
-              <CardHeader>
-                <Logo className="w-10 h-10 text-primary mb-2" />
-                <CardTitle className="font-headline">Processors & Startups</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">Source certified raw materials and market your value-added products.</p>
-                <Button variant="link" className="px-0 mt-2">
-                  <Link href="#">Register as a Processor <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </CardContent>
-            </Card>
-            <Card className="text-left">
-              <CardHeader>
-                <ShoppingCart className="w-10 h-10 text-primary mb-2" />
-                <CardTitle className="font-headline">Buyers & Consumers</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">Buy authentic, healthy millet products directly from the source.</p>
-                <Button variant="link" className="px-0 mt-2">
-                  <Link href="/login">Start Shopping <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
+        {step === 1 && (
+          <WelcomeStep onNext={handleNext} />
+        )}
+        {step === 2 && (
+          <LanguageStep onNext={handleNext} />
+        )}
+        {step === 3 && (
+          <ProfileStep onNext={handleNext} />
+        )}
+      </Card>
     </div>
+  );
+}
+
+function WelcomeStep({ onNext }: { onNext: () => void }) {
+  return (
+    <>
+      <CardContent className="text-center">
+        <CardTitle className="text-3xl font-headline mb-2">Welcome to Shree Anna Connect</CardTitle>
+        <CardDescription className="text-lg text-muted-foreground">
+          Your digital gateway to the world of millets. Let's get you set up.
+        </CardDescription>
+      </CardContent>
+      <CardFooter>
+        <Button onClick={onNext} className="w-full" size="lg">
+          Get Started <ArrowRight className="ml-2 h-5 w-5" />
+        </Button>
+      </CardFooter>
+    </>
+  );
+}
+
+function LanguageStep({ onNext }: { onNext: () => void }) {
+  const [selectedLanguage, setSelectedLanguage] = useState('en');
+  return (
+    <>
+      <CardHeader>
+        <div className="flex items-center justify-center gap-2">
+            <Languages className="w-8 h-8 text-primary" />
+            <CardTitle className="text-2xl font-headline">Select Your Language</CardTitle>
+        </div>
+        <CardDescription className="text-center">Choose your preferred language for the platform.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <RadioGroup
+          value={selectedLanguage}
+          onValueChange={setSelectedLanguage}
+          className="grid grid-cols-2 gap-4"
+        >
+          {languages.map((lang) => (
+            <Label
+              key={lang.id}
+              htmlFor={lang.id}
+              className={`flex items-center justify-center gap-2 rounded-lg border p-4 cursor-pointer transition-colors hover:bg-accent hover:text-accent-foreground ${
+                selectedLanguage === lang.id ? 'bg-primary text-primary-foreground border-primary' : ''
+              }`}
+            >
+              <RadioGroupItem value={lang.id} id={lang.id} className="sr-only" />
+              <span>{lang.name}</span>
+            </Label>
+          ))}
+        </RadioGroup>
+      </CardContent>
+      <CardFooter>
+        <Button onClick={onNext} className="w-full">
+          Next <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      </CardFooter>
+    </>
+  );
+}
+
+function ProfileStep({ onNext }: { onNext: () => void }) {
+  return (
+    <>
+      <CardHeader>
+         <div className="flex items-center justify-center gap-2">
+            <UserPlus className="w-8 h-8 text-primary" />
+            <CardTitle className="text-2xl font-headline">Complete Your Profile</CardTitle>
+        </div>
+        <CardDescription className="text-center">
+          Tell us a bit about yourself to personalize your experience.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <div className="grid gap-2">
+          <Label htmlFor="name">Full Name</Label>
+          <Input id="name" placeholder="Enter your full name" />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="role">I am a...</Label>
+          <Select>
+            <SelectTrigger id="role">
+              <SelectValue placeholder="Select your role" />
+            </SelectTrigger>
+            <SelectContent>
+              {roles.map((role) => (
+                <SelectItem key={role} value={role.toLowerCase()}>{role}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" type="email" placeholder="m@example.com" />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="password">Password</Label>
+          <Input id="password" type="password" />
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button onClick={onNext} className="w-full">
+          Complete Sign Up <Check className="ml-2 h-4 w-4" />
+        </Button>
+      </CardFooter>
+    </>
   );
 }
