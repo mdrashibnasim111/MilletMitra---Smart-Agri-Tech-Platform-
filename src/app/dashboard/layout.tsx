@@ -66,9 +66,7 @@ function DashboardSidebar() {
               </span>
             )}
           </div>
-          <SidebarTrigger asChild>
-            <Button variant="ghost" size="icon" />
-          </SidebarTrigger>
+          <SidebarTrigger />
         </div>
       </SidebarHeader>
       <SidebarContent>
