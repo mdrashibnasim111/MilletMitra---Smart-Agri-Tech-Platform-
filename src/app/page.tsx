@@ -150,7 +150,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
           </Select>
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">email or phone</Label>
           <Input id="email" type="email" placeholder="m@example.com" />
         </div>
         <div className="grid gap-2">
