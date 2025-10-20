@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
 import { cn } from '@/lib/utils';
 import './globals.css';
-import { Header } from '@/components/layout/header';
-import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Shree Anna Connect',
-  description: 'A digital marketplace for Millets ("Shree Anna") connecting farmers, FPOs, SHGs, and consumers.',
+  title: 'Millet Connect',
+  description: 'Connecting Farmers, SHGs, FPOs, Processors, and Consumers',
 };
 
 export default function RootLayout({
@@ -21,17 +19,10 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
       </head>
-      <body className={cn('min-h-screen bg-background font-body antialiased')}>
-        <FirebaseClientProvider>
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
-        </FirebaseClientProvider>
+      <body className={cn('min-h-screen bg-background font-display antialiased')}>
+        {children}
       </body>
     </html>
   );
