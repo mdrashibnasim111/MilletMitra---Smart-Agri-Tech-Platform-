@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import {
   File,
-  ListFilter,
   MoreHorizontal,
   PlusCircle,
 } from 'lucide-react';
+import { ROLE_LABELS } from '@/lib/roles';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -48,9 +48,10 @@ export default function DashboardUsersPage() {
         <div className="flex items-center">
           <TabsList>
             <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="farmer">Farmers</TabsTrigger>
+            <TabsTrigger value="farmer_shg">Farmers/SHGs</TabsTrigger>
             <TabsTrigger value="consumer">Consumers</TabsTrigger>
-            <TabsTrigger value="processor">Processors</TabsTrigger>
+            <TabsTrigger value="processor_startup">Processors</TabsTrigger>
+            <TabsTrigger value="fpo">FPOs</TabsTrigger>
           </TabsList>
           <div className="ml-auto flex items-center gap-2">
             <Button size="sm" variant="outline" className="h-8 gap-1">
@@ -109,7 +110,7 @@ export default function DashboardUsersPage() {
                         {user.name}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{user.role}</Badge>
+                        <Badge variant="outline">{ROLE_LABELS[user.role]}</Badge>
                       </TableCell>
                       <TableCell className="hidden md:table-cell">
                         {user.location}

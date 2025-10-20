@@ -76,7 +76,7 @@ function FarmerHomePage() {
                     </Link>
                 </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
-                    <Link href="/dashboard" className="block p-6">
+                    <Link href="/dashboard/farmer" className="block p-6">
                         <h3 className="font-semibold">Go to Dashboard</h3>
                         <p className="text-sm text-muted-foreground">Get a full overview of your performance.</p>
                     </Link>

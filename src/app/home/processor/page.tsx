@@ -83,7 +83,7 @@ function ProcessorHomePage() {
                     </Link>
                 </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
-                    <Link href="/dashboard" className="block p-6 text-center">
+                    <Link href="/dashboard/processor" className="block p-6 text-center">
                         <h3 className="font-semibold">Go to Main Dashboard</h3>
                         <p className="text-sm text-muted-foreground">View analytics and full operational data.</p>
                     </Link>

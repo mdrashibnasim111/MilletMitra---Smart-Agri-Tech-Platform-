@@ -1,4 +1,5 @@
 import { PlaceHolderImages } from './placeholder-images';
+import type { UserRole } from './roles';
 
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || '';
 const findImageHint = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageHint || '';
@@ -96,12 +97,21 @@ export const products = [
   },
 ];
 
-export const users = [
-  { id: 'user_001', name: 'Rajesh Kumar', role: 'Farmer', location: 'Jaipur, Rajasthan', status: 'Active', avatar: findImage('user_1') },
-  { id: 'user_002', name: 'Priya Sharma', role: 'Consumer', location: 'Mumbai, Maharashtra', status: 'Active', avatar: findImage('user_2') },
-  { id: 'user_003', name: 'Millet Foods Inc.', role: 'Processor', location: 'Bengaluru, Karnataka', status: 'Active', avatar: findImage('user_3') },
-  { id: 'user_004', name: 'Sunita Devi', role: 'SHG Member', location: 'Ranchi, Jharkhand', status: 'Pending Approval', avatar: 'https://picsum.photos/seed/204/100/100' },
-  { id: 'user_005', name: 'Amit Singh', role: 'Consumer', location: 'Delhi, India', status: 'Active', avatar: 'https://picsum.photos/seed/205/100/100' },
+type User = {
+  id: string;
+  name: string;
+  role: UserRole;
+  location: string;
+  status: 'Active' | 'Pending Approval';
+  avatar: string;
+};
+
+export const users: User[] = [
+  { id: 'user_001', name: 'Rajesh Kumar', role: 'farmer_shg', location: 'Jaipur, Rajasthan', status: 'Active', avatar: findImage('user_1') },
+  { id: 'user_002', name: 'Priya Sharma', role: 'consumer', location: 'Mumbai, Maharashtra', status: 'Active', avatar: findImage('user_2') },
+  { id: 'user_003', name: 'Millet Foods Inc.', role: 'processor_startup', location: 'Bengaluru, Karnataka', status: 'Active', avatar: findImage('user_3') },
+  { id: 'user_004', name: 'Sunita Devi', role: 'farmer_shg', location: 'Ranchi, Jharkhand', status: 'Pending Approval', avatar: 'https://picsum.photos/seed/204/100/100' },
+  { id: 'user_005', name: 'Amit Singh', role: 'consumer', location: 'Delhi, India', status: 'Active', avatar: 'https://picsum.photos/seed/205/100/100' },
 ];
 
 export const orders = [

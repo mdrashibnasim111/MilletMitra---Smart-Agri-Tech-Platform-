@@ -25,22 +25,16 @@ import {
 } from '@/components/ui/select';
 import { Logo } from '@/components/icons';
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
-import { doc, setDoc, updateDoc, getDoc } from 'firebase/firestore';
+import { doc, setDoc, updateDoc } from 'firebase/firestore';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
+import { roles } from '@/lib/roles';
 
 const languages = [
   { id: 'en', name: 'English' },
   { id: 'hi', name: 'हिंदी (Hindi)' },
   { id: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
   { id: 'mr', name: 'मराठी (Marathi)' },
-];
-
-const roles = [
-  { value: 'farmer_shg', label: 'Farmer/SHG' },
-  { value: 'fpo', label: 'FPO' },
-  { value: 'processor_startup', label: 'Processor/Startup' },
-  { value: 'consumer', label: 'Consumer' },
 ];
 
 function OnboardingComponent() {
@@ -64,21 +58,7 @@ function OnboardingComponent() {
     }
   }, [searchParams]);
 
-  useEffect(() => {
-    if (!isUserLoading && user && !isProfileLoading && userProfile?.role) {
-      handleSignupComplete(userProfile.role);
-    }
-  }, [user, isUserLoading, userProfile, isProfileLoading]);
-
-  const handleNext = useCallback(() => {
-    if (step < 3) {
-      const newStep = step + 1;
-      setStep(newStep);
-      router.push(`/?step=${newStep}`, { scroll: false });
-    }
-  },[step, router]);
-  
-  const handleSignupComplete = (role: string) => {
+  const handleSignupComplete = useCallback((role: string) => {
     const roleToPath: Record<string, string> = {
       'farmer_shg': '/home/farmer',
       'fpo': '/dashboard/fpo',
@@ -88,8 +68,22 @@ function OnboardingComponent() {
     };
     const path = roleToPath[role as string] || '/home';
     router.push(path);
-  };
+  }, [router]);
 
+  useEffect(() => {
+    if (!isUserLoading && user && !isProfileLoading && userProfile?.role) {
+      handleSignupComplete(userProfile.role);
+    }
+  }, [user, isUserLoading, userProfile, isProfileLoading, handleSignupComplete]);
+
+  const handleNext = useCallback(() => {
+    if (step < 3) {
+      const newStep = step + 1;
+      setStep(newStep);
+      router.push(`/?step=${newStep}`, { scroll: false });
+    }
+  },[step, router]);
+  
   const totalSteps = 3;
   const progress = (step / totalSteps) * 100;
 

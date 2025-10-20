@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -35,26 +35,30 @@ export default function LoginPage() {
 
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
 
+  const handleRedirect = useCallback((role: string) => {
+      const roleToPath: Record<string, string> = {
+        'admin': '/dashboard',
+        'farmer_shg': '/home/farmer',
+        'fpo': '/dashboard/fpo',
+        'processor_startup': '/home/processor',
+        'consumer': '/home/consumer'
+      };
+      const path = roleToPath[role] || '/home';
+      router.push(path);
+  }, [router]);
+
+
   useEffect(() => {
     if (user && userProfile) {
       // If user has a role, redirect them.
       if (userProfile.role) {
-        const role = userProfile.role;
-        const roleToPath: Record<string, string> = {
-          'admin': '/dashboard',
-          'farmer_shg': '/home/farmer',
-          'fpo': '/dashboard/fpo',
-          'processor_startup': '/home/processor',
-          'consumer': '/home/consumer'
-        };
-        const path = roleToPath[role as string] || '/home';
-        router.push(path);
+        handleRedirect(userProfile.role as string);
       } else if (!isProfileLoading) {
         // If user has no role, redirect to onboarding to select one.
         router.push('/?step=3');
       }
     }
-  }, [user, userProfile, isProfileLoading, router]);
+  }, [user, userProfile, isProfileLoading, router, handleRedirect]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
