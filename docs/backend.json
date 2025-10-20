@@ -12,12 +12,13 @@
         },
         "role": {
           "type": "string",
-          "description": "Role of the user (Farmer/SHG, FPO, Processor/Startup, Consumer).",
+          "description": "Role of the user (Farmer/SHG, FPO, Processor/Startup, Consumer, Admin).",
           "enum": [
             "farmer_shg",
             "fpo",
             "processor_startup",
-            "consumer"
+            "consumer",
+            "admin"
           ]
         },
         "email": {

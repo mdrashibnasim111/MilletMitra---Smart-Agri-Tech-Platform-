@@ -38,15 +38,15 @@ export default function LoginPage() {
   useEffect(() => {
     if (user && userProfile) {
       const role = userProfile.role;
-      const roleToPath = {
-        'admin': '',
-        'farmer_shg': 'farmer',
-        'fpo': 'fpo',
-        'processor_startup': 'processor',
-        'consumer': 'consumer'
+      const roleToPath: Record<string, string> = {
+        'admin': '/dashboard',
+        'farmer_shg': '/home/farmer',
+        'fpo': '/dashboard/fpo',
+        'processor_startup': '/home/processor',
+        'consumer': '/home/consumer'
       };
-      const path = roleToPath[role as keyof typeof roleToPath];
-      router.push(path ? `/dashboard/${path}`: '/home');
+      const path = roleToPath[role as string] || '/home';
+      router.push(path);
     }
   }, [user, userProfile, router]);
 

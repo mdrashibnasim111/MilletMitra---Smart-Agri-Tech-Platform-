@@ -61,14 +61,14 @@ export default function OnboardingPage() {
   };
   
   const handleSignupComplete = (role: string) => {
-    const roleToPath = {
-      'farmer_shg': 'farmer',
-      'fpo': 'fpo',
-      'processor_startup': 'processor',
-      'consumer': 'consumer'
+    const roleToPath: Record<string, string> = {
+      'farmer_shg': '/home/farmer',
+      'fpo': '/dashboard/fpo',
+      'processor_startup': '/home/processor',
+      'consumer': '/home/consumer'
     };
-    const path = roleToPath[role as keyof typeof roleToPath];
-    router.push(path ? `/dashboard/${path}`: '/home');
+    const path = roleToPath[role as string] || '/home';
+    router.push(path);
   };
 
   const totalSteps = 3;
