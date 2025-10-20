@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -35,6 +36,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { withAuth } from '@/components/withAuth';
 
 const navItems = [
   { href: '/dashboard', label: 'Overview', icon: BarChart },
@@ -130,7 +132,7 @@ function DashboardHeader() {
   );
 }
 
-export default function DashboardLayout({
+function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -149,3 +151,6 @@ export default function DashboardLayout({
     </SidebarProvider>
   );
 }
+
+
+export default withAuth(DashboardLayout, ['admin']);
