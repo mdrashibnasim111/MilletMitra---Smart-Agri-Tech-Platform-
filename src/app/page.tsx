@@ -171,6 +171,7 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
   const auth = useAuth();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const router = useRouter();
 
   const [name, setName] = useState('');
   const [role, setRole] = useState<string>('');
@@ -207,12 +208,20 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
       onNext(role);
 
     } catch (error: any) {
-      console.error('Sign up error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Sign-up Failed',
-        description: error.message || 'An unexpected error occurred.',
-      });
+      if (error.code === 'auth/email-already-in-use') {
+        toast({
+          title: 'Email already in use',
+          description: 'This email is already registered. Redirecting to login...',
+        });
+        setTimeout(() => router.push('/login'), 2000);
+      } else {
+        console.error('Sign up error:', error);
+        toast({
+          variant: 'destructive',
+          title: 'Sign-up Failed',
+          description: error.message || 'An unexpected error occurred.',
+        });
+      }
     }
   };
 
