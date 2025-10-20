@@ -133,7 +133,7 @@ export default function LoginPage() {
               </div>
             </div>
             <div>
-              <div className="flex justify-between">
+              <div className="flex justify-between items-center">
                 <Label htmlFor="password">Password</Label>
                 <Link
                   href="/forgot-password"
@@ -163,7 +163,7 @@ export default function LoginPage() {
                 <span className="flex-shrink mx-4 text-sm text-muted-foreground">OR</span>
                 <div className="flex-grow border-t"></div>
               </div>
-              <Button variant="outline" className="w-full h-12" onClick={handleGoogleLogin}>
+              <Button variant="outline" className="w-full h-12" onClick={handleGoogleLogin} type="button">
                 <GoogleIcon className="h-6 w-6 mr-3" />
                 Sign In with Google
               </Button>
