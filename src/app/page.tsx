@@ -36,7 +36,12 @@ const languages = [
   { id: 'mr', name: 'मराठी (Marathi)' },
 ];
 
-const roles = ['Farmer', 'FPO', 'Startup', 'Consumer'];
+const roles = [
+  { value: 'farmer_shg', label: 'Farmer/SHG' },
+  { value: 'fpo', label: 'FPO' },
+  { value: 'processor_startup', label: 'Processor/Startup' },
+  { value: 'consumer', label: 'Consumer' },
+];
 
 export default function OnboardingPage() {
   const [step, setStep] = useState(1);
@@ -213,15 +218,15 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
                 </SelectTrigger>
                 <SelectContent>
                   {roles.map((role) => (
-                    <SelectItem key={role} value={role.toLowerCase()}>
-                      {role}
+                    <SelectItem key={role.value} value={role.value}>
+                      {role.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Email or Phone</Label>
               <Input
                 id="email"
                 type="email"
