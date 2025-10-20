@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
@@ -45,12 +45,12 @@ export default function LoginPage() {
         'processor_startup': 'processor',
         'consumer': 'consumer'
       };
-      const path = roleToPath[role as keyof typeof roleToPath] ?? 'consumer';
-      router.push(path ? `/dashboard/${path}`: '/dashboard');
+      const path = roleToPath[role as keyof typeof roleToPath];
+      router.push(path ? `/dashboard/${path}`: '/home');
     }
   }, [user, userProfile, router]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!auth) return;
     if (!email || !password) {
@@ -61,10 +61,19 @@ export default function LoginPage() {
       });
       return;
     }
-    initiateEmailSignIn(auth, email, password);
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      // The useEffect will handle the redirect
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: error.message || 'An unexpected error occurred.',
+      });
+    }
   };
 
-  if (isUserLoading || isProfileLoading) {
+  if (isUserLoading || (user && isProfileLoading)) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
         <p>Loading...</p>
@@ -72,18 +81,8 @@ export default function LoginPage() {
     );
   }
 
-  // If user is logged in but profile is still loading, show loading.
-  // If user is not logged in, show the login form.
-  if(user && !userProfile) {
-     return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
-        <p>Loading user data...</p>
-      </div>
-    );
-  }
-
   if (user && userProfile) {
-    return null; // or a redirect component
+    return null; // Redirecting...
   }
 
   return (

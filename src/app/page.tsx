@@ -65,10 +65,10 @@ export default function OnboardingPage() {
       'farmer_shg': 'farmer',
       'fpo': 'fpo',
       'processor_startup': 'processor',
-      'consumer': 'consumer',
-      'admin': ''
-    }
-    router.push(`/dashboard/${roleToPath[role as keyof typeof roleToPath] || ''}`);
+      'consumer': 'consumer'
+    };
+    const path = roleToPath[role as keyof typeof roleToPath];
+    router.push(path ? `/dashboard/${path}`: '/home');
   };
 
   const totalSteps = 3;
@@ -173,7 +173,7 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
   const { toast } = useToast();
 
   const [name, setName] = useState('');
-  const [role, setRole] = useState('');
+  const [role, setRole] = useState<string>('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
