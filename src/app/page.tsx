@@ -13,10 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { roles } from '@/lib/roles';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/firebase';
-import { createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
-
 
 const languages = [
   { id: 'en', name: 'English' },
@@ -132,7 +131,6 @@ function OnboardingStep3() {
 
             const userRef = doc(firestore, 'users', user.uid);
             
-            // Use non-blocking write and handle permission error via emitter
             setDoc(userRef, profileData)
               .catch((serverError) => {
                 errorEmitter.emit(
@@ -146,7 +144,7 @@ function OnboardingStep3() {
               });
 
             toast({ title: "Account created successfully!" });
-            router.push('/home');
+            router.push('/?step=4');
 
         } catch (error: any) {
             toast({
@@ -203,6 +201,44 @@ function OnboardingStep3() {
   );
 }
 
+function OnboardingStep4() {
+  return (
+    <div className="flex flex-col justify-between min-h-screen">
+      <div className="flex-grow">
+        <header className="p-4 flex items-center">
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/?step=3">
+                    <ArrowLeft/>
+                    <span className="sr-only">Back</span>
+                </Link>
+            </Button>
+            <h1 className="text-lg font-bold flex-grow text-center">Sign up</h1>
+            <div className="w-6"></div>
+        </header>
+        <div className="flex justify-center items-center gap-2 py-4">
+            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
+        </div>
+        <main className="px-4 py-6">
+            <h2 className="text-2xl font-bold mb-8 text-center">Authentication</h2>
+            <div className="space-y-4">
+                <p className="text-center text-muted-foreground">Please sign in or sign up to continue.</p>
+                <div className="flex flex-col space-y-4 pt-6">
+                    <Button className="w-full h-12" asChild>
+                        <Link href="/login">Sign In</Link>
+                    </Button>
+                    <Button className="w-full h-12" variant="outline" asChild>
+                        <Link href="/?step=3">Sign Up</Link>
+                    </Button>
+                </div>
+            </div>
+        </main>
+      </div>
+    </div>
+  );
+}
 
 export default function OnboardingPage() {
   const searchParams = useSearchParams();
@@ -215,6 +251,8 @@ export default function OnboardingPage() {
       return <OnboardingStep2 />;
     case '3':
       return <OnboardingStep3 />;
+    case '4':
+      return <OnboardingStep4 />;
     default:
       return <OnboardingStep1 />;
   }
