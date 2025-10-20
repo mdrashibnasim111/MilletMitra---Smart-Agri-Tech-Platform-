@@ -110,10 +110,10 @@ function OnboardingStep3() {
           <div className="w-10"></div>
         </header>
         <div className="flex justify-center items-center gap-2 py-4">
-          <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
+          <div className="h-2.5 w-2.5 rounded-full bg-accent"></div>
+          <div className="h-2.5 w-2.5 rounded-full bg-accent"></div>
+          <div className="h-2.5 w-2.5 rounded-full bg-primary"></div>
+          <div className="h-2.5 w-2.5 rounded-full bg-accent"></div>
         </div>
         <main className="px-4 py-6">
           <h2 className="text-2xl font-bold mb-8 text-center">Authentication</h2>
@@ -195,22 +195,14 @@ function OnboardingStep4() {
             });
             router.push('/login'); 
           })
-          .catch(error => {
-            console.error("Error writing document: ", error);
-            if (error.code === 'permission-denied') {
-              const permissionError = new FirestorePermissionError({
-                path: userRef.path,
-                operation: 'create',
-                requestResourceData: profileData,
-              });
-              errorEmitter.emit('permission-error', permissionError);
-            } else {
-               toast({
-                variant: "destructive",
-                title: "Firestore Error",
-                description: error.message,
-              });
-            }
+          .catch(async (error) => {
+            // This is the new, improved error handling.
+            const permissionError = new FirestorePermissionError({
+              path: userRef.path,
+              operation: 'create',
+              requestResourceData: profileData,
+            });
+            errorEmitter.emit('permission-error', permissionError);
           });
       }
     } catch (error: any) {
@@ -280,6 +272,21 @@ function OnboardingStep4() {
                 className="mt-1"
               />
             </div>
+             <div>
+              <Label htmlFor="role">Role</Label>
+              <Select onValueChange={setRole} defaultValue={role}>
+                <SelectTrigger id="role" className="mt-1">
+                  <SelectValue placeholder="Select a role" />
+                </SelectTrigger>
+                <SelectContent>
+                  {roles.map((r) => (
+                    <SelectItem key={r.value} value={r.value}>
+                      {r.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="flex items-center">
               <Checkbox
                 id="terms"
@@ -325,5 +332,7 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
+
+    
 
     
