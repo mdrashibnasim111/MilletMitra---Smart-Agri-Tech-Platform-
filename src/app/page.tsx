@@ -1,17 +1,33 @@
-
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, Languages, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Logo } from '@/components/icons';
+import { useAuth, useUser, setDocumentNonBlocking, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { useToast } from '@/hooks/use-toast';
 
 const languages = [
   { id: 'en', name: 'English' },
@@ -30,7 +46,7 @@ export default function OnboardingPage() {
     if (step < 3) {
       setStep(step + 1);
     } else {
-      router.push('/login');
+      router.push('/home');
     }
   };
 
@@ -47,15 +63,9 @@ export default function OnboardingPage() {
           <Progress value={progress} className="w-full h-2 mb-4" />
         </CardHeader>
 
-        {step === 1 && (
-          <WelcomeStep onNext={handleNext} />
-        )}
-        {step === 2 && (
-          <LanguageStep onNext={handleNext} />
-        )}
-        {step === 3 && (
-          <ProfileStep onNext={handleNext} />
-        )}
+        {step === 1 && <WelcomeStep onNext={handleNext} />}
+        {step === 2 && <LanguageStep onNext={handleNext} />}
+        {step === 3 && <ProfileStep onNext={handleNext} />}
       </Card>
     </div>
   );
@@ -65,9 +75,12 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
   return (
     <>
       <CardContent className="text-center">
-        <CardTitle className="text-3xl font-headline mb-2">Welcome to Shree Anna Connect</CardTitle>
+        <CardTitle className="text-3xl font-headline mb-2">
+          Welcome to Shree Anna Connect
+        </CardTitle>
         <CardDescription className="text-lg text-muted-foreground">
-          Your digital gateway to the world of millets. Let's get you set up.
+          Your digital gateway to the world of millets. Let&apos;s get you set
+          up.
         </CardDescription>
       </CardContent>
       <CardFooter>
@@ -85,10 +98,14 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
     <>
       <CardHeader>
         <div className="flex items-center justify-center gap-2">
-            <Languages className="w-8 h-8 text-primary" />
-            <CardTitle className="text-2xl font-headline">Select Your Language</CardTitle>
+          <Languages className="w-8 h-8 text-primary" />
+          <CardTitle className="text-2xl font-headline">
+            Select Your Language
+          </CardTitle>
         </div>
-        <CardDescription className="text-center">Choose your preferred language for the platform.</CardDescription>
+        <CardDescription className="text-center">
+          Choose your preferred language for the platform.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <RadioGroup
@@ -101,7 +118,9 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
               key={lang.id}
               htmlFor={lang.id}
               className={`flex items-center justify-center gap-2 rounded-lg border p-4 cursor-pointer transition-colors hover:bg-accent hover:text-accent-foreground ${
-                selectedLanguage === lang.id ? 'bg-primary text-primary-foreground border-primary' : ''
+                selectedLanguage === lang.id
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : ''
               }`}
             >
               <RadioGroupItem value={lang.id} id={lang.id} className="sr-only" />
@@ -120,49 +139,113 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
 }
 
 function ProfileStep({ onNext }: { onNext: () => void }) {
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const { user } = useUser();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const [name, setName] = useState('');
+  const [role, setRole] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !role || !email || !password) {
+      toast({
+        variant: 'destructive',
+        title: 'Missing fields',
+        description: 'Please fill out all fields to complete your profile.',
+      });
+      return;
+    }
+    initiateEmailSignUp(auth, email, password);
+  };
+  
+  useEffect(() => {
+    if (user) {
+      const userRef = doc(firestore, 'users', user.uid);
+      setDocumentNonBlocking(
+        userRef,
+        {
+          name,
+          role,
+          email: user.email,
+        },
+        { merge: true }
+      );
+      onNext();
+    }
+  }, [user, firestore, name, role, onNext]);
+
   return (
     <>
       <CardHeader>
-         <div className="flex items-center justify-center gap-2">
-            <UserPlus className="w-8 h-8 text-primary" />
-            <CardTitle className="text-2xl font-headline">Complete Your Profile</CardTitle>
+        <div className="flex items-center justify-center gap-2">
+          <UserPlus className="w-8 h-8 text-primary" />
+          <CardTitle className="text-2xl font-headline">
+            Complete Your Profile
+          </CardTitle>
         </div>
         <CardDescription className="text-center">
           Tell us a bit about yourself to personalize your experience.
         </CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4">
-        <div className="grid gap-2">
-          <Label htmlFor="name">Full Name</Label>
-          <Input id="name" placeholder="Enter your full name" />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="role">I am a...</Label>
-          <Select>
-            <SelectTrigger id="role">
-              <SelectValue placeholder="Select your role" />
-            </SelectTrigger>
-            <SelectContent>
-              {roles.map((role) => (
-                <SelectItem key={role} value={role.toLowerCase()}>{role}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="email">email or phone</Label>
-          <Input id="email" type="email" placeholder="m@example.com" />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" />
-        </div>
+      <CardContent>
+        <form onSubmit={handleSignUp}>
+          <div className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="name">Full Name</Label>
+              <Input
+                id="name"
+                placeholder="Enter your full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="role">I am a...</Label>
+              <Select onValueChange={setRole} value={role}>
+                <SelectTrigger id="role">
+                  <SelectValue placeholder="Select your role" />
+                </SelectTrigger>
+                <SelectContent>
+                  {roles.map((role) => (
+                    <SelectItem key={role} value={role.toLowerCase()}>
+                      {role}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="email">email or phone</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="m@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+          </div>
+          <CardFooter className="px-0 pt-6">
+            <Button type="submit" className="w-full">
+              Complete Sign Up <Check className="ml-2 h-4 w-4" />
+            </Button>
+          </CardFooter>
+        </form>
       </CardContent>
-      <CardFooter>
-        <Button onClick={onNext} className="w-full">
-          Complete Sign Up <Check className="ml-2 h-4 w-4" />
-        </Button>
-      </CardFooter>
     </>
   );
 }
