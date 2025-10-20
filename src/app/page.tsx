@@ -164,7 +164,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
   };
   
   useEffect(() => {
-    if (user) {
+    if (user && firestore && name && role) {
       const userRef = doc(firestore, 'users', user.uid);
       setDocumentNonBlocking(
         userRef,
@@ -202,11 +202,12 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
                 placeholder="Enter your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                required
               />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="role">I am a...</Label>
-              <Select onValueChange={setRole} value={role}>
+              <Select onValueChange={setRole} value={role} required>
                 <SelectTrigger id="role">
                   <SelectValue placeholder="Select your role" />
                 </SelectTrigger>
@@ -220,13 +221,14 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="email">email or phone</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="email"
                 placeholder="m@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
               />
             </div>
             <div className="grid gap-2">
@@ -236,6 +238,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                required
               />
             </div>
           </div>

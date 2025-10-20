@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { initiateEmailSignIn } from '@/firebase';
-import { useAuth } from '@/firebase';
+import { useState, useEffect } from 'react';
+import { useAuth, useUser } from '@/firebase';
+import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -20,10 +20,17 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const router = useRouter();
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  useEffect(() => {
+    if (user) {
+      router.push('/home');
+    }
+  }, [user, router]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,8 +43,15 @@ export default function LoginPage() {
       return;
     }
     initiateEmailSignIn(auth, email, password);
-    router.push('/home');
   };
+
+  if (isUserLoading || user) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-14rem)] py-12">
