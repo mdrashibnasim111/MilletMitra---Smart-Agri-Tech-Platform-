@@ -81,120 +81,7 @@ function OnboardingStep2() {
       </main>
       <footer className="p-4 pb-8">
         <Button className="w-full" asChild>
-            <Link href="/?step=3">Next</Link>
-        </Button>
-      </footer>
-    </div>
-  );
-}
-
-function OnboardingStep3() {
-    const router = useRouter();
-    const auth = useAuth();
-    const firestore = useFirestore();
-    const { toast } = useToast();
-
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [district, setDistrict] = useState('');
-    const [role, setRole] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-
-    const handleContinue = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsLoading(true);
-
-        if (!auth || !firestore) {
-            toast({ variant: "destructive", title: "Firebase not initialized" });
-            setIsLoading(false);
-            return;
-        }
-
-        if (!name || !email || !password || !district || !role) {
-            toast({ variant: "destructive", title: "All fields are required" });
-            setIsLoading(false);
-            return;
-        }
-
-        try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const user = userCredential.user;
-
-            const profileData = {
-                name,
-                email,
-                district,
-                role,
-                createdAt: new Date(),
-            };
-
-            const userRef = doc(firestore, 'users', user.uid);
-            
-            setDoc(userRef, profileData)
-              .catch((serverError) => {
-                errorEmitter.emit(
-                  'permission-error',
-                  new FirestorePermissionError({
-                    path: userRef.path,
-                    operation: 'create',
-                    requestResourceData: profileData,
-                  })
-                )
-              });
-
-            toast({ title: "Account created successfully!", description: "Please log in to continue." });
-            router.push('/login');
-
-        } catch (error: any) {
-            toast({
-                variant: "destructive",
-                title: "Registration Failed",
-                description: error.message || "An unexpected error occurred."
-            });
-        } finally {
-            setIsLoading(false);
-        }
-    };
-  return (
-    <div className="flex flex-col min-h-screen">
-      <header className="flex items-center p-4">
-        <Button variant="ghost" size="icon" asChild>
-            <Link href="/?step=2">
-                <ArrowLeft/>
-                <span className="sr-only">Back</span>
-            </Link>
-        </Button>
-        <h1 className="text-lg font-bold text-center flex-1 pr-10">Sign up</h1>
-      </header>
-        <div className="flex justify-center items-center gap-2 py-4">
-            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
-             <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-        </div>
-      <main className="flex-grow px-4 py-6">
-        <h2 className="text-2xl font-bold mb-8">Complete Profile</h2>
-        <form className="space-y-4" onSubmit={handleContinue}>
-          <Input placeholder="Name" value={name} onChange={e => setName(e.target.value)} required />
-          <Input placeholder="Email" type="email" value={email} onChange={e => setEmail(e.target.value)} required />
-          <Input placeholder="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} required />
-          <Input placeholder="District" value={district} onChange={e => setDistrict(e.target.value)} required />
-          <Select onValueChange={setRole} value={role}>
-            <SelectTrigger>
-              <SelectValue placeholder="Role" />
-            </SelectTrigger>
-            <SelectContent>
-              {roles.filter(r => r.value !== 'admin').map(r => (
-                <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </form>
-      </main>
-      <footer className="p-4 pb-8">
-        <Button className="w-full" onClick={handleContinue} disabled={isLoading}>
-          {isLoading ? 'Creating Account...' : 'Continue'}
+            <Link href="/login">Next</Link>
         </Button>
       </footer>
     </div>
@@ -210,8 +97,6 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
     case '2':
       return <OnboardingStep2 />;
-    case '3':
-      return <OnboardingStep3 />;
     default:
       return <OnboardingStep1 />;
   }
