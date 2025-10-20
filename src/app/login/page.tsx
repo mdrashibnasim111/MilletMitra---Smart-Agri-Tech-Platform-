@@ -136,7 +136,7 @@ export default function LoginPage() {
               <div className="flex justify-between">
                 <Label htmlFor="password">Password</Label>
                 <Link
-                  href="#"
+                  href="/forgot-password"
                   className="text-sm text-primary font-medium hover:underline"
                 >
                   Forgot Password?
