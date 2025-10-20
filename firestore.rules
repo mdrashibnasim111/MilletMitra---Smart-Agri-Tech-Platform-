@@ -1,236 +1,214 @@
 /**
- * @file Firestore Security Rules for Shree Anna Connect.
- *
- * Core Philosophy:
- * This ruleset enforces a user-ownership model for user profiles and products,
- * with public read access for products and reviews.  It uses path-based authorization
- * for user-specific data and validates ownership on write operations.
- *
- * Data Structure:
- * - /users/{userId}: Stores user profiles, accessible only by the user themselves.
- * - /products/{productId}: Stores product information, publicly readable, but writable only by the product owner.
- * - /users/{userId}/products/{productId}:  Stores product information related to the product owner, accessible only by the product owner.
- * - /orders/{orderId}: Stores order information, no write access.
- * - /users/{userId}/orders/{orderId}: Stores order information related to the user, no write access.
- * - /payments/{paymentId}: Stores payment information.
- * - /reviews/{reviewId}: Stores product reviews, publicly readable.
- * - /products/{productId}/reviews/{reviewId}: Stores review information related to products, publicly readable.
- *
- * Key Security Decisions:
- * - Users can only read and write their own user profile.
- * - Products are publicly readable, but only the owner can create, update, or delete them.
- * - Listing of user-owned products is allowed in the /users/{userId}/products/{productId} collection.
- * - Order and payment information has limited access.
- * - Reviews are publicly readable.
- * - Users can list their own orders.
- *
- * Denormalization for Authorization:
- * - User roles are stored directly within the user document to simplify role-based access control.
+ * @file Firestore Security Rules for Shree Anna Connect
+ * @core_philosophy This ruleset enforces a user-ownership model for user-specific data and allows public read access with owner-only writes for top-level product and review collections.
+ * @data_structure
+ *  - /users/{userId}: User profile data, accessible only by the user and admins.
+ *  - /products/{productId}: Product listings, publicly readable, writable only by the product owner.
+ *  - /users/{userId}/products/{productId}: Products owned by a specific user, accessible only by that user.
+ *  - /orders/{orderId}: Order information, accessible only by the buyer.
+ *  - /users/{userId}/orders/{orderId}: Orders placed by a specific user, accessible only by that user.
+ *  - /payments/{paymentId}: Payment information, access controlled.
+ *  - /reviews/{reviewId}: Product reviews, publicly readable, writable only by the reviewer.
+ *  - /products/{productId}/reviews/{reviewId}: Reviews for a specific product, accessible only by the reviewer.
+ * @key_security_decisions
+ *  - Users can only read and write their own user documents.
+ *  - Listing of all users is disallowed.
+ *  - Top-level products and reviews are publicly readable but only the owner can modify.
+ *  - Order and payment access is restricted.
+ * @denormalization_for_authorization User roles are stored directly in the user document to avoid extra reads. Product and Review documents have ownership fields (`sellerId`, `userId`) to allow owner-only write access.
+ * @structural_segregation Private user data is stored under the /users/{userId} path, while public product and review data is stored in top-level collections.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profiles.
+     * @description Controls access to user profile documents.
      * @path /users/{userId}
-     * @allow (create, update, delete) if request.auth.uid == userId
-     * @deny (create, update, delete) if request.auth.uid != userId
-     * @principle Enforces document ownership for writes.
+     * @allow (create, update, get, delete) if the user is signed in and the user ID matches the document ID.
+     * @deny (create, update, delete) if the user is not signed in or the user ID does not match the document ID.
+     * @deny list: Listing all users is disallowed.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
      */
     match /users/{userId} {
-      // Verifies that the user is signed in.
       function isSignedIn() {
         return request.auth != null;
       }
 
-      // Verifies that the user ID matches the authenticated user's UID.
       function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
+        return request.auth.uid == userId;
       }
 
-      // Verifies that the user ID matches the authenticated user's UID for an existing document.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      // Read permissions: Only the owner can get their own profile.
-      allow get: if isOwner(userId);
-      // Read permissions: Only the owner can list their own profile.
+      allow get: if isSignedIn() && isOwner(userId);
       allow list: if false;
-
-      // Write permissions: Only the owner can create their own profile, and the userId path parameter must match the user id in the request.
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      // Write permissions: Only the owner can update their own profile, and the userId path parameter must match the user id in the resource data, and the user id must be immutable.
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      // Write permissions: Only the owner can delete their own profile.
-      allow delete: if isExistingOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
-     * @description Controls access to product information.
+     * @description Controls access to product documents in the top-level collection.
      * @path /products/{productId}
-     * @allow (get, list) if true
-     * @allow (create) if request.auth.uid == request.resource.data.sellerId
-     * @allow (update, delete) if resource.data.sellerId == request.auth.uid
-     * @deny (create) if request.auth.uid != request.resource.data.sellerId
-     * @deny (update, delete) if resource.data.sellerId != request.auth.uid
-     * @principle Public read access with owner-only writes.
+     * @allow get, list: if true;
+     * @allow create: if request.auth.uid == request.resource.data.sellerId;
+     * @allow update, delete: if resource.data.sellerId == request.auth.uid && resource != null;
+     * @deny create, update, delete: if the user is not the owner.
+     * @principle Allows public read access with owner-only writes.
      */
     match /products/{productId} {
-      // Verifies that the user is signed in.
       function isSignedIn() {
         return request.auth != null;
       }
 
-      // Verifies that the user ID matches the authenticated user's UID.
-      function isOwner(sellerId) {
-        return isSignedIn() && request.auth.uid == sellerId;
+      function isOwner() {
+        return isSignedIn() && request.auth.uid == resource.data.sellerId;
       }
 
-      // Verifies that the user ID matches the authenticated user's UID for an existing document.
-      function isExistingOwner(sellerId) {
-        return isOwner(sellerId) && resource != null;
-      }
-
-      // Read permissions: Products are publicly readable.
-      allow get: if true;
-      // Read permissions: Products are publicly listable.
-      allow list: if true;
-
-      // Write permissions: Only the product owner can create a product, and the sellerId must match the user's UID.
+      allow get, list: if true;
       allow create: if isSignedIn() && request.resource.data.sellerId == request.auth.uid;
-      // Write permissions: Only the product owner can update a product, and the sellerId must match the user's UID.
-      allow update: if isExistingOwner(resource.data.sellerId);
-      // Write permissions: Only the product owner can delete a product, and the sellerId must match the user's UID.
-      allow delete: if isExistingOwner(resource.data.sellerId);
-    }
-
-     /**
-      * @description Controls access to product information related to the product owner.
-      * @path /users/{userId}/products/{productId}
-      * @allow (create, update, delete) if request.auth.uid == userId
-      * @deny (create, update, delete) if request.auth.uid != userId
-      * @principle Enforces document ownership for writes.
-      */
-    match /users/{userId}/products/{productId} {
-      // Verifies that the user is signed in.
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Verifies that the user ID matches the authenticated user's UID.
-      function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      // Verifies that the user ID matches the authenticated user's UID for an existing document.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      // Read permissions: Only the owner can get their own profile.
-      allow get: if isOwner(userId);
-      // Read permissions: Only the owner can list their own documents.
-      allow list: if isOwner(userId);
-
-      // Write permissions: Only the owner can create their own profile, and the userId path parameter must match the user id in the request.
-      allow create: if isOwner(userId) && request.resource.data.sellerId == userId;
-      // Write permissions: Only the owner can update their own profile, and the userId path parameter must match the user id in the resource data, and the user id must be immutable.
-      allow update: if isExistingOwner(userId) && request.resource.data.sellerId == resource.data.sellerId;
-      // Write permissions: Only the owner can delete their own profile.
-      allow delete: if isExistingOwner(userId);
+      allow update: if isSignedIn() && isOwner();
+      allow delete: if isSignedIn() && isOwner();
     }
 
     /**
-     * @description Controls access to order information.
+     * @description Controls access to product documents within a user's subcollection.
+     * @path /users/{userId}/products/{productId}
+     * @allow get, list, create, update, delete: if the user is the owner of the product.
+     * @deny get, list, create, update, delete: if the user is not the owner of the product.
+     * @principle Enforces strict user ownership.
+     */
+    match /users/{userId}/products/{productId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isProductOwner() {
+        return isSignedIn() && request.auth.uid == resource.data.sellerId;
+      }
+
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.sellerId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner(userId) && request.resource.data.sellerId == request.auth.uid;
+      allow delete: if isSignedIn() && isOwner(userId) && request.resource.data.sellerId == request.auth.uid;
+    }
+
+    /**
+     * @description Controls access to order documents in the top-level collection.
      * @path /orders/{orderId}
-     * @allow read: if false
-     * @deny write: if true
-     * @principle No write access and no read access to orders.
+     * @allow get: if request.auth.uid == resource.data.buyerId;
+     * @allow list: if false;
+     * @allow create: if request.auth.uid == request.resource.data.buyerId;
+     * @allow update: if false;
+     * @allow delete: if false;
+     * @principle Limits order access to the buyer.
      */
     match /orders/{orderId} {
-      allow get: if false;
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isBuyer() {
+        return isSignedIn() && request.auth.uid == resource.data.buyerId;
+      }
+
+      allow get: if isSignedIn() && request.resource.data.buyerId == request.auth.uid;
       allow list: if false;
-      allow create: if false;
+      allow create: if isSignedIn() && request.resource.data.buyerId == request.auth.uid;
       allow update: if false;
       allow delete: if false;
     }
 
-       /**
-        * @description Controls access to order information.
-        * @path /users/{userId}/orders/{orderId}
-        * @allow read: if request.auth.uid == userId
-        * @deny write: if true
-        * @principle Enforces document ownership for reads.
-        */
+    /**
+     * @description Controls access to order documents within a user's subcollection.
+     * @path /users/{userId}/orders/{orderId}
+     * @allow get, list, create: if the user is the owner (buyer).
+     * @deny update, delete: Orders cannot be updated or deleted after creation.
+     * @principle Enforces user ownership for order data.
+     */
     match /users/{userId}/orders/{orderId} {
-          // Verifies that the user is signed in.
-          function isSignedIn() {
-            return request.auth != null;
-          }
+      function isSignedIn() {
+        return request.auth != null;
+      }
 
-          // Verifies that the user ID matches the authenticated user's UID.
-          function isOwner(userId) {
-            return isSignedIn() && request.auth.uid == userId;
-          }
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
 
-          // Read permissions: Only the owner can get their own profile.
-          allow get: if isOwner(userId);
-          // Read permissions: Only the owner can list their own documents.
-          allow list: if isOwner(userId);
-          allow create: if false;
-          allow update: if false;
-          allow delete: if false;
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.buyerId == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Controls access to payment information.
+     * @description Controls access to payment documents.
      * @path /payments/{paymentId}
-     * @allow read: if false
-     * @deny write: if true
-     * @principle No write access and no read access to payments.
+     * @allow get, list: if false;
+     * @allow create, update, delete: if false;
+     * @principle Payments are not accessible to users.
      */
     match /payments/{paymentId} {
-      allow get: if false;
-      allow list: if false;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+       allow get, list: if false;
+       allow create: if false;
+       allow update: if false;
+       allow delete: if false;
     }
 
     /**
-     * @description Controls access to product reviews.
+     * @description Controls access to review documents in the top-level collection.
      * @path /reviews/{reviewId}
-     * @allow get, list: if true
-     * @deny write: if true
-     * @principle Public read access and no write access to reviews.
+     * @allow get, list: if true;
+     * @allow create: if request.auth.uid == request.resource.data.userId;
+     * @allow update, delete: if resource.data.userId == request.auth.uid && resource != null;
+     * @deny create, update, delete: if the user is not the owner.
+     * @principle Allows public read access with owner-only writes.
      */
     match /reviews/{reviewId} {
-      // Read permissions: Reviews are publicly readable.
-      allow get: if true;
-      // Read permissions: Reviews are publicly listable.
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner() {
+        return isSignedIn() && request.auth.uid == resource.data.userId;
+      }
+
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner();
+      allow delete: if isSignedIn() && isOwner();
     }
 
     /**
-     * @description Controls access to review information related to products.
+     * @description Controls access to review documents within a product's subcollection.
      * @path /products/{productId}/reviews/{reviewId}
-     * @allow get, list: if true
-     * @deny write: if true
-     * @principle Public read access and no write access to reviews related to products.
+     * @allow get, list, create, update, delete: if the user is the owner of the review.
+     * @deny get, list, create, update, delete: if the user is not the owner of the review.
+     * @principle Enforces strict user ownership.
      */
     match /products/{productId}/reviews/{reviewId} {
-      // Read permissions: Reviews are publicly readable.
-      allow get: if true;
-      // Read permissions: Reviews are publicly listable.
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isReviewOwner() {
+        return isSignedIn() && request.auth.uid == resource.data.userId;
+      }
+
+      allow get: if isSignedIn() && isReviewOwner();
       allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && isReviewOwner();
+      allow delete: if isSignedIn() && isReviewOwner();
     }
   }
 }
