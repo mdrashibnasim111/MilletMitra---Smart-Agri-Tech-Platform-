@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, Check, Languages, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,8 +24,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Logo } from '@/components/icons';
-import { useAuth, useUser, useFirestore } from '@/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc, setDoc, updateDoc, getDoc } from 'firebase/firestore';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
@@ -43,29 +43,48 @@ const roles = [
   { value: 'consumer', label: 'Consumer' },
 ];
 
-export default function OnboardingPage() {
+function OnboardingComponent() {
   const [step, setStep] = useState(1);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+      if (!user) return null;
+      return doc(firestore, 'users', user.uid);
+    }, [firestore, user]);
+
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+  
+  useEffect(() => {
+    const stepParam = searchParams.get('step');
+    if (stepParam) {
+      setStep(parseInt(stepParam));
+    }
+  }, [searchParams]);
 
   useEffect(() => {
-    if (!isUserLoading && user) {
-      router.push('/home');
+    if (!isUserLoading && user && !isProfileLoading && userProfile?.role) {
+      handleSignupComplete(userProfile.role);
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, userProfile, isProfileLoading]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (step < 3) {
-      setStep(step + 1);
+      const newStep = step + 1;
+      setStep(newStep);
+      router.push(`/?step=${newStep}`, { scroll: false });
     }
-  };
+  },[step, router]);
   
   const handleSignupComplete = (role: string) => {
     const roleToPath: Record<string, string> = {
       'farmer_shg': '/home/farmer',
       'fpo': '/dashboard/fpo',
       'processor_startup': '/home/processor',
-      'consumer': '/home/consumer'
+      'consumer': '/home/consumer',
+      'admin': '/dashboard',
     };
     const path = roleToPath[role as string] || '/home';
     router.push(path);
@@ -74,13 +93,23 @@ export default function OnboardingPage() {
   const totalSteps = 3;
   const progress = (step / totalSteps) * 100;
 
-  if (isUserLoading || user) {
+  if (isUserLoading || (user && isProfileLoading)) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
         <p>Loading...</p>
       </div>
     );
   }
+  
+  // If user is logged in and has a role, they shouldn't be here
+  if (user && userProfile?.role) {
+      return (
+        <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
+          <p>Redirecting...</p>
+        </div>
+      );
+  }
+
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)] py-12 px-4">
@@ -99,6 +128,11 @@ export default function OnboardingPage() {
     </div>
   );
 }
+
+export default function OnboardingPage() {
+    return <OnboardingComponent />;
+}
+
 
 function WelcomeStep({ onNext }: { onNext: () => void }) {
   return (
@@ -168,6 +202,7 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
 }
 
 function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
+  const { user } = useUser();
   const auth = useAuth();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -177,10 +212,37 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
   const [role, setRole] = useState<string>('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  
+  useEffect(() => {
+    if (user) {
+      if(user.displayName) setName(user.displayName);
+      if(user.email) setEmail(user.email);
+    }
+  }, [user]);
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!auth || !firestore) return;
+
+    // If user is already logged in (e.g., via Google), just update their profile
+    if (user) {
+        if (!name || !role) {
+            toast({ variant: "destructive", title: "Missing fields", description: "Please fill out all fields." });
+            return;
+        }
+        try {
+            const userRef = doc(firestore, 'users', user.uid);
+            await updateDoc(userRef, { name, role });
+            toast({ title: 'Profile updated!', description: 'Your profile is now complete.' });
+            onNext(role);
+        } catch (error: any) {
+            console.error('Profile update error:', error);
+            toast({ variant: 'destructive', title: 'Update Failed', description: error.message });
+        }
+        return;
+    }
+    
+    // If no user, proceed with standard email/password sign-up
     if (!name || !role || !email || !password) {
       toast({
         variant: 'destructive',
@@ -191,9 +253,9 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
     }
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
+      const newUser = userCredential.user;
       
-      const userRef = doc(firestore, 'users', user.uid);
+      const userRef = doc(firestore, 'users', newUser.uid);
       await setDoc(userRef, {
         name,
         email,
@@ -266,27 +328,31 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
                 </SelectContent>
               </Select>
             </div>
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email or Phone</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
+            { !user && (
+              <>
+                <div className="grid gap-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="m@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="password">Password</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+              </>
+            )}
           </div>
           <CardFooter className="px-0 pt-6">
             <Button type="submit" className="w-full">

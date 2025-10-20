@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { doc } from 'firebase/firestore';
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -37,18 +37,24 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (user && userProfile) {
-      const role = userProfile.role;
-      const roleToPath: Record<string, string> = {
-        'admin': '/dashboard',
-        'farmer_shg': '/home/farmer',
-        'fpo': '/dashboard/fpo',
-        'processor_startup': '/home/processor',
-        'consumer': '/home/consumer'
-      };
-      const path = roleToPath[role as string] || '/home';
-      router.push(path);
+      // If user has a role, redirect them.
+      if (userProfile.role) {
+        const role = userProfile.role;
+        const roleToPath: Record<string, string> = {
+          'admin': '/dashboard',
+          'farmer_shg': '/home/farmer',
+          'fpo': '/dashboard/fpo',
+          'processor_startup': '/home/processor',
+          'consumer': '/home/consumer'
+        };
+        const path = roleToPath[role as string] || '/home';
+        router.push(path);
+      } else if (!isProfileLoading) {
+        // If user has no role, redirect to onboarding to select one.
+        router.push('/?step=3');
+      }
     }
-  }, [user, userProfile, router]);
+  }, [user, userProfile, isProfileLoading, router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,6 +79,42 @@ export default function LoginPage() {
     }
   };
 
+  const handleGoogleLogin = async () => {
+    if (!auth || !firestore) return;
+    const provider = new GoogleAuthProvider();
+    try {
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+
+        const userDocRef = doc(firestore, 'users', user.uid);
+        const userDoc = await getDoc(userDocRef);
+
+        if (!userDoc.exists()) {
+            // New user, create a document without a role
+            await setDoc(userDocRef, {
+                name: user.displayName,
+                email: user.email,
+                createdAt: new Date(),
+                // role is intentionally omitted
+            });
+             toast({
+                title: 'Welcome!',
+                description: 'Please complete your profile to continue.',
+            });
+            // The useEffect will redirect to profile completion
+        }
+        // If user exists, the main useEffect will handle redirection based on their role
+    } catch (error: any) {
+        console.error("Google sign-in error:", error);
+        toast({
+            variant: 'destructive',
+            title: 'Google Sign-In Failed',
+            description: error.message || 'Could not sign in with Google.',
+        });
+    }
+  };
+
+
   if (isUserLoading || (user && isProfileLoading)) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
@@ -81,8 +123,13 @@ export default function LoginPage() {
     );
   }
 
-  if (user && userProfile) {
-    return null; // Redirecting...
+  // This prevents the login form from flashing while redirecting
+  if (user && userProfile?.role) {
+    return (
+        <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
+            <p>Redirecting...</p>
+        </div>
+    );
   }
 
   return (
@@ -130,7 +177,7 @@ export default function LoginPage() {
               <Button type="submit" className="w-full">
                 Login
               </Button>
-              <Button variant="outline" className="w-full">
+              <Button variant="outline" className="w-full" onClick={handleGoogleLogin} type="button">
                 Login with Google
               </Button>
               <Button variant="secondary" className="w-full">
