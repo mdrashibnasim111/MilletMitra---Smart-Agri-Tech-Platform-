@@ -34,6 +34,7 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!auth) return;
     if (!email || !password) {
       toast({
         variant: 'destructive',
