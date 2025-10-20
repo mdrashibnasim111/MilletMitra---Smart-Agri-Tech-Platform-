@@ -8,7 +8,7 @@ export default function SplashPage() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.push('/home');
+      router.push('/welcome');
     }, 3000); // Redirect after 3 seconds to match animation time
 
     return () => clearTimeout(timer);
@@ -28,7 +28,7 @@ export default function SplashPage() {
         </div>
       </div>
       <div className="w-full max-w-md text-center">
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-white leading-tight tracking-tight mb-4">
+        <h1 className="text-2xl font-bold text-foreground leading-tight tracking-tight mb-4">
           Connecting Farmers, SHGs, FPOs, Processors, and Consumers
         </h1>
         <div className="w-full bg-primary/20 dark:bg-primary/30 rounded-full h-2.5">
@@ -37,19 +37,4 @@ export default function SplashPage() {
       </div>
     </div>
   );
-}
-
-const fillProgress = `
-  @keyframes fill-progress {
-    from {
-      width: 0%;
-    }
-    to {
-      width: 100%;
-    }
-  }
-`;
-
-function GlobalStyles() {
-  return <style>{fillProgress}</style>;
 }
