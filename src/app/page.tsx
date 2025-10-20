@@ -26,7 +26,7 @@ import {
 import { Logo } from '@/components/icons';
 import { useAuth, useUser, setDocumentNonBlocking, useFirestore } from '@/firebase';
 import { doc } from 'firebase/firestore';
-import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
 const languages = [
@@ -146,7 +146,6 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
 function ProfileStep({ onNext }: { onNext: () => void }) {
   const auth = useAuth();
   const firestore = useFirestore();
-  const { user } = useUser();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -157,6 +156,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!auth || !firestore) return;
     if (!name || !role || !email || !password) {
       toast({
         variant: 'destructive',
@@ -165,24 +165,28 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
       });
       return;
     }
-    initiateEmailSignUp(auth, email, password);
-  };
-  
-  useEffect(() => {
-    if (user && firestore && name && role) {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      
       const userRef = doc(firestore, 'users', user.uid);
-      setDocumentNonBlocking(
-        userRef,
-        {
-          name,
-          role,
-          email: user.email,
-        },
-        { merge: true }
-      );
+      await setDoc(userRef, {
+        name,
+        role,
+        email,
+        createdAt: new Date(),
+      });
+      
       onNext();
+    } catch (error: any) {
+      console.error('Sign up error:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Sign-up Failed',
+        description: error.message || 'An unexpected error occurred.',
+      });
     }
-  }, [user, firestore, name, role, onNext]);
+  };
 
   return (
     <>
