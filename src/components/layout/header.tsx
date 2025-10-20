@@ -9,7 +9,6 @@ import {
   Menu,
   ShoppingCart,
   UserCircle,
-  Home,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -24,15 +23,53 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '../icons';
-
-const navLinks = [
-  { href: '/home', label: 'Home' },
-  { href: '/home#products', label: 'Products' },
-  { href: '/dashboard', label: 'Dashboard' },
-];
+import { useUser, useFirestore, useDoc, useMemoFirebase, useAuth } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { signOut } from 'firebase/auth';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useRouter } from 'next/navigation';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const router = useRouter();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user]);
+
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+
+  const handleLogout = async () => {
+    if (!auth) return;
+    await signOut(auth);
+    router.push('/login');
+  };
+  
+  const getDashboardHref = () => {
+    if (!userProfile || !userProfile.role) {
+      return "/login";
+    }
+    const role = userProfile.role as string;
+    const roleToPath: Record<string, string> = {
+      'admin': '/dashboard',
+      'farmer_shg': '/home/farmer',
+      'fpo': '/dashboard/fpo',
+      'processor_startup': '/home/processor',
+      'consumer': '/home/consumer'
+    };
+    return roleToPath[role] || '/home';
+  }
+
+  const navLinks = [
+    { href: '/home', label: 'Home', loggedIn: true },
+    { href: '/home#products', label: 'Products', loggedIn: true },
+    { href: getDashboardHref(), label: 'Dashboard', loggedIn: true },
+  ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -43,14 +80,16 @@ export function Header() {
             <span className="font-bold font-headline inline-block">Shree Anna Connect</span>
           </Link>
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-            {navLinks.map(({ href, label }) => (
-              <Link
-                key={label}
-                href={href}
-                className="transition-colors hover:text-foreground/80 text-foreground/60"
-              >
-                {label}
-              </Link>
+            {navLinks.map(({ href, label, loggedIn }) => (
+              (!loggedIn || user) && (
+                <Link
+                  key={label}
+                  href={href}
+                  className="transition-colors hover:text-foreground/80 text-foreground/60"
+                >
+                  {label}
+                </Link>
+              )
             ))}
           </nav>
         </div>
@@ -75,33 +114,45 @@ export function Header() {
               <ShoppingCart className="h-5 w-5" />
               <span className="sr-only">Shopping Cart</span>
             </Link>
+
           </Button>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <UserCircle className="h-5 w-5" />
-                <span className="sr-only">User menu</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/dashboard">
-                  <LayoutDashboard className="mr-2 h-4 w-4" />
-                  <span>Dashboard</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/login">
+          {isUserLoading || (user && isProfileLoading) ? (
+            <Skeleton className="h-8 w-8 rounded-full" />
+          ) : user && userProfile ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                 <Button variant="ghost" size="icon" className="overflow-hidden rounded-full">
+                    <Avatar>
+                      <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/40/40`} alt={user.displayName || 'User'}/>
+                      <AvatarFallback>{userProfile.name?.charAt(0).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{userProfile.name}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href={getDashboardHref()}>
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    <span>Dashboard</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
-                  <span>Log In</span>
+                  <span>Log Out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+             <Button asChild>
+                <Link href="/login">
+                  Log In
                 </Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </Button>
+          )}
+
 
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
@@ -120,16 +171,18 @@ export function Header() {
                 </div>
                 <nav className="flex-1 mt-6">
                   <ul className="space-y-4">
-                    {navLinks.map(({ href, label }) => (
-                      <li key={label}>
-                        <Link
-                          href={href}
-                          className="text-lg font-medium transition-colors hover:text-primary"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          {label}
-                        </Link>
-                      </li>
+                    {navLinks.map(({ href, label, loggedIn }) => (
+                       (!loggedIn || user) && (
+                        <li key={label}>
+                          <Link
+                            href={href}
+                            className="text-lg font-medium transition-colors hover:text-primary"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            {label}
+                          </Link>
+                        </li>
+                      )
                     ))}
                   </ul>
                 </nav>
