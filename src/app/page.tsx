@@ -143,8 +143,8 @@ function OnboardingStep3() {
                 )
               });
 
-            toast({ title: "Account created successfully!" });
-            router.push('/?step=4');
+            toast({ title: "Account created successfully!", description: "Please log in to continue." });
+            router.push('/login');
 
         } catch (error: any) {
             toast({
@@ -194,48 +194,9 @@ function OnboardingStep3() {
       </main>
       <footer className="p-4 pb-8">
         <Button className="w-full" onClick={handleContinue} disabled={isLoading}>
-          {isLoading ? 'Continuing...' : 'Continue'}
+          {isLoading ? 'Creating Account...' : 'Continue'}
         </Button>
       </footer>
-    </div>
-  );
-}
-
-function OnboardingStep4() {
-  return (
-    <div className="flex flex-col justify-between min-h-screen">
-      <div className="flex-grow">
-        <header className="p-4 flex items-center">
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="/?step=3">
-                    <ArrowLeft/>
-                    <span className="sr-only">Back</span>
-                </Link>
-            </Button>
-            <h1 className="text-lg font-bold flex-grow text-center">Sign up</h1>
-            <div className="w-6"></div>
-        </header>
-        <div className="flex justify-center items-center gap-2 py-4">
-            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
-        </div>
-        <main className="px-4 py-6">
-            <h2 className="text-2xl font-bold mb-8 text-center">Authentication</h2>
-            <div className="space-y-4">
-                <p className="text-center text-muted-foreground">Please sign in or sign up to continue.</p>
-                <div className="flex flex-col space-y-4 pt-6">
-                    <Button className="w-full h-12" asChild>
-                        <Link href="/login">Sign In</Link>
-                    </Button>
-                    <Button className="w-full h-12" variant="outline" asChild>
-                        <Link href="/?step=3">Sign Up</Link>
-                    </Button>
-                </div>
-            </div>
-        </main>
-      </div>
     </div>
   );
 }
@@ -251,8 +212,6 @@ export default function OnboardingPage() {
       return <OnboardingStep2 />;
     case '3':
       return <OnboardingStep3 />;
-    case '4':
-      return <OnboardingStep4 />;
     default:
       return <OnboardingStep1 />;
   }
