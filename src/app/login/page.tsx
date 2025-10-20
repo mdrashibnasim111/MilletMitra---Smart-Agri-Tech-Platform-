@@ -2,8 +2,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import { doc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -20,17 +21,34 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const userDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user]);
+
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+
   useEffect(() => {
-    if (user) {
-      router.push('/home');
+    if (user && userProfile) {
+      const role = userProfile.role;
+      const roleToPath = {
+        'admin': '',
+        'farmer_shg': 'farmer',
+        'fpo': 'fpo',
+        'processor_startup': 'processor',
+        'consumer': 'consumer'
+      };
+      const path = roleToPath[role as keyof typeof roleToPath] ?? 'consumer';
+      router.push(path ? `/dashboard/${path}`: '/dashboard');
     }
-  }, [user, router]);
+  }, [user, userProfile, router]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,12 +64,26 @@ export default function LoginPage() {
     initiateEmailSignIn(auth, email, password);
   };
 
-  if (isUserLoading || user) {
+  if (isUserLoading || isProfileLoading) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
         <p>Loading...</p>
       </div>
     );
+  }
+
+  // If user is logged in but profile is still loading, show loading.
+  // If user is not logged in, show the login form.
+  if(user && !userProfile) {
+     return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-14rem)]">
+        <p>Loading user data...</p>
+      </div>
+    );
+  }
+
+  if (user && userProfile) {
+    return null; // or a redirect component
   }
 
   return (

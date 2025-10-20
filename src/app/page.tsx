@@ -24,8 +24,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Logo } from '@/components/icons';
-import { useAuth, useUser, setDocumentNonBlocking, useFirestore } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useAuth, useUser, useFirestore } from '@/firebase';
+import { doc, setDoc } from 'firebase/firestore';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
@@ -46,17 +46,41 @@ const roles = [
 export default function OnboardingPage() {
   const [step, setStep] = useState(1);
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
+
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/home');
+    }
+  }, [user, isUserLoading, router]);
 
   const handleNext = () => {
     if (step < 3) {
       setStep(step + 1);
-    } else {
-      router.push('/home');
     }
+  };
+  
+  const handleSignupComplete = (role: string) => {
+    const roleToPath = {
+      'farmer_shg': 'farmer',
+      'fpo': 'fpo',
+      'processor_startup': 'processor',
+      'consumer': 'consumer',
+      'admin': ''
+    }
+    router.push(`/dashboard/${roleToPath[role as keyof typeof roleToPath] || ''}`);
   };
 
   const totalSteps = 3;
   const progress = (step / totalSteps) * 100;
+
+  if (isUserLoading || user) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)] py-12 px-4">
@@ -70,7 +94,7 @@ export default function OnboardingPage() {
 
         {step === 1 && <WelcomeStep onNext={handleNext} />}
         {step === 2 && <LanguageStep onNext={handleNext} />}
-        {step === 3 && <ProfileStep onNext={handleNext} />}
+        {step === 3 && <ProfileStep onNext={handleSignupComplete} />}
       </Card>
     </div>
   );
@@ -143,10 +167,9 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
   );
 }
 
-function ProfileStep({ onNext }: { onNext: () => void }) {
+function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
   const auth = useAuth();
   const firestore = useFirestore();
-  const router = useRouter();
   const { toast } = useToast();
 
   const [name, setName] = useState('');
@@ -172,12 +195,17 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
       const userRef = doc(firestore, 'users', user.uid);
       await setDoc(userRef, {
         name,
-        role,
         email,
+        role,
         createdAt: new Date(),
       });
       
-      onNext();
+      toast({
+        title: 'Sign-up successful!',
+        description: 'Your profile has been created.',
+      });
+      onNext(role);
+
     } catch (error: any) {
       console.error('Sign up error:', error);
       toast({
