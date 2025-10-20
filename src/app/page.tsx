@@ -24,7 +24,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Logo } from '@/components/icons';
-import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { doc, setDoc, updateDoc, getDoc } from 'firebase/firestore';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -230,15 +230,23 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
             toast({ variant: "destructive", title: "Missing fields", description: "Please fill out all fields." });
             return;
         }
-        try {
-            const userRef = doc(firestore, 'users', user.uid);
-            await updateDoc(userRef, { name, role });
+        const userRef = doc(firestore, 'users', user.uid);
+        const profileData = { name, role };
+        updateDoc(userRef, profileData)
+          .then(() => {
             toast({ title: 'Profile updated!', description: 'Your profile is now complete.' });
             onNext(role);
-        } catch (error: any) {
-            console.error('Profile update error:', error);
-            toast({ variant: 'destructive', title: 'Update Failed', description: error.message });
-        }
+          })
+          .catch((error) => {
+            errorEmitter.emit(
+              'permission-error',
+              new FirestorePermissionError({
+                path: userRef.path,
+                operation: 'update',
+                requestResourceData: profileData,
+              })
+            );
+          });
         return;
     }
     
@@ -256,12 +264,24 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
       const newUser = userCredential.user;
       
       const userRef = doc(firestore, 'users', newUser.uid);
-      await setDoc(userRef, {
+      const newProfile = {
         name,
         email,
         role,
         createdAt: new Date(),
-      });
+      };
+
+      setDoc(userRef, newProfile)
+        .catch(error => {
+          errorEmitter.emit(
+            'permission-error',
+            new FirestorePermissionError({
+              path: userRef.path,
+              operation: 'create',
+              requestResourceData: newProfile,
+            })
+          );
+        });
       
       toast({
         title: 'Sign-up successful!',
@@ -277,7 +297,6 @@ function ProfileStep({ onNext }: { onNext: (role: string) => void }) {
         });
         setTimeout(() => router.push('/login'), 2000);
       } else {
-        console.error('Sign up error:', error);
         toast({
           variant: 'destructive',
           title: 'Sign-up Failed',

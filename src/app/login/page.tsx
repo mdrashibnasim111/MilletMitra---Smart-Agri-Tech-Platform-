@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
@@ -84,19 +84,31 @@ export default function LoginPage() {
     const provider = new GoogleAuthProvider();
     try {
         const result = await signInWithPopup(auth, provider);
-        const user = result.user;
+        const gUser = result.user;
 
-        const userDocRef = doc(firestore, 'users', user.uid);
+        const userDocRef = doc(firestore, 'users', gUser.uid);
         const userDoc = await getDoc(userDocRef);
 
         if (!userDoc.exists()) {
             // New user, create a document without a role
-            await setDoc(userDocRef, {
-                name: user.displayName,
-                email: user.email,
+            const newUserProfile = {
+                name: gUser.displayName,
+                email: gUser.email,
                 createdAt: new Date(),
                 // role is intentionally omitted
-            });
+            };
+            setDoc(userDocRef, newUserProfile)
+              .catch((error) => {
+                  errorEmitter.emit(
+                    'permission-error',
+                    new FirestorePermissionError({
+                      path: userDocRef.path,
+                      operation: 'create',
+                      requestResourceData: newUserProfile,
+                    })
+                  )
+              });
+
              toast({
                 title: 'Welcome!',
                 description: 'Please complete your profile to continue.',
