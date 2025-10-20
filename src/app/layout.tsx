@@ -23,7 +23,10 @@ export default function RootLayout({
       </head>
       <body className={cn('min-h-screen bg-background font-display antialiased')}>
         <FirebaseClientProvider>
-          {children}
+          <div className="relative flex min-h-screen flex-col">
+            <main className="flex-1">{children}</main>
+          </div>
+          <Toaster />
         </FirebaseClientProvider>
       </body>
     </html>
