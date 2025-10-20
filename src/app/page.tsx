@@ -1,40 +1,96 @@
+
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Label } from "@/components/ui/label"
+import Link from 'next/link';
 
-export default function SplashPage() {
-  const router = useRouter();
+const languages = [
+  { id: 'en', name: 'English' },
+  { id: 'hi', name: 'Hindi' },
+  { id: 'mr', name: 'Marathi' },
+  { id: 'ta', name: 'Tamil' },
+  { id: 'te', name: 'Telugu' },
+  { id: 'kn', name: 'Kannada' },
+  { id: 'pa', name: 'Punjabi' },
+];
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      router.push('/welcome');
-    }, 3000); // Redirect after 3 seconds to match animation time
-
-    return () => clearTimeout(timer);
-  }, [router]);
-
+function OnboardingStep1() {
   return (
-    <div className="relative flex flex-col min-h-screen w-full justify-between items-center p-8">
-      <div className="flex-grow flex flex-col items-center justify-center w-full">
-        <div className="w-full max-w-xs aspect-square rounded-full overflow-hidden mb-8">
-          <div
-            className="w-full h-full bg-center bg-no-repeat bg-cover"
-            style={{
-              backgroundImage:
-                'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkk8NdI_0VbTedNLF95FD7cKqUeE4fVXMdNH4hbKePzEPdK4FVXkMj28GhTXpWyrq1VmrMcVEctqtVF-39lVBcdPH0yJ9G3KEkgHAu_KMvIU6UbAxVJ2OugDLylon-03WcIGvq7_5CizIkqKtvZqkX1sRhvcxbm713JGI6QMrT4bedFloS3GTIoYSJcxVRDGq0vSCIrVQsH_l-vgaPD9cOWd7o4IuZ28i_YA7_b7cGU1W_rEpCaS__OPxBEUTxAsAJDnE3cYmydV4")',
-            }}
-          ></div>
+    <div className="flex h-screen flex-col">
+      <header className="p-4">
+        <h1 className="text-center text-lg font-bold">Sign Up</h1>
+      </header>
+      <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+        <div className="space-y-4">
+          <h2 className="text-3xl font-bold tracking-tight">Welcome to Millet Connect</h2>
+          <p className="text-base text-foreground/80">
+            Let's get you started with connecting to the world of millets.
+          </p>
         </div>
-      </div>
-      <div className="w-full max-w-md text-center">
-        <h1 className="text-2xl font-bold text-foreground leading-tight tracking-tight mb-4">
-          Connecting Farmers, SHGs, FPOs, Processors, and Consumers
-        </h1>
-        <div className="w-full bg-primary/20 dark:bg-primary/30 rounded-full h-2.5">
-          <div className="bg-primary h-2.5 rounded-full progress-bar" style={{ animation: 'fill-progress 2.5s ease-in-out forwards' }}></div>
+      </main>
+      <footer className="p-6">
+        <div className="flex w-full items-center justify-center gap-2 pb-8">
+          <div className="h-2 w-2 rounded-full bg-primary"></div>
+          <div className="h-2 w-2 rounded-full bg-accent"></div>
+          <div className="h-2 w-2 rounded-full bg-accent"></div>
+          <div className="h-2 w-2 rounded-full bg-accent"></div>
         </div>
-      </div>
+        <Button className="w-full" asChild>
+            <Link href="/?step=2">Get Started</Link>
+        </Button>
+      </footer>
     </div>
   );
+}
+
+function OnboardingStep2() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <header className="flex items-center p-4">
+        <Button variant="ghost" size="icon" asChild>
+            <Link href="/?step=1">
+                <ArrowLeft/>
+                <span className="sr-only">Back</span>
+            </Link>
+        </Button>
+        <h1 className="text-lg font-bold text-center flex-1 pr-10">Language</h1>
+      </header>
+      <main className="flex-grow px-4">
+        <h2 className="text-2xl font-bold mb-6">Select your preferred language</h2>
+        <RadioGroup defaultValue="en" className="space-y-3">
+          {languages.map(lang => (
+             <Label key={lang.id} htmlFor={`lang-${lang.id}`} className="flex items-center justify-between p-4 rounded-lg border has-[:checked]:border-primary has-[:checked]:bg-primary/10 dark:has-[:checked]:bg-primary/20 transition-colors duration-200">
+                <span className="font-medium">{lang.name}</span>
+                <RadioGroupItem value={lang.id} id={`lang-${lang.id}`} />
+             </Label>
+          ))}
+        </RadioGroup>
+      </main>
+      <footer className="p-4 pb-8">
+        <Button className="w-full" asChild>
+            <Link href="/?step=3">Next</Link>
+        </Button>
+      </footer>
+    </div>
+  );
+}
+
+export default function OnboardingPage() {
+  const searchParams = useSearchParams();
+  const step = searchParams.get('step') || '1';
+
+  switch (step) {
+    case '1':
+      return <OnboardingStep1 />;
+    case '2':
+      return <OnboardingStep2 />;
+    // Add other cases for more steps here
+    default:
+      return <OnboardingStep1 />;
+  }
 }
