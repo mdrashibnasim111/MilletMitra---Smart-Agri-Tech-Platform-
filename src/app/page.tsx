@@ -16,6 +16,7 @@ import { useAuth } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const languages = [
   { id: 'en', name: 'English' },
@@ -135,7 +136,6 @@ function OnboardingStep3() {
   );
 }
 
-
 function OnboardingStep4() {
   const router = useRouter();
   const auth = useAuth();
@@ -144,15 +144,32 @@ function OnboardingStep4() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [district, setDistrict] = useState('');
-  const [role, setRole] = useState<string>('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [agreed, setAgreed] = useState(false);
+  const [role, setRole] = useState<string>('consumer'); // Default role
 
-  const handleContinue = async () => {
-    if (!name || !email || !password || !district || !role) {
+  const handleSignUp = async () => {
+    if (!name || !email || !password || !confirmPassword) {
       toast({
         variant: "destructive",
         title: "Missing fields",
-        description: "Please fill out all fields to complete your profile.",
+        description: "Please fill out all fields.",
+      });
+      return;
+    }
+    if (password !== confirmPassword) {
+      toast({
+        variant: "destructive",
+        title: "Passwords do not match",
+        description: "Please re-enter your password.",
+      });
+      return;
+    }
+    if (!agreed) {
+      toast({
+        variant: "destructive",
+        title: "Terms and Conditions",
+        description: "You must agree to the terms and conditions.",
       });
       return;
     }
@@ -166,8 +183,7 @@ function OnboardingStep4() {
         const profileData = {
           name,
           email,
-          district,
-          role,
+          role, // Use the default or selected role
           createdAt: serverTimestamp(),
         };
 
@@ -207,50 +223,86 @@ function OnboardingStep4() {
   };
 
   return (
-    <div className="flex flex-col justify-between min-h-screen">
-      <div className="flex-grow">
-        <header className="p-4 flex items-center">
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/?step=3">
-              <ArrowLeft />
-              <span className="sr-only">Back</span>
-            </Link>
-          </Button>
-          <h1 className="text-lg font-bold flex-grow text-center pr-10">Sign up</h1>
-        </header>
-        <div className="flex justify-center items-center gap-2 py-4">
-           <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-accent"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
-        </div>
-        <main className="px-4 py-6">
-          <h2 className="text-2xl font-bold mb-8">Complete Profile</h2>
-          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-            <Input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
-            <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <Input placeholder="District" value={district} onChange={(e) => setDistrict(e.target.value)} />
-            <Select onValueChange={setRole} value={role}>
-              <SelectTrigger>
-                <SelectValue placeholder="Role" />
-              </SelectTrigger>
-              <SelectContent>
-                {roles.filter(r => r.value !== 'admin').map(r => (
-                  <SelectItem key={r.value} value={r.value}>
-                    {r.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </form>
-        </main>
-      </div>
-      <div className="p-4 pb-8">
-        <Button className="w-full" onClick={handleContinue}>
-          Continue
+    <div className="flex flex-col min-h-screen">
+      <header className="flex items-center p-4">
+        <Button variant="ghost" size="icon" asChild>
+          <Link href="/?step=3">
+            <ArrowLeft />
+            <span className="sr-only">Back</span>
+          </Link>
         </Button>
-      </div>
+        <h1 className="flex-1 text-center text-xl font-bold pr-10">Sign Up</h1>
+      </header>
+      <main className="flex-grow flex flex-col justify-center px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-md mx-auto space-y-6">
+          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleSignUp(); }}>
+            <div>
+              <Label htmlFor="full-name">Full Name</Label>
+              <Input
+                id="full-name"
+                placeholder="Enter your full name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="email-phone">Email/Phone</Label>
+              <Input
+                id="email-phone"
+                placeholder="Enter your email or phone"
+                type="text"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                placeholder="Enter your password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Input
+                id="confirm-password"
+                placeholder="Confirm your password"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+            <div className="flex items-center">
+              <Checkbox
+                id="terms"
+                checked={agreed}
+                onCheckedChange={(checked) => setAgreed(checked as boolean)}
+              />
+              <Label htmlFor="terms" className="ml-2 block text-sm">
+                I agree to the <Link href="#" className="font-medium text-primary hover:text-primary/80">Terms and Conditions</Link>
+              </Label>
+            </div>
+            <div>
+              <Button type="submit" className="w-full text-base font-bold">
+                Sign Up
+              </Button>
+            </div>
+          </form>
+        </div>
+      </main>
+      <footer className="pb-6 pt-4 text-center">
+        <p className="text-sm">
+          Already have an account? <Link href="/login" className="font-medium text-primary hover:text-primary/80">Sign In</Link>
+        </p>
+      </footer>
     </div>
   );
 }
