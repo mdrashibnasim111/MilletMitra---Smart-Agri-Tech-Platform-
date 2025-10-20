@@ -46,7 +46,6 @@ function OnboardingStep1() {
           <div className="h-2 w-2 rounded-full bg-primary"></div>
           <div className="h-2 w-2 rounded-full bg-accent"></div>
           <div className="h-2 w-2 rounded-full bg-accent"></div>
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
         </div>
         <Button className="w-full" asChild>
             <Link href="/?step=2">Get Started</Link>
@@ -81,12 +80,13 @@ function OnboardingStep2() {
       </main>
       <footer className="p-4 pb-8">
         <Button className="w-full" asChild>
-            <Link href="/login">Next</Link>
+            <Link href="/home">Next</Link>
         </Button>
       </footer>
     </div>
   );
 }
+
 
 export default function OnboardingPage() {
   const searchParams = useSearchParams();
