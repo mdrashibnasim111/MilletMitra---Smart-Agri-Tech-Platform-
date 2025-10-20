@@ -1,4 +1,5 @@
 
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, HeartHandshake, Leaf, LineChart, ShoppingCart } from 'lucide-react';
@@ -34,7 +35,7 @@ export default function HomePage() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="secondary">
-                  <Link href="/?step=3">Join as a Farmer</Link>
+                  <Link href="/join-farmer">Join as a Farmer</Link>
                 </Button>
               </div>
             </div>
@@ -138,7 +139,7 @@ export default function HomePage() {
               <CardContent>
                 <p className="text-sm text-muted-foreground">List your produce, get fair pricing, and connect with a national market.</p>
                 <Button variant="link" className="px-0 mt-2" asChild>
-                  <Link href="/?step=3">Register as a Farmer <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/join-farmer">Register as a Farmer <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
