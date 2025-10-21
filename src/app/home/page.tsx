@@ -29,7 +29,7 @@ export default function HomePage() {
               </div>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
                 <Button asChild size="lg">
-                  <Link href="#products">
+                  <Link href="/products">
                     Explore Products
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
@@ -115,8 +115,8 @@ export default function HomePage() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Button size="lg" variant="outline">
-              <Link href="#">View All Products</Link>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/products">View All Products</Link>
             </Button>
           </div>
         </div>
