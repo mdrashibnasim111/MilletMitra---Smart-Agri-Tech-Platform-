@@ -13,6 +13,8 @@ import {
 } from '@/components/ui/select';
 import { Search, Star, ShoppingCart } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 // Group products by category
 const productCategories = products.reduce((acc, product) => {
@@ -27,7 +29,7 @@ const productCategories = products.reduce((acc, product) => {
 
 function ProductShowcaseCard({ product }: { product: Product }) {
   return (
-    <div className="bg-white dark:bg-card rounded-xl overflow-hidden shadow-md">
+    <div className="bg-card rounded-xl overflow-hidden shadow-md">
       <Image
         alt={product.name}
         className="w-full h-40 object-cover"
@@ -40,7 +42,9 @@ function ProductShowcaseCard({ product }: { product: Product }) {
         <div className="flex justify-between items-start">
           <div>
             <h3 className="font-bold text-lg text-card-foreground">{product.name}</h3>
-            <p className="text-lg font-bold text-primary mt-1">₹{product.minPrice.toFixed(2)} - ₹{product.maxPrice.toFixed(2)}/{product.unit}</p>
+            <p className="text-lg font-bold text-primary mt-1">
+                ₹{product.minPrice.toFixed(2)} - ₹{product.maxPrice.toFixed(2)}/{product.unit}
+            </p>
           </div>
           <div className="flex items-center gap-1 text-muted-foreground">
             <Star className="text-yellow-500 fill-yellow-500" size={20} />
@@ -52,6 +56,9 @@ function ProductShowcaseCard({ product }: { product: Product }) {
           <span>{product.reviews > 1000 ? `${(product.reviews / 1000).toFixed(1)}k` : product.reviews}+ purchased</span>
         </div>
         <p className="text-sm text-muted-foreground mt-3">{product.description}</p>
+        <Button asChild className="w-full mt-4">
+            <Link href={`/products/${product.id}`}>Explore</Link>
+        </Button>
       </div>
     </div>
   )
@@ -91,11 +98,14 @@ export default function ProductsPage() {
 
   return (
     <main className="px-4 py-6">
+      <div className="text-center mb-6">
+        <h1 className="text-4xl font-bold">Explore Millets</h1>
+      </div>
       <div className="mb-6 flex gap-3">
         <div className="relative flex-grow">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            className="w-full bg-white dark:bg-card border border-border text-card-foreground rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="w-full bg-card border border-border text-card-foreground rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
             placeholder="Search for millets (e.g., Bajra, Ragi)..."
             type="text"
             value={searchTerm}
@@ -104,7 +114,7 @@ export default function ProductsPage() {
         </div>
         <div className="relative">
           <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-            <SelectTrigger className="w-full appearance-none bg-white dark:bg-card border border-border text-card-foreground rounded-lg py-3 px-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50">
+            <SelectTrigger className="w-full appearance-none bg-card border border-border text-card-foreground rounded-lg py-3 px-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50">
               <SelectValue placeholder="All Categories" />
             </SelectTrigger>
             <SelectContent>
