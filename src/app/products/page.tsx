@@ -78,7 +78,8 @@ export default function ProductsPage() {
     for (const category in categories) {
       const filteredProducts = categories[category].filter(product =>
         product.name.toLowerCase().includes(lowercasedFilter) ||
-        product.description.toLowerCase().includes(lowercasedFilter)
+        product.description.toLowerCase().includes(lowercasedFilter) ||
+        product.category.toLowerCase().includes(lowercasedFilter)
       );
       if (filteredProducts.length > 0) {
         filtered[category] = filteredProducts;
