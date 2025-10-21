@@ -1,7 +1,7 @@
 
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Star, Filter, ShoppingCart } from 'lucide-react';
+import { Star, Filter, ShoppingCart, Bolt } from 'lucide-react';
 
 import { products as allProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -63,9 +63,16 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                                 <span className="text-xs font-semibold">{variety.rating}</span>
                             </div>
                             <div className="mt-3 flex-grow flex flex-col justify-end">
-                                <Button variant={variety.id === 'prod_004' ? 'default' : 'secondary'} size="sm" className="w-full">
-                                    {variety.id === 'prod_004' ? 'Buy Now' : 'Add to Cart'}
-                                </Button>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <Button variant="default" size="sm">
+                                    <Bolt className="mr-2 h-4 w-4" />
+                                    Buy Now
+                                  </Button>
+                                  <Button variant="secondary" size="sm">
+                                    <ShoppingCart className="mr-2 h-4 w-4" />
+                                    Add
+                                  </Button>
+                                </div>
                             </div>
                         </div>
                     </div>
