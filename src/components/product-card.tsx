@@ -51,7 +51,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
         <div className="text-xl font-bold font-headline text-accent">
-          ₹{product.price.toFixed(2)}
+        ₹{product.minPrice.toFixed(2)} - ₹{product.maxPrice.toFixed(2)}
           <span className="text-sm font-normal text-muted-foreground">/{product.unit}</span>
         </div>
         <Button asChild size="sm">

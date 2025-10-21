@@ -40,7 +40,7 @@ function ProductShowcaseCard({ product }: { product: Product }) {
         <div className="flex justify-between items-start">
           <div>
             <h3 className="font-bold text-lg text-card-foreground">{product.name}</h3>
-            <p className="text-lg font-bold text-primary mt-1">₹{product.price.toFixed(2)}/{product.unit}</p>
+            <p className="text-lg font-bold text-primary mt-1">₹{product.minPrice.toFixed(2)} - ₹{product.maxPrice.toFixed(2)}/{product.unit}</p>
           </div>
           <div className="flex items-center gap-1 text-muted-foreground">
             <Star className="text-yellow-500 fill-yellow-500" size={20} />
@@ -96,7 +96,7 @@ export default function ProductsPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             className="w-full bg-white dark:bg-card border border-border text-card-foreground rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
-            placeholder="Search for millets..."
+            placeholder="Search for millets (e.g., Bajra, Ragi)..."
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}

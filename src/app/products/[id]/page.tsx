@@ -45,7 +45,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           <Separator />
           <p className="text-lg">{product.description}</p>
           <div className="text-4xl font-bold font-headline text-accent">
-            ₹{product.price.toFixed(2)}
+          ₹{product.minPrice.toFixed(2)} - ₹{product.maxPrice.toFixed(2)}
             <span className="text-lg font-normal text-muted-foreground"> / {product.unit}</span>
           </div>
           <div className="flex flex-wrap gap-2">
