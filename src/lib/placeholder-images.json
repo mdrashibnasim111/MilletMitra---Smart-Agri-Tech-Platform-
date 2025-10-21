@@ -3,73 +3,91 @@
     {
       "id": "prod_001",
       "description": "A bowl of pearl millet grains.",
-      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBfj-x4LrjXiE2ixcfPPLPSers05KTI6vo-ky4yns1o66VWSMilZulmbyqteBtJtxwECQcK0vmCvJWCSB2_HNod9j65sgfLNO62GguI2OShc0BVXRU3Cx_17tRFRKTYMzKxhUSvAXVfrUC3T7yvSNuZHWOhdPDvM93w3aqvfEdUnz6vnPQ5WJLvlROaW-3nX_5OD6ILq03fRt-iyCcN4oyxK7xbnCYmhYcqZ7TWlqnCgaYtStRPJJM50rA6FjsJTDFrn5VNXCB6br4",
       "imageHint": "pearl millet"
     },
     {
       "id": "prod_002",
       "description": "A pile of finger millet grains.",
-      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBl2JsSOj3GReBF7gKtyTYsy45dPxZWlf9kY8z2AVKxm6GTM-Ag0vb_yj6i-XKVGmkYDRESbxc053Um8_d1_mTIbRU_BBxZJ5iPigsfLQSKVnfZzzkswDvbWOEm0J0rYO-gWkMOdc1J7pjo86bBumunOjg8C9pnFJyZBpK_bEQvG0-EEMK03i0JmRd0kyPLluRt9_pdlv2ldgLyngXjmUBZNrNA4xVAzuyknauFl18d0z9XruPG3i29kqdPOukpqTEXhBKL53NpQz4",
       "imageHint": "finger millet"
     },
     {
       "id": "prod_003",
       "description": "Foxtail millet in a rustic setting.",
-      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBHbCwKDEyEkDazbNwjkEptnWch63oFtzJuB7ToRGNSn1zwzwkKGmwTmelMckkdVCrrE2ygF_XHZNbfRRf8BnPyZ26rKNKP9b2fN2mF4fQ8HdPxgusnR7NZB0_cDt14COr9hKGD2v1OWYjHB_uqUDPIlEAlwMELPSR5ldsokxEeueP5rPSSUZWLOL2cnQR29dNDII7gYSKbT1QC716WKJNt-yWpE4jqUUFCRxiO-tru_1hBpawwl2oZXAAybNdV4vK15BD6jazNs9A",
       "imageHint": "foxtail millet"
     },
     {
       "id": "prod_004",
       "description": "Sorghum grains in a sack.",
-      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuD-vK0Jgp4odCD0TZtQDPHQUEqrBA2-d3LpINzAzaQ3KV_vDB7tkLCP8Qm8tviUm68C4chEw3LJbTAhsdBfMCgxCQgDs7TOwLaBZfBrMCskNRh_SSuw19NV87UArSYZzJqlEqnYKCHui5s4s8GSpYs82kviBruQaM8nGMGPH_hRsBWDpeDzary__iQe5lkR49lCl-GHkYo2slndMByJlmI213ZLo-8pqExZTWJW5wSzbiFOObzNqlp0IcxDsrt7JpMbEb6S520RYZ8",
       "imageHint": "sorghum grains"
     },
     {
       "id": "prod_005",
-      "description": "A close-up of kodo millet.",
-      "imageUrl": "https://picsum.photos/seed/105/600/400",
-      "imageHint": "kodo millet"
+      "description": "Red Sorghum grains.",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuC_GEERxtfHBpHZqQ44KNdjc6W631QQndMJPTGJuHcyburZQmghPcqjXJZNREuXQ-sARj6ynQn-GjTPpC5vqNOnZj1CfGQXxAyqdSnDhZac2Rn7mpUjLFhT3UxUK6WCzS0Npi3y3JdLTONDDEWRJMdKG1-RaxCV7ijjfZ_24ezr15RA548wkFDtyCiJSNqRWAXklhsiq4S6O_mSbPMQ0fLK5TehzF4U8_M_t040qnY2l8pj8KBD2eFZIwDBrtOpIAU6gXFjywbY1pA",
+      "imageHint": "red sorghum"
     },
     {
       "id": "prod_006",
-      "description": "Barnyard millet in a wooden bowl.",
-      "imageUrl": "https://picsum.photos/seed/106/600/400",
-      "imageHint": "barnyard millet"
+      "description": "A close-up of kodo millet.",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBa_PKEYAKhC_8ARX6HnLhTMpaCot2ouB5wPxR_L50IVIgxyD9cHdPDRkCPD_NN916wLIchZHkv7p7qZndT1L66RRsEqOPZBeEccUcn5EIKRwarRjQx0lPt3wWipy3LZiajZEJ_VtTMYR2ze8leYjQgkSDOZlfugLqkRwmRqM24DqvbjkvpL_ivEq63QVZgcDWbkosgi3u8piiv9REL-55NiQ2G7azUf-vwbVuBV4g_Sfr1b92XlG7a5jyH0-367BVGtq012IUf0i0",
+      "imageHint": "kodo millet"
     },
     {
       "id": "prod_007",
-      "description": "A package of organic millet flour.",
-      "imageUrl": "https://picsum.photos/seed/107/600/400",
-      "imageHint": "millet flour"
+      "description": "Barnyard millet in a wooden bowl.",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuChspGwveIXD-a67kb9LBM75xJzvD8lwdud5FZOFhcrNXyeI2D7VrTYnFfnlEHeht4Lm2XPqjqp-diCF4-3cpDhmyCz3nA9oaS4Y28-takI1INZdKH4CXXIU1NlOHpZu42_0pMpqmkw_UtzbTY4jvuI9zuI9fS9icDDO0R0f-oTyOPqdOeLZ36UZj8gtzkXzNt6zsF9iRr_tzOFSwOxOyBaTsUMdeNFJ_wF6fXjn3egioCBJUK90BfGq_2VpgrzLysE_XOZneni5_w",
+      "imageHint": "barnyard millet"
     },
     {
       "id": "prod_008",
-      "description": "Ready-to-eat millet porridge.",
-      "imageUrl": "https://picsum.photos/seed/108/600/400",
-      "imageHint": "millet porridge"
+      "description": "A package of organic millet flour.",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBGMo-72lf5e17TzBSGIq_6GHAXR3cZ3Y-wRUTzKXZbnco59-_oyhdRjOzW6VPky2En2mm4Q3gkmzn0s4PYgCAFVWnOvDkLQuMEwbCIh2-6oNJB_YRACd6rB298EA3nP2VFzPIV7GBayLQdYWbzluXikJYB7DTCGtNtkIuMNs5XVUX5g-bmYs_093C4IDP06VUOWtCbPl071CmJpU4eyZeeDs36AF3neiRF-o0QvHjINts3p4Mt8s1EqABysE5lgmcbkHcVKUxiLKo",
+      "imageHint": "little millet"
+    },
+    {
+      "id": "prod_009",
+      "description": "Proso Millet",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuDqAAPJErJ7G-EXIMxhzNMBRS6fuFl_yqcQgvUs8Ogg1X9ToYIYqNAc7PGo0wpkn9Vg7jnZD468EABi_7c3cA3yGjVVFj56d3opc8RYsijXiddlQyqMb7QEqbs6ZnojXcRVkPUD-liNtQhJaY3JhR_fve9dawpXY2tkp33beoxeXpEJXYqtwyBtUCTL_DmjL6lX2_LoOkj6kVHFOF7LfN09eblhvDrn2LK-I_qI32MEGCStPAqvHOr9hd1KWTWFDDqO7VKzmAQbVw8",
+      "imageHint": "proso millet"
+    },
+    {
+      "id": "prod_010",
+      "description": "Buckwheat",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuCK3ofNC3pZTjpbZjEsKEtASWcp6e2ycnu4JbP-ltEziXtJaE-V4NREKnrvpsbGTgTG_n4mtQIfSiv6gI1tTStT-gy0akHQjfewXTdNppA_NsdntA8EVJiwljdbpRXBA4EtVaOg44I-PLQmXfZJrESQwkWeexdmyhImK2Z8hE8QZMP5LWVUWTo_DY_NYRkNTBIBHDQRZATJLqQwPa7Ef-zyZXLGx2v8lAt8ealVIu8L3PuK6AfrHKIkxuafhUKRaVHesJvHz0OL7a4",
+      "imageHint": "buckwheat"
+    },
+    {
+      "id": "prod_011",
+      "description": "Amaranth",
+      "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuD1ufKZunF72-CXD-jeA_8nN4XKrV4wRQmrHf3ADvNkCz1z-iMNFOi_T39uWwmWHS9wlfRe0enjqeGTikPT3JqhCfImnZvrJs1g-iPivvQ3stn4RpVvexHan5tyWIVg8XOk_kfCgQ_T0bWn9txATHqBF0utwE11NiILPcjvx25mq21hnLNHwNMgr5o6soKg6wZbamcrKKigaz7hGczNn1B4UEXWwN2f6dpJAn8-QjJ0nW3juLTamFXjNE1LnfKw5pxyarXmR6ETAJ_k",
+      "imageHint": "amaranth"
     },
     {
       "id": "user_1",
       "description": "Profile picture for a farmer.",
-      "imageUrl": "https://picsum.photos/seed/201/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1665281875409-805601db83d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmYXJtZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA5NTQwNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "farmer portrait"
     },
     {
       "id": "user_2",
       "description": "Profile picture for a buyer.",
-      "imageUrl": "https://picsum.photos/seed/202/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1578295113955-a850c30678ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBzaG9wcGluZ3xlbnwwfHx8fDE3NjEwNDM0MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person shopping"
     },
     {
       "id": "user_3",
       "description": "Profile picture for a processor.",
-      "imageUrl": "https://picsum.photos/seed/203/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1589793463357-5fb813435467?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYWN0b3J5JTIwd29ya2VyfGVufDB8fHx8MTc2MTAzODM3NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "factory worker"
     },
     {
       "id": "hero_image",
       "description": "A vibrant field of millet crops at sunset.",
-      "imageUrl": "https://picsum.photos/seed/301/1600/900",
+      "imageUrl": "https://images.unsplash.com/photo-1650192559558-d691bf19568e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaWxsZXQlMjBmaWVsZHxlbnwwfHx8fDE3NjA5ODg5NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "millet field"
     }
   ]

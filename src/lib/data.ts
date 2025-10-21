@@ -101,8 +101,8 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 950,
     image: {
-      src: findImage('prod_004'), // Re-using image for now
-      hint: findImageHint('prod_004'),
+      src: findImage('prod_005'),
+      hint: findImageHint('prod_005'),
     },
     certifications: ['FSSAI Approved'],
     description: 'Red sorghum has a heartier, nuttier flavor than white sorghum and a higher concentration of certain antioxidants. It\'s excellent for brewing, animal feed, and adding color to dishes.',
@@ -118,8 +118,8 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 900,
     image: {
-      src: findImage('prod_005'),
-      hint: findImageHint('prod_005'),
+      src: findImage('prod_006'),
+      hint: findImageHint('prod_006'),
     },
     certifications: ['Organic Certified', 'Fair Trade'],
     description: 'Kodo millet is easily digestible and rich in phytochemicals and antioxidants. It helps in detoxifying the body and is beneficial for postmenopausal women.',
@@ -135,8 +135,8 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 1500,
     image: {
-      src: findImage('prod_006'),
-      hint: findImageHint('prod_006'),
+      src: findImage('prod_007'),
+      hint: findImageHint('prod_007'),
     },
     certifications: ['Organic Certified'],
     description: 'With the lowest carbohydrate content among all millets, barnyard millet is ideal for weight management. It\'s a great rice substitute, especially during fasting periods.',
@@ -152,8 +152,8 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 1100,
     image: {
-      src: 'https://picsum.photos/seed/109/600/400',
-      hint: 'little millet'
+      src: findImage('prod_008'),
+      hint: findImageHint('prod_008'),
     },
     certifications: ['Non-GMO'],
     description: 'Little millet cooks faster than other millets. It\'s a good source of B-vitamins and minerals like magnesium. Ideal for those with an active lifestyle and for making quick, nutritious meals.',
@@ -169,8 +169,8 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 800,
     image: {
-      src: 'https://picsum.photos/seed/110/600/400',
-      hint: 'proso millet'
+      src: findImage('prod_009'),
+      hint: findImageHint('prod_009'),
     },
     certifications: ['FSSAI Approved'],
     description: 'Proso millet has a significant amount of protein and is rich in amino acids. It has a low glycemic index, which is beneficial for diabetics. It can be used in soups, salads, and as a cereal grain.',
@@ -186,8 +186,8 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 2200,
     image: {
-      src: 'https://picsum.photos/seed/111/600/400',
-      hint: 'buckwheat'
+      src: findImage('prod_010'),
+      hint: findImageHint('prod_010'),
     },
     certifications: ['Organic Certified'],
     description: 'Despite its name, buckwheat is not a type of wheat but a fruit seed. It\'s a great source of high-quality protein and rutin, an antioxidant that improves circulation. Used for noodles, pancakes, and porridge.',
@@ -203,8 +203,8 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 1900,
     image: {
-      src: 'https://picsum.photos/seed/112/600/400',
-      hint: 'amaranth'
+      src: findImage('prod_011'),
+      hint: findImageHint('prod_011'),
     },
     certifications: ['Non-GMO'],
     description: 'Amaranth is a pseudo-cereal packed with protein, fiber, and micronutrients. It has a nutty, earthy flavor and can be popped like popcorn, cooked into porridge, or used as flour.',
