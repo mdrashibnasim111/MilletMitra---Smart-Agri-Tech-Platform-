@@ -27,7 +27,7 @@ const productCategories = products.reduce((acc, product) => {
 
 function ProductShowcaseCard({ product }: { product: Product }) {
   return (
-    <div className="bg-white dark:bg-background-dark/50 rounded-xl overflow-hidden shadow-md">
+    <div className="bg-white dark:bg-card rounded-xl overflow-hidden shadow-md">
       <Image
         alt={product.name}
         className="w-full h-40 object-cover"
@@ -39,19 +39,19 @@ function ProductShowcaseCard({ product }: { product: Product }) {
       <div className="p-4">
         <div className="flex justify-between items-start">
           <div>
-            <h3 className="font-bold text-lg text-background-dark dark:text-background-light">{product.name}</h3>
-            <p className="text-lg font-bold text-primary mt-1">₹{product.price.toFixed(2)}/kg</p>
+            <h3 className="font-bold text-lg text-card-foreground">{product.name}</h3>
+            <p className="text-lg font-bold text-primary mt-1">₹{product.price.toFixed(2)}/{product.unit}</p>
           </div>
-          <div className="flex items-center gap-1 text-background-dark/80 dark:text-background-light/80">
+          <div className="flex items-center gap-1 text-muted-foreground">
             <Star className="text-yellow-500 fill-yellow-500" size={20} />
             <span className="text-sm font-semibold">{product.rating}</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-background-dark/60 dark:text-background-light/60 mt-2 text-sm">
+        <div className="flex items-center gap-2 text-muted-foreground mt-2 text-sm">
           <ShoppingCart size={16} />
           <span>{product.reviews > 1000 ? `${(product.reviews / 1000).toFixed(1)}k` : product.reviews}+ purchased</span>
         </div>
-        <p className="text-sm text-background-dark/80 dark:text-background-light/80 mt-3">{product.description}</p>
+        <p className="text-sm text-muted-foreground mt-3">{product.description}</p>
       </div>
     </div>
   )
@@ -92,9 +92,9 @@ export default function ProductsPage() {
     <main className="px-4 py-6">
       <div className="mb-6 flex gap-3">
         <div className="relative flex-grow">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-background-dark/50 dark:text-background-light/50" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            className="w-full bg-white dark:bg-background-dark/50 border border-background-dark/20 dark:border-background-light/20 text-background-dark dark:text-background-light rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="w-full bg-white dark:bg-card border border-border text-card-foreground rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
             placeholder="Search for millets..."
             type="text"
             value={searchTerm}
@@ -103,11 +103,11 @@ export default function ProductsPage() {
         </div>
         <div className="relative">
           <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-            <SelectTrigger className="w-full appearance-none bg-white dark:bg-background-dark/50 border border-background-dark/20 dark:border-background-light/20 text-background-dark dark:text-background-light rounded-lg py-3 px-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50">
-              <SelectValue placeholder="All" />
+            <SelectTrigger className="w-full appearance-none bg-white dark:bg-card border border-border text-card-foreground rounded-lg py-3 px-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50">
+              <SelectValue placeholder="All Categories" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="all">All Categories</SelectItem>
               {Object.keys(productCategories).map(category => (
                 <SelectItem key={category} value={category}>{category}</SelectItem>
               ))}
@@ -116,16 +116,20 @@ export default function ProductsPage() {
         </div>
       </div>
       <div className="space-y-8">
-        {Object.entries(filteredCategories).map(([category, products]) => (
-          <div key={category}>
-            <h2 className="text-2xl font-bold text-background-dark dark:text-background-light mb-4">{category}</h2>
-            <div className="space-y-6">
-              {products.map(product => (
-                <ProductShowcaseCard key={product.id} product={product} />
-              ))}
+        {Object.entries(filteredCategories).length > 0 ? (
+          Object.entries(filteredCategories).map(([category, products]) => (
+            <div key={category}>
+              <h2 className="text-2xl font-bold text-foreground mb-4">{category}</h2>
+              <div className="space-y-6">
+                {products.map(product => (
+                  <ProductShowcaseCard key={product.id} product={product} />
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))
+        ) : (
+          <p className="text-center text-muted-foreground">No products found.</p>
+        )}
       </div>
     </main>
   );
