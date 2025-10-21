@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
+import { Header } from '@/components/layout/header';
 
 export const metadata: Metadata = {
   title: 'Millet Connect',
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body className={cn('min-h-screen bg-background font-display antialiased')}>
         <FirebaseClientProvider>
           <div className="relative flex min-h-screen flex-col">
+            <Header />
             <main className="flex-1">{children}</main>
           </div>
           <Toaster />

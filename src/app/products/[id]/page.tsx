@@ -52,6 +52,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                             <div className="mt-3 flex-grow flex flex-col justify-end">
                                 <div className="grid grid-cols-2 gap-2">
                                   <Button variant="default" size="sm">
+                                    <Bolt className="mr-2 h-4 w-4" />
                                     Buy Now
                                   </Button>
                                   <Button variant="secondary" size="sm">
