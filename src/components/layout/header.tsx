@@ -30,15 +30,106 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 
-export function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+function UserNav() {
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
   const router = useRouter();
 
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push('/');
+    } catch (error) {
+      console.error("Error signing out: ", error);
+    }
+  };
+
+  const getDashboardHref = () => {
+    if (!userProfile || !userProfile.role) {
+      return "/login";
+    }
+    const role = userProfile.role as string;
+    const roleToPath: Record<string, string> = {
+      'admin': '/dashboard',
+      'farmer_shg': '/home/farmer',
+      'fpo': '/dashboard/fpo',
+      'processor_startup': '/home/processor',
+      'consumer': '/home/consumer'
+    };
+    return roleToPath[role] || '/home';
+  }
+
+
+  if (isUserLoading || (user && isProfileLoading)) {
+    return <Skeleton className="h-10 w-10 rounded-full" />;
+  }
+  
+  if (user && userProfile) {
+    return (
+       <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="outline"
+            size="icon"
+            className="overflow-hidden rounded-full"
+          >
+            <Avatar>
+              <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/40/40`} alt={userProfile.name} />
+              <AvatarFallback>{userProfile.name?.[0]?.toUpperCase()}</AvatarFallback>
+            </Avatar>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>{userProfile.name}</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link href={getDashboardHref()}>
+                <LayoutDashboard className="mr-2 h-4 w-4" />
+                Dashboard
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <UserCircle className="mr-2 h-4 w-4" />
+            Profile
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleLogout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
+
+  return (
+    <Button asChild>
+      <Link href="/?step=1">
+        Sign Up
+      </Link>
+    </Button>
+  )
+}
+
+export function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user } = useUser();
+
   const navLinks = [
-    { href: '/home', label: 'Home'},
-    { href: '/home#products', label: 'Products'},
-    { href: '/dashboard', label: 'Dashboard'},
+    { href: '/home', label: 'Home', guest: true },
+    { href: '/home#products', label: 'Products', guest: true },
+    { href: '/dashboard', label: 'Dashboard', guest: false },
   ];
+
+  const filteredNavLinks = navLinks.filter(link => user || link.guest);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -49,7 +140,7 @@ export function Header() {
             <span className="font-bold font-headline inline-block">Shree Anna Connect</span>
           </Link>
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-            {navLinks.map(({ href, label }) => (
+            {filteredNavLinks.map(({ href, label }) => (
                 <Link
                   key={label}
                   href={href}
@@ -84,12 +175,7 @@ export function Header() {
 
           </Button>
 
-            <Button asChild>
-              <Link href="/?step=1">
-                Sign Up
-              </Link>
-            </Button>
-
+          <UserNav />
 
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
@@ -108,7 +194,7 @@ export function Header() {
                 </div>
                 <nav className="flex-1 mt-6">
                   <ul className="space-y-4">
-                    {navLinks.map(({ href, label }) => (
+                    {filteredNavLinks.map(({ href, label }) => (
                         <li key={label}>
                           <Link
                             href={href}
