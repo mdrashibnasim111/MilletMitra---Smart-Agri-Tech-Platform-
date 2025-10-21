@@ -10,9 +10,9 @@ function ProductsHeader() {
     const router = useRouter();
     return (
         <header className="p-4 flex items-center">
-            <Button variant="ghost" size="icon" onClick={() => router.back()}>
-                <ArrowLeft/>
-                <span className="sr-only">Back</span>
+            <Button variant="outline" onClick={() => router.back()} className="bg-muted text-foreground hover:bg-muted/80">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back
             </Button>
         </header>
     )
