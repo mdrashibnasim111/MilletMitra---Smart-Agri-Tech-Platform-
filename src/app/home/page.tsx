@@ -28,13 +28,13 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button asChild size="lg">
+                <Button asChild>
                   <Link href="/products">
                     Explore Products
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="secondary">
+                <Button asChild variant="secondary">
                   <Link href="/join-farmer">Join as a Farmer</Link>
                 </Button>
               </div>
