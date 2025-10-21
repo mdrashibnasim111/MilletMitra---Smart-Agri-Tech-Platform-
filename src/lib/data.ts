@@ -100,7 +100,7 @@ export const products: Product[] = [
   {
     id: 'prod_005',
     name: 'Red Sorghum',
-    seller: 'Vidarbha Farmers Union',
+    seller: 'Nature\'s Grain',
     minPrice: 65.00,
     maxPrice: 70.00,
     unit: 'kg',
@@ -222,6 +222,78 @@ export const products: Product[] = [
     description: 'Amaranth is a pseudo-cereal packed with protein, fiber, and micronutrients. It has a nutty, earthy flavor and can be popped like popcorn, cooked into porridge, or used as flour.',
     category: 'Amaranth (Rajgira)',
     subCategory: 'Amaranth'
+  },
+  {
+    id: 'prod_012',
+    name: 'Organic White Sorghum',
+    seller: 'Millet Masters',
+    minPrice: 68.00,
+    maxPrice: 72.00,
+    unit: 'kg',
+    rating: 4.9,
+    reviews: 800,
+    image: {
+      src: findImage('prod_012'),
+      hint: findImageHint('prod_012'),
+    },
+    certifications: ['Organic Certified'],
+    description: 'Premium organic white sorghum, perfect for gluten-free baking and cooking.',
+    category: 'Sorghum (Jowar)',
+    subCategory: 'White Sorghum'
+  },
+  {
+    id: 'prod_013',
+    name: 'Bulk Red Sorghum',
+    seller: 'Farmer\'s Co-op',
+    minPrice: 58.00,
+    maxPrice: 62.00,
+    unit: 'kg',
+    rating: 4.6,
+    reviews: 1100,
+    image: {
+      src: findImage('prod_013'),
+      hint: findImageHint('prod_013'),
+    },
+    certifications: [],
+    description: 'High-quality red sorghum available in bulk quantities, ideal for commercial use.',
+    category: 'Sorghum (Jowar)',
+    subCategory: 'Red Sorghum'
+  },
+   {
+    id: 'prod_014',
+    name: 'Yellow Sorghum',
+    seller: 'Green Farms',
+    minPrice: 62.00,
+    maxPrice: 66.00,
+    unit: 'kg',
+    rating: 4.8,
+    reviews: 750,
+    image: {
+      src: findImage('prod_014'),
+      hint: findImageHint('prod_014'),
+    },
+    certifications: ['Non-GMO'],
+    description: 'Nutritious yellow sorghum with a slightly sweet flavor, great for porridge and flatbreads.',
+    category: 'Sorghum (Jowar)',
+    subCategory: 'Yellow Sorghum'
+  },
+   {
+    id: 'prod_015',
+    name: 'Premium White Sorghum',
+    seller: 'Golden Millets',
+    minPrice: 75.00,
+    maxPrice: 80.00,
+    unit: 'kg',
+    rating: 5.0,
+    reviews: 450,
+    image: {
+      src: findImage('prod_015'),
+      hint: findImageHint('prod_015'),
+    },
+    certifications: ['Organic Certified', 'FSSAI Approved'],
+    description: 'Top-grade white sorghum, carefully selected for the best quality and taste.',
+    category: 'Sorghum (Jowar)',
+    subCategory: 'White Sorghum'
   }
 ];
 
@@ -273,6 +345,20 @@ export const reviews = [
     date: '2023-09-10',
     text: 'I love the foxtail millet. It\'s so versatile and healthy. Great service from Deccan Millet Collective.'
   },
+  {
+    id: 'rev_004',
+    author: 'Rajiv B.',
+    rating: 5,
+    date: '2023-10-01',
+    text: 'The white sorghum is top-notch. I use it for making bhakri and it turns out perfect every time.'
+  },
+  {
+    id: 'rev_005',
+    author: 'Meena P.',
+    rating: 4,
+    date: '2023-09-28',
+    text: 'Good quality red sorghum. The color is vibrant and the taste is great. Recommended.'
+  }
 ];
 
 export const dashboardStats = {
@@ -301,3 +387,4 @@ export const productCategories = [
   { category: 'Sorghum', value: 200 },
   { category: 'Other', value: 150 },
 ];
+

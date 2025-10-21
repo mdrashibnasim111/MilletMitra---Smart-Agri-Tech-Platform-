@@ -1,117 +1,77 @@
+
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Star, CheckCircle, Truck } from 'lucide-react';
+import { Star, Filter, ShoppingCart } from 'lucide-react';
 
-import { products, reviews as allReviews } from '@/lib/data';
+import { products as allProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ProductCard } from '@/components/product-card';
+import Link from 'next/link';
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
-  const product = products.find((p) => p.id === params.id);
-  const relatedProducts = products.filter((p) => p.id !== params.id).slice(0, 4);
+  const product = allProducts.find((p) => p.id === params.id);
 
   if (!product) {
     notFound();
   }
 
+  // Find all varieties of the same category
+  const varieties = allProducts.filter(
+    (p) => p.category === product.category
+  );
+
   return (
-    <div className="container mx-auto py-8 md:py-12">
-      <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-        <div>
-          <Image
-            src={product.image.src}
-            alt={product.name}
-            width={800}
-            height={600}
-            className="rounded-lg shadow-lg object-cover w-full aspect-[4/3]"
-            data-ai-hint={product.image.hint}
-          />
-        </div>
-        <div className="flex flex-col space-y-4">
-          <h1 className="text-3xl md:text-4xl font-bold font-headline">{product.name}</h1>
-          <p className="text-muted-foreground">Sold by <a href="#" className="text-primary hover:underline">{product.seller}</a></p>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`w-5 h-5 ${i < Math.round(product.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
-              ))}
+    <div>
+        <header className="p-4 flex items-center">
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/products">
+                    <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                    </svg>
+                </Link>
+            </Button>
+            <h1 className="text-lg font-bold flex-grow text-center">{product.category}</h1>
+            <Button variant="ghost" size="icon">
+                <ShoppingCart />
+            </Button>
+        </header>
+        <main className="px-4 py-6">
+            <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-2xl font-bold">Varieties</h2>
+                <Button variant="link" className="flex items-center gap-2 text-primary font-semibold">
+                    <Filter />
+                    <span>Filters</span>
+                </Button>
             </div>
-            <span className="text-muted-foreground text-sm">{product.rating} ({product.reviews} reviews)</span>
-          </div>
-          <Separator />
-          <p className="text-lg">{product.description}</p>
-          <div className="text-4xl font-bold font-headline text-accent">
-          ₹{product.minPrice.toFixed(2)} - ₹{product.maxPrice.toFixed(2)}
-            <span className="text-lg font-normal text-muted-foreground"> / {product.unit}</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {product.certifications.map((cert) => (
-              <Badge key={cert} variant="secondary" className="flex items-center gap-1">
-                <CheckCircle className="w-3 h-3 text-green-500" />
-                {cert}
-              </Badge>
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <Button size="lg" className="flex-1">Add to Cart</Button>
-            <Button size="lg" variant="outline" className="flex-1">Buy Now</Button>
-          </div>
-          <Card>
-            <CardContent className="p-4 flex items-center gap-4">
-              <Truck className="w-8 h-8 text-primary" />
-              <div>
-                <p className="font-semibold">Standard Delivery</p>
-                <p className="text-sm text-muted-foreground">Estimated delivery in 3-5 business days.</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
 
-      <Separator className="my-12" />
-
-      <div id="reviews">
-        <h2 className="text-2xl font-bold font-headline mb-6">Customer Reviews</h2>
-        <div className="space-y-6">
-          {allReviews.map((review) => (
-            <Card key={review.id}>
-              <CardContent className="p-6 flex gap-4">
-                <Avatar>
-                  <AvatarImage src={`https://picsum.photos/seed/avatar${review.id}/40/40`} />
-                  <AvatarFallback>{review.author.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <div className="flex justify-between items-center">
-                    <p className="font-semibold">{review.author}</p>
-                    <p className="text-sm text-muted-foreground">{review.date}</p>
-                  </div>
-                  <div className="flex items-center mt-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
-                    ))}
-                  </div>
-                  <p className="mt-2 text-muted-foreground">{review.text}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      <Separator className="my-12" />
-      
-      <div>
-        <h2 className="text-2xl font-bold font-headline mb-6">Related Products</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {relatedProducts.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </div>
+            <div className="grid grid-cols-2 gap-4">
+                {varieties.map((variety) => (
+                    <div key={variety.id} className="bg-card rounded-xl overflow-hidden shadow-md flex flex-col">
+                        <Image 
+                            alt={variety.name} 
+                            className="w-full h-28 object-cover" 
+                            src={variety.image.src}
+                            width={300}
+                            height={200}
+                            data-ai-hint={variety.image.hint}
+                        />
+                        <div className="p-3 flex flex-col flex-grow">
+                            <h3 className="font-bold text-base">{variety.name}</h3>
+                            <p className="text-xs text-muted-foreground">by {variety.seller}</p>
+                            <p className="text-base font-bold text-primary mt-1">₹{variety.minPrice.toFixed(2)}/kg</p>
+                            <div className="flex items-center gap-1 text-card-foreground/80 mt-1">
+                                <Star className="text-yellow-500 fill-yellow-500" style={{ fontSize: '16px' }} size={16} />
+                                <span className="text-xs font-semibold">{variety.rating}</span>
+                            </div>
+                            <div className="mt-3 flex-grow flex flex-col justify-end">
+                                <Button variant={variety.id === 'prod_004' ? 'default' : 'secondary'} size="sm" className="w-full">
+                                    {variety.id === 'prod_004' ? 'Buy Now' : 'Add to Cart'}
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </main>
     </div>
   );
 }
