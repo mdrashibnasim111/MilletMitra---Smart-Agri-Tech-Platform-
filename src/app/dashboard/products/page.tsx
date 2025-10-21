@@ -43,7 +43,7 @@ import { products } from '@/lib/data';
 
 export default function DashboardProductsPage() {
   return (
-    <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
+    <main className="grid flex-1 items-start gap-4 md:gap-8">
       <Tabs defaultValue="all">
         <div className="flex items-center">
           <TabsList>
@@ -136,7 +136,7 @@ export default function DashboardProductsPage() {
                         <Badge variant="outline">Active</Badge>
                       </TableCell>
                       <TableCell className="hidden md:table-cell">
-                        ₹{product.price.toFixed(2)}
+                        ₹{product.minPrice.toFixed(2)}
                       </TableCell>
                       <TableCell className="hidden md:table-cell">
                         {product.reviews}
