@@ -1,101 +1,218 @@
+
 import { PlaceHolderImages } from './placeholder-images';
 import type { UserRole } from './roles';
 
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || '';
 const findImageHint = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageHint || '';
 
-export const products = [
+export type Product = {
+  id: string;
+  name: string;
+  seller: string;
+  price: number;
+  unit: string;
+  rating: number;
+  reviews: number;
+  image: {
+      src: string;
+      hint: string;
+  };
+  certifications: string[];
+  description: string;
+  category: string;
+  subCategory: string;
+};
+
+export const products: Product[] = [
   {
     id: 'prod_001',
-    name: 'Organic Pearl Millet (Bajra)',
+    name: 'Classic Pearl Millet',
     seller: 'Maa Durga FPO',
     price: 55.00,
     unit: 'kg',
-    rating: 4.5,
-    reviews: 120,
+    rating: 4.9,
+    reviews: 2500,
     image: {
       src: findImage('prod_001'),
       hint: findImageHint('prod_001'),
     },
     certifications: ['Organic Certified', 'FSSAI Approved'],
-    description: 'High-quality, sun-dried pearl millet sourced directly from farms in Rajasthan. Rich in magnesium, iron, and fiber.'
+    description: 'High-energy grain with a slightly sweet, nutty flavor. It\'s a staple for making flatbreads (roti), porridge, and fermented drinks. Rich in iron, it helps combat anemia.',
+    category: 'Pearl Millet (Bajra)',
+    subCategory: 'Classic Pearl Millet'
   },
   {
     id: 'prod_002',
-    name: 'Natural Finger Millet (Ragi)',
+    name: 'Brown Finger Millet',
     seller: 'Sahyadri SHG',
-    price: 60.00,
+    price: 70.00,
     unit: 'kg',
-    rating: 4.8,
-    reviews: 250,
+    rating: 4.9,
+    reviews: 3100,
     image: {
       src: findImage('prod_002'),
       hint: findImageHint('prod_002'),
     },
     certifications: ['Non-GMO', 'FSSAI Approved'],
-    description: 'A powerhouse of calcium and other vital nutrients. Perfect for making healthy rotis, dosas, and porridges.'
+    description: 'Known as Ragi, finger millet is a powerhouse of calcium and iron. It has an earthy taste and is commonly used to make porridge, dosas, and healthy snacks. It\'s excellent for bone health.',
+    category: 'Finger Millet (Ragi)',
+    subCategory: 'Brown Finger Millet',
   },
   {
     id: 'prod_003',
-    name: 'Unpolished Foxtail Millet',
+    name: 'Foxtail Millet',
     seller: 'Deccan Millet Collective',
-    price: 75.00,
+    price: 80.00,
     unit: 'kg',
-    rating: 4.7,
-    reviews: 180,
+    rating: 4.8,
+    reviews: 1800,
     image: {
       src: findImage('prod_003'),
       hint: findImageHint('prod_003'),
     },
     certifications: ['Organic Certified'],
-    description: 'Gluten-free and rich in protein, this foxtail millet is ideal for managing blood sugar levels. Great for upma and pilaf.'
+    description: 'With a texture similar to rice, foxtail millet is great for pilafs, upma, and salads. It is rich in protein and fiber, helping to regulate blood sugar levels and improve digestion.',
+    category: 'Foxtail Millet (Kangni)',
+    subCategory: 'Foxtail Millet'
   },
   {
     id: 'prod_004',
-    name: 'Premium Sorghum Grains (Jowar)',
+    name: 'White Sorghum',
     seller: 'Vidarbha Farmers Union',
-    price: 48.00,
+    price: 60.00,
     unit: 'kg',
-    rating: 4.6,
-    reviews: 95,
+    rating: 4.8,
+    reviews: 1200,
     image: {
       src: findImage('prod_004'),
       hint: findImageHint('prod_004'),
     },
     certifications: ['FSSAI Approved'],
-    description: 'Whole grain jowar, packed with antioxidants and policosanols. A healthy alternative to refined flour.'
+    description: 'White sorghum is a gluten-free ancient grain with a neutral flavor, making it a versatile ingredient for flour, porridge, and salads. It is rich in antioxidants and helps manage cholesterol.',
+    category: 'Sorghum (Jowar)',
+    subCategory: 'White Sorghum',
   },
   {
     id: 'prod_005',
+    name: 'Red Sorghum',
+    seller: 'Vidarbha Farmers Union',
+    price: 65.00,
+    unit: 'kg',
+    rating: 4.7,
+    reviews: 950,
+    image: {
+      src: findImage('prod_004'), // Re-using image for now
+      hint: findImageHint('prod_004'),
+    },
+    certifications: ['FSSAI Approved'],
+    description: 'Red sorghum has a heartier, nuttier flavor than white sorghum and a higher concentration of certain antioxidants. It\'s excellent for brewing, animal feed, and adding color to dishes.',
+    category: 'Sorghum (Jowar)',
+    subCategory: 'Red Sorghum'
+  },
+  {
+    id: 'prod_006',
     name: 'Kodo Millet',
     seller: 'Bundelkhand Organics',
-    price: 80.00,
+    price: 85.00,
     unit: 'kg',
-    rating: 4.4,
-    reviews: 70,
+    rating: 4.6,
+    reviews: 900,
     image: {
       src: findImage('prod_005'),
       hint: findImageHint('prod_005'),
     },
     certifications: ['Organic Certified', 'Fair Trade'],
-    description: 'Easily digestible and rich in dietary fiber and B vitamins. Sourced from the tribal regions of central India.'
+    description: 'Kodo millet is easily digestible and rich in phytochemicals and antioxidants. It helps in detoxifying the body and is beneficial for postmenopausal women.',
+    category: 'Kodo Millet (Kodra)',
+    subCategory: 'Kodo Millet',
   },
   {
-    id: 'prod_006',
+    id: 'prod_007',
     name: 'Barnyard Millet',
     seller: 'Himalayan Agri-Producers',
     price: 90.00,
     unit: 'kg',
-    rating: 4.9,
-    reviews: 150,
+    rating: 4.8,
+    reviews: 1500,
     image: {
       src: findImage('prod_006'),
       hint: findImageHint('prod_006'),
     },
     certifications: ['Organic Certified'],
-    description: 'Lowest in carbohydrates and highest in fiber among all millets. Excellent for weight management.'
+    description: 'With the lowest carbohydrate content among all millets, barnyard millet is ideal for weight management. It\'s a great rice substitute, especially during fasting periods.',
+    category: 'Barnyard Millet (Sanwa)',
+    subCategory: 'Barnyard Millet'
   },
+  {
+    id: 'prod_008',
+    name: 'Little Millet',
+    seller: 'Eastern Ghats Co-op',
+    price: 75.00,
+    unit: 'kg',
+    rating: 4.7,
+    reviews: 1100,
+    image: {
+      src: 'https://picsum.photos/seed/109/600/400',
+      hint: 'little millet'
+    },
+    certifications: ['Non-GMO'],
+    description: 'Little millet cooks faster than other millets. It\'s a good source of B-vitamins and minerals like magnesium. Ideal for those with an active lifestyle and for making quick, nutritious meals.',
+    category: 'Little Millet (Kutki)',
+    subCategory: 'Little Millet'
+  },
+  {
+    id: 'prod_009',
+    name: 'Proso Millet',
+    seller: 'Gangetic Plains Farmers',
+    price: 70.00,
+    unit: 'kg',
+    rating: 4.7,
+    reviews: 800,
+    image: {
+      src: 'https://picsum.photos/seed/110/600/400',
+      hint: 'proso millet'
+    },
+    certifications: ['FSSAI Approved'],
+    description: 'Proso millet has a significant amount of protein and is rich in amino acids. It has a low glycemic index, which is beneficial for diabetics. It can be used in soups, salads, and as a cereal grain.',
+    category: 'Proso Millet (Chena/Barr)',
+    subCategory: 'Proso Millet'
+  },
+  {
+    id: 'prod_010',
+    name: 'Buckwheat',
+    seller: 'Himalayan Agri-Producers',
+    price: 120.00,
+    unit: 'kg',
+    rating: 4.9,
+    reviews: 2200,
+    image: {
+      src: 'https://picsum.photos/seed/111/600/400',
+      hint: 'buckwheat'
+    },
+    certifications: ['Organic Certified'],
+    description: 'Despite its name, buckwheat is not a type of wheat but a fruit seed. It\'s a great source of high-quality protein and rutin, an antioxidant that improves circulation. Used for noodles, pancakes, and porridge.',
+    category: 'Buckwheat (Kuttu)',
+    subCategory: 'Buckwheat'
+  },
+  {
+    id: 'prod_011',
+    name: 'Amaranth',
+    seller: 'Deccan Millet Collective',
+    price: 110.00,
+    unit: 'kg',
+    rating: 4.8,
+    reviews: 1900,
+    image: {
+      src: 'https://picsum.photos/seed/112/600/400',
+      hint: 'amaranth'
+    },
+    certifications: ['Non-GMO'],
+    description: 'Amaranth is a pseudo-cereal packed with protein, fiber, and micronutrients. It has a nutty, earthy flavor and can be popped like popcorn, cooked into porridge, or used as flour.',
+    category: 'Amaranth (Rajgira)',
+    subCategory: 'Amaranth'
+  }
 ];
+
 
 type User = {
   id: string;
