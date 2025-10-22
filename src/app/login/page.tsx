@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, KeyRound, Mail } from 'lucide-react';
@@ -81,21 +81,23 @@ export default function LoginPage() {
     }
   };
 
-  if (!isUserLoading && !isProfileLoading && userProfile) {
-     const role = userProfile?.role as string;
-     const roleToPath: Record<string, string> = {
-        'admin': '/dashboard',
-        'farmer_shg': '/home/farmer',
-        'fpo': '/dashboard/fpo',
-        'processor_startup': '/home/processor',
-        'consumer': '/home/consumer'
-    };
-    const path = roleToPath[role] || '/home';
-    router.replace(path);
-    return null; // Render nothing while redirecting
-  }
+  useEffect(() => {
+    if (!isUserLoading && !isProfileLoading && userProfile) {
+      const role = userProfile?.role as string;
+      const roleToPath: Record<string, string> = {
+          'admin': '/dashboard',
+          'farmer_shg': '/home/farmer',
+          'fpo': '/dashboard/fpo',
+          'processor_startup': '/home/processor',
+          'consumer': '/home/consumer'
+      };
+      const path = roleToPath[role] || '/home';
+      router.replace(path);
+    }
+  }, [isUserLoading, isProfileLoading, userProfile, router]);
 
-  if (isUserLoading || (user && isProfileLoading)) {
+
+  if (isUserLoading || (user && isProfileLoading) || (!isUserLoading && !isProfileLoading && userProfile)) {
     return (
        <div className="flex items-center justify-center h-screen">
           <p>Loading...</p>
