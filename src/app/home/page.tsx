@@ -15,44 +15,30 @@ const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-[100dvh]">
-      <section className="relative w-full pt-12 md:pt-24 lg:pt-32">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-            <div className="flex flex-col justify-center space-y-4">
-              <div className="space-y-4">
-                <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-accent to-primary">
-                  Connecting Millet Farmers to the Nation
-                </h1>
-                <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  Shree Anna Connect is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform.
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button asChild>
-                  <Link href="/products">
-                    Explore Products
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button asChild variant="secondary">
-                  <Link href="/join-farmer">Join as a Farmer</Link>
-                </Button>
-              </div>
-            </div>
-            <div className="relative">
-              {heroImage &&
-                <Image
-                  src={heroImage.imageUrl}
-                  alt="Millet field"
-                  width={1600}
-                  height={900}
-                  className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full"
-                  data-ai-hint={heroImage.imageHint}
-                  priority
-                />
-              }
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
-            </div>
+       <section
+        className="relative h-screen bg-cover bg-center flex flex-col justify-end"
+        style={{
+          backgroundImage: heroImage ? `linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 60%), url("${heroImage.imageUrl}")` : 'none',
+        }}
+      >
+        <div className="p-6 text-white flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-3xl font-bold">Connecting Millet Farmers to the Nation</h1>
+            <p className="text-base text-gray-200">
+              Shree Anna Connect is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform.
+            </p>
+          </div>
+          <div className="flex flex-row justify-center gap-4 py-8">
+            <Button asChild className="flex-1 max-w-[180px] h-12 rounded-xl text-base font-bold">
+              <Link href="/products">
+                Explore Products
+              </Link>
+            </Button>
+            <Button asChild variant="secondary" className="flex-1 max-w-[180px] h-12 rounded-xl text-base font-bold bg-white/20 text-white backdrop-blur-sm hover:bg-white/30">
+              <Link href="/join-farmer">
+                Join as a Farmer
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
