@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
-import { Search, Settings2, ArrowForward } from 'lucide-react';
+import { Search, Settings2 } from 'lucide-react';
 
 const governmentSchemes = [
   {
@@ -93,7 +93,7 @@ export default function GovernmentSchemesPage() {
                         <Button className="w-full mt-2 h-12 text-base" asChild>
                            <Link href={scheme.link}>
                              <span>Learn More</span>
-                             <ArrowForward className="ml-2" />
+                             <span className="material-symbols-outlined text-xl">arrow_forward</span>
                            </Link>
                         </Button>
                     </div>
