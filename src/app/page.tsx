@@ -28,12 +28,23 @@ const languages = [
   { id: 'pa', name: 'Punjabi' },
 ];
 
+function OnboardingStepper({ activeStep }: { activeStep: number }) {
+    return (
+        <div className="flex w-full items-center justify-center gap-2 py-4">
+            {[1, 2, 3, 4].map(step => (
+                <div key={step} className={`h-2.5 w-2.5 rounded-full ${activeStep === step ? 'bg-primary' : 'bg-accent/30'}`}></div>
+            ))}
+        </div>
+    );
+}
+
 function OnboardingStep1() {
   return (
     <div className="flex h-screen flex-col">
       <header className="p-4">
         <h1 className="text-center text-lg font-bold">Sign Up</h1>
       </header>
+       <OnboardingStepper activeStep={1} />
       <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
         <div className="space-y-4">
           <h2 className="text-3xl font-bold tracking-tight">Welcome to Millet Connect</h2>
@@ -43,12 +54,6 @@ function OnboardingStep1() {
         </div>
       </main>
       <footer className="p-6">
-        <div className="flex w-full items-center justify-center gap-2 pb-8">
-          <div className="h-2 w-2 rounded-full bg-primary"></div>
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
-        </div>
         <Button className="w-full" asChild>
             <Link href="/?step=2">Get Started</Link>
         </Button>
@@ -70,6 +75,7 @@ function OnboardingStep2() {
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 pr-10">Select Language</h1>
       </header>
+      <OnboardingStepper activeStep={2} />
       <main className="flex-grow px-4">
         <p className="text-muted-foreground text-center mb-6">
           Your selection will apply to the entire app.
@@ -91,12 +97,6 @@ function OnboardingStep2() {
         </div>
       </main>
        <footer className="p-4 pb-8">
-         <div className="flex w-full items-center justify-center gap-2 pb-8">
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
-          <div className="h-2 w-2 rounded-full bg-primary"></div>
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
-          <div className="h-2 w-2 rounded-full bg-accent"></div>
-        </div>
         <Button className="w-full h-12 text-base font-bold" asChild>
             <Link href="/?step=3">Confirm</Link>
         </Button>
@@ -119,12 +119,7 @@ function OnboardingStep3() {
           <h1 className="text-lg font-bold flex-grow text-center">Sign up</h1>
           <div className="w-10"></div>
         </header>
-        <div className="flex justify-center items-center gap-2 py-4">
-          <div className="h-2.5 w-2.5 rounded-full bg-accent"></div>
-          <div className="h-2.5 w-2.5 rounded-full bg-accent"></div>
-          <div className="h-2.5 w-2.5 rounded-full bg-primary"></div>
-          <div className="h-2.5 w-2.5 rounded-full bg-accent"></div>
-        </div>
+        <OnboardingStepper activeStep={3} />
         <main className="px-4 py-6">
           <h2 className="text-2xl font-bold mb-8 text-center">Authentication</h2>
           <div className="space-y-4">
@@ -234,6 +229,7 @@ function OnboardingStep4() {
         </Button>
         <h1 className="flex-1 text-center text-xl font-bold pr-10">Sign Up</h1>
       </header>
+       <OnboardingStepper activeStep={4} />
       <main className="flex-grow flex flex-col justify-center px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-md mx-auto space-y-6">
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleSignUp(); }}>
