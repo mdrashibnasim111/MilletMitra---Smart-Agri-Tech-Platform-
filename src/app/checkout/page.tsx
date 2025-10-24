@@ -102,7 +102,9 @@ export default function CheckoutPage() {
                 <CardHeader>
                     <div className="flex justify-between items-center">
                         <CardTitle>Shipping to</CardTitle>
-                        <Button variant="link" className="text-primary">Change</Button>
+                        <Button variant="link" className="text-primary" asChild>
+                            <Link href="/checkout/shipping">Change</Link>
+                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent>
