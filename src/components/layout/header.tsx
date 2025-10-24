@@ -28,7 +28,7 @@ import { doc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { ThemeToggle } from '../theme-toggle';
 
 function UserNav() {
@@ -123,6 +123,14 @@ function UserNav() {
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user } = useUser();
+  const pathname = usePathname();
+
+  const noHeaderPaths = ['/login', '/forgot-password', '/join-farmer', '/welcome'];
+  const isAuthPage = noHeaderPaths.includes(pathname) || pathname === '/';
+
+  if (isAuthPage && !user) {
+    return null;
+  }
 
   const navLinks = [
     { href: '/home', label: 'Home', guest: true },
