@@ -22,7 +22,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Logo } from '../icons';
 import { useUser, useFirestore, useDoc, useMemoFirebase, useAuth } from '@/firebase';
-import { doc, signOut } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter, usePathname } from 'next/navigation';
