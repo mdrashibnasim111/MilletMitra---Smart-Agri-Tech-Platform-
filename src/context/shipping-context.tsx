@@ -18,37 +18,44 @@ export type Address = {
 interface ShippingContextType {
   shippingAddress: Address | null;
   setShippingAddress: (address: Address) => void;
+  isShippingLoading: boolean;
 }
 
 const ShippingContext = createContext<ShippingContextType | undefined>(undefined);
 
 export function ShippingProvider({ children }: { children: ReactNode }) {
-  const [shippingAddress, setShippingAddressState] = useState<Address | null>(() => {
-    if (typeof window !== 'undefined') {
-        const savedAddress = localStorage.getItem('shippingAddress');
-        try {
-            return savedAddress ? JSON.parse(savedAddress) : null;
-        } catch (e) {
-            return null;
-        }
-    }
-    return null;
-  });
+  const [shippingAddress, setShippingAddressState] = useState<Address | null>(null);
+  const [isShippingLoading, setIsShippingLoading] = useState(true);
 
   useEffect(() => {
-    if (shippingAddress) {
-        localStorage.setItem('shippingAddress', JSON.stringify(shippingAddress));
-    } else {
-        localStorage.removeItem('shippingAddress');
+    try {
+        const savedAddress = localStorage.getItem('shippingAddress');
+        if (savedAddress) {
+            setShippingAddressState(JSON.parse(savedAddress));
+        }
+    } catch (e) {
+        console.error("Failed to parse shipping address from localStorage", e);
+    } finally {
+        setIsShippingLoading(false);
     }
-  }, [shippingAddress]);
+  }, []);
+
+  useEffect(() => {
+    if (!isShippingLoading) {
+        if (shippingAddress) {
+            localStorage.setItem('shippingAddress', JSON.stringify(shippingAddress));
+        } else {
+            localStorage.removeItem('shippingAddress');
+        }
+    }
+  }, [shippingAddress, isShippingLoading]);
 
   const setShippingAddress = (address: Address) => {
       setShippingAddressState(address);
   };
 
   return (
-    <ShippingContext.Provider value={{ shippingAddress, setShippingAddress }}>
+    <ShippingContext.Provider value={{ shippingAddress, setShippingAddress, isShippingLoading }}>
       {children}
     </ShippingContext.Provider>
   );

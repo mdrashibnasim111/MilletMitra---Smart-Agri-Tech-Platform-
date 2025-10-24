@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { Minus, Plus, Edit, Ticket, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useShipping } from '@/context/shipping-context';
+import { Skeleton } from '@/components/ui/skeleton';
 
 function VisaIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -24,9 +26,48 @@ function VisaIcon(props: React.SVGProps<SVGSVGElement>) {
     )
 }
 
+function CheckoutLoading() {
+  return (
+    <div className="max-w-2xl mx-auto space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>Order Summary</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-start gap-4">
+              <Skeleton className="w-16 h-16 rounded-lg" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-8 w-24" />
+              </div>
+              <Skeleton className="h-5 w-16" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Shipping to</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Skeleton className="h-5 w-full mb-3" />
+          <Skeleton className="h-10 w-full" />
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
 export default function CheckoutPage() {
-  const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
-  const { shippingAddress } = useShipping();
+  const { cart, removeFromCart, updateQuantity, clearCart, isCartLoading } = useCart();
+  const { shippingAddress, isShippingLoading } = useShipping();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const subtotal = cart.reduce((acc, item) => acc + item.minPrice * item.quantity, 0);
   const tax = subtotal * 0.05; // 5% tax
@@ -36,6 +77,19 @@ export default function CheckoutPage() {
   const formatAddress = (address: typeof shippingAddress) => {
     if (!address?.streetAddress) return "No shipping address selected.";
     return `${address.fullName}, ${address.streetAddress}, ${address.city}, ${address.state} ${address.zip}, ${address.country}`;
+  }
+
+  if (!isClient || isCartLoading || isShippingLoading) {
+    return (
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-1 container mx-auto py-8 md:py-12">
+           <h1 className="text-3xl font-bold font-headline mb-8 text-center">Checkout</h1>
+           <CheckoutLoading />
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
   return (
