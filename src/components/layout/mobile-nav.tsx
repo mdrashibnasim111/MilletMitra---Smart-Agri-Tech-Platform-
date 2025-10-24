@@ -38,7 +38,7 @@ export function MobileNav() {
                 className="flex items-center gap-2 mb-8"
                 onClick={() => setOpen(false)}
             >
-                <Logo className="h-6 w-6 text-primary" />
+                
                 <span className="font-bold self-center">MilletMitra</span>
             </Link>
             <div className="flex flex-col space-y-3">

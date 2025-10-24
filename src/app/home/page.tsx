@@ -222,7 +222,7 @@ export default function HomePage() {
             </Card>
             <Card className="text-left">
               <CardHeader>
-                <Logo className="w-10 h-10 text-primary mb-2" />
+                
                 <CardTitle className="font-headline">Processors & Startups</CardTitle>
               </CardHeader>
               <CardContent>
