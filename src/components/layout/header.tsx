@@ -122,13 +122,16 @@ function UserNav() {
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const pathname = usePathname();
 
-  const noHeaderPaths = ['/login', '/forgot-password', '/join-farmer', '/welcome'];
-  const isAuthPage = noHeaderPaths.includes(pathname) || pathname === '/';
-
-  if (isAuthPage && !user) {
+  // Paths where the header should NOT be shown for unauthenticated users.
+  // This includes all authentication and onboarding flows.
+  const noHeaderPaths = ['/login', '/forgot-password', '/join-farmer', '/welcome', '/'];
+  
+  // The header should not be visible if we are on one of the specified paths
+  // AND the user is not logged in. The loading state is also checked to prevent flicker.
+  if (!isUserLoading && !user && noHeaderPaths.includes(pathname)) {
     return null;
   }
 
