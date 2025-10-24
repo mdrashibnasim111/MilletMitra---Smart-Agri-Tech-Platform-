@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -9,26 +9,32 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { ArrowRightLeft } from 'lucide-react';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { useLanguage } from '@/context/language-context';
 
-const languages = [
+const supportedLanguages = [
     { value: 'en', label: 'English' },
     { value: 'hi', label: 'Hindi' },
     { value: 'es', label: 'Spanish' },
     { value: 'fr', label: 'French' },
-    { value: 'de', label: 'German' },
-    { value: 'mr', label: 'Marathi' },
-    { value: 'ta', label: 'Tamil' },
-    { value: 'te', label: 'Telugu' },
-    { value: 'kn', label: 'Kannada' },
-    { value: 'pa', label: 'Punjabi' },
+    { value: 'de', 'label': 'German' },
+    { value: 'mr', 'label': 'Marathi' },
+    { value: 'ta', 'label': 'Tamil' },
+    { value: 'te', 'label': 'Telugu' },
+    { value: 'kn', 'label': 'Kannada' },
+    { value: 'pa', 'label': 'Punjabi' },
 ];
 
 export default function TranslatorPage() {
+  const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
   const [inputText, setInputText] = useState('');
   const [sourceLang, setSourceLang] = useState('en');
-  const [targetLang, setTargetLang] = useState('hi');
+  const [targetLang, setTargetLang] = useState(globalLanguage);
   const [result, setResult] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    setTargetLang(globalLanguage);
+  }, [globalLanguage]);
 
   const handleTranslate = async () => {
     if (!inputText.trim()) {
@@ -69,7 +75,14 @@ export default function TranslatorPage() {
     const temp = sourceLang;
     setSourceLang(targetLang);
     setTargetLang(temp);
+    // Also update global language if it's part of the swap
+    setGlobalLanguage(temp);
   }
+
+  const handleTargetLangChange = (lang: string) => {
+    setTargetLang(lang);
+    setGlobalLanguage(lang);
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -99,7 +112,7 @@ export default function TranslatorPage() {
                     <SelectValue placeholder="Select language" />
                   </SelectTrigger>
                   <SelectContent>
-                    {languages.map(lang => (
+                    {supportedLanguages.map(lang => (
                       <SelectItem key={`source-${lang.value}`} value={lang.value}>{lang.label}</SelectItem>
                     ))}
                   </SelectContent>
@@ -112,12 +125,12 @@ export default function TranslatorPage() {
 
               <div className="flex-1 space-y-2">
                 <Label htmlFor="targetLang">To</Label>
-                <Select value={targetLang} onValueChange={setTargetLang}>
+                <Select value={targetLang} onValueChange={handleTargetLangChange}>
                   <SelectTrigger id="targetLang">
                     <SelectValue placeholder="Select language" />
                   </SelectTrigger>
                   <SelectContent>
-                    {languages.map(lang => (
+                    {supportedLanguages.map(lang => (
                       <SelectItem key={`target-${lang.value}`} value={lang.value}>{lang.label}</SelectItem>
                     ))}
                   </SelectContent>
