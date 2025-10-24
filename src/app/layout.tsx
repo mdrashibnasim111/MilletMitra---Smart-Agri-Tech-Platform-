@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import { cn } from '@/lib/utils';
 import './globals.css';
@@ -6,6 +7,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
 import { CartProvider } from '@/context/cart-context';
+import { ShippingProvider } from '@/context/shipping-context';
 
 export const metadata: Metadata = {
   title: 'Millet Connect',
@@ -34,10 +36,12 @@ export default function RootLayout({
           <FirebaseClientProvider>
             <LanguageProvider>
               <CartProvider>
-                <div className="relative flex min-h-screen flex-col">
-                  <main className="flex-1">{children}</main>
-                </div>
-                <Toaster />
+                <ShippingProvider>
+                  <div className="relative flex min-h-screen flex-col">
+                    <main className="flex-1">{children}</main>
+                  </div>
+                  <Toaster />
+                </ShippingProvider>
               </CartProvider>
             </LanguageProvider>
           </FirebaseClientProvider>

@@ -8,17 +8,24 @@ import { useCart } from '@/context/cart-context';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Input } from '@/components/ui/input';
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { useShipping } from '@/context/shipping-context';
 
 export default function CheckoutPage() {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
+  const { shippingAddress } = useShipping();
 
   const subtotal = cart.reduce((acc, item) => acc + item.minPrice * item.quantity, 0);
   const tax = subtotal * 0.05; // 5% tax
   const shipping = cart.length > 0 ? 50 : 0; // Flat shipping fee
   const total = subtotal + tax + shipping;
+
+  const formatAddress = (address: typeof shippingAddress) => {
+    if (!address?.streetAddress) return "No shipping address selected.";
+    return `${address.fullName}, ${address.streetAddress}, ${address.city}, ${address.state} ${address.zip}, ${address.country}`;
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -111,7 +118,7 @@ export default function CheckoutPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">123 Produce Lane, Farmville, KA 560001</p>
+                    <p className="text-muted-foreground">{formatAddress(shippingAddress)}</p>
                 </CardContent>
             </Card>
 
@@ -119,7 +126,9 @@ export default function CheckoutPage() {
                 <CardHeader>
                     <div className="flex justify-between items-center">
                         <CardTitle>Paying with</CardTitle>
-                        <Button variant="link" className="text-primary">Change</Button>
+                        <Button variant="link" className="text-primary" asChild>
+                            <Link href="#">Change</Link>
+                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent>
