@@ -29,9 +29,10 @@ export default function HomePage() {
 
   useEffect(() => {
     async function translateText(text: string, targetLang: string) {
-      if (targetLang === 'en') return text;
       // Do not call the API if there is no text to translate.
       if (!text || !text.trim()) return "";
+      
+      if (targetLang === 'en') return text;
       
       try {
         const res = await fetch("https://libretranslate.com/translate", {
@@ -221,6 +222,8 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
 
     
 
