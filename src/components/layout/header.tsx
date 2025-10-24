@@ -2,12 +2,6 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  LayoutDashboard,
-  LogOut,
-  ShoppingCart,
-  UserCircle,
-} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -173,10 +167,12 @@ export function Header() {
             )}
           </nav>
         </div>
-        <Link href="/home" className="md:hidden flex items-center space-x-2">
-            <Logo className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline inline-block">MilletMitra</span>
-        </Link>
+        <div className="flex-1 md:hidden">
+          <Link href="/home" className="ml-4 flex items-center space-x-2">
+              <Logo className="h-6 w-6 text-primary" />
+              <span className="font-bold font-headline inline-block">MilletMitra</span>
+          </Link>
+        </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />

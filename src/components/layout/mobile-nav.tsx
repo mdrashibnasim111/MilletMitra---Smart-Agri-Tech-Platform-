@@ -23,7 +23,7 @@ export function MobileNav() {
   const filteredNavLinks = navLinks.filter(link => user ? true : link.guest);
 
   return (
-    <div className="md:hidden mr-4">
+    <div className="md:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon">
