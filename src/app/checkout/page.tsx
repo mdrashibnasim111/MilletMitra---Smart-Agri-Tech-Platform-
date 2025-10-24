@@ -15,6 +15,7 @@ import { Separator } from '@/components/ui/separator';
 import { useShipping } from '@/context/shipping-context';
 import { usePayment } from '@/context/payment-context';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useRouter } from 'next/navigation';
 
 function UpiIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -56,17 +57,6 @@ function UpiIcon(props: React.SVGProps<SVGSVGElement>) {
                     <stop offset="1" stopColor="#FF7742" />
                 </linearGradient>
             </defs>
-        </svg>
-    )
-}
-
-function VisaIcon(props: React.SVGProps<SVGSVGElement>) {
-    return (
-        <svg aria-labelledby="pi-visa" role="img" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-            <title id="pi-visa">Visa</title>
-            <path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" fill="hsl(var(--accent))" fillOpacity="0.2"></path>
-            <path d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" fill="#fff"></path>
-            <path d="M28.8 10.1c-.1-.1-.3-.1-.5 0-.2.1-.4.2-.6.4-.2.2-.3.4-.3.6 0 .2.1.4.3.5.2.2.4.3.6.3.2 0 .4-.1.5-.2.2-.1.3-.3.4-.5.1-.2.1-.4.1-.6 0-.2-.1-.4-.2-.5zm-14.3-.4c.3-.4.7-.6 1.2-.6.8 0 1.4.2 1.9.7.5.5.7 1.1.7 1.8 0 .4-.1.8-.3 1.1-.2.3-.5.6-.9.8-.4.2-.8.3-1.3.3-.4 0-.8-.1-1.1-.2-.3-.1-.6-.3-.8-.5l-.3 1.8h-1.1L14.1 8h1.4l.3 1.7zM25.9 8h-1.1L23.4 16h1.1l.5-1.7h1.6l.3 1.7h1.1l-1.2-8zm-1.1 5.4l.5-2.2.5 2.2h-1zM20.6 8h1.1l-1.2 8h-1.1l1.2-8zM16.4 11.8c.2-.2.5-.3.9-.3.3 0 .6.1.8.3.2.2.3.4.3.7 0 .3-.1.5-.3.7-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3-.2-.2-.3-.5-.3-.7 0-.3.1-.5.3-.7zM32.2 8h-1.1l-1.3 5.4-1.4-5.4h-1.2l2 8h.9l2-8z" fill="hsl(var(--foreground))"></path>
         </svg>
     )
 }
@@ -127,10 +117,18 @@ export default function CheckoutPage() {
   const { shippingAddress, isShippingLoading } = useShipping();
   const { paymentMethod, isPaymentLoading } = usePayment();
   const [isClient, setIsClient] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const handleConfirmAndPay = () => {
+    // In a real app, you'd process payment here.
+    // For now, we'll just clear the cart and go to confirmation.
+    clearCart();
+    router.push('/checkout/confirmation');
+  };
 
   const subtotal = cart.reduce((acc, item) => acc + item.minPrice * item.quantity, 0);
   const tax = subtotal * 0.05; // 5% tax
@@ -267,15 +265,15 @@ export default function CheckoutPage() {
             </Card>
             
             <Button variant="outline" className="w-full justify-between h-auto p-4 items-center">
-                <div className="flex items-center gap-3 text-accent">
-                    <Ticket className="h-6 w-6"/>
+                <div className="flex items-center gap-3">
+                    <Ticket className="h-6 w-6 text-accent"/>
                     <span className="font-bold text-lg">Enter Promo Code</span>
                 </div>
                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
             </Button>
             
             <div className="mt-auto sticky bottom-0 bg-background/90 backdrop-blur-sm py-4">
-                <Button className="w-full h-12 text-lg font-bold">
+                <Button className="w-full h-12 text-lg font-bold" onClick={handleConfirmAndPay}>
                     Confirm & Pay
                 </Button>
             </div>
