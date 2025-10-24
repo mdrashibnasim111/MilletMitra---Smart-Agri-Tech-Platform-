@@ -58,37 +58,47 @@ function OnboardingStep1() {
 }
 
 function OnboardingStep2() {
+  const [language, setLanguage] = useState('en');
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="flex items-center p-4">
+       <header className="flex items-center p-4">
         <Button variant="ghost" size="icon" asChild>
             <Link href="/?step=1">
                 <ArrowLeft/>
                 <span className="sr-only">Back</span>
             </Link>
         </Button>
-        <h1 className="text-lg font-bold text-center flex-1 pr-10">Language</h1>
+        <h1 className="text-lg font-bold text-center flex-1 pr-10">Select Language</h1>
       </header>
       <main className="flex-grow px-4">
-        <h2 className="text-2xl font-bold mb-6">Select your preferred language</h2>
-        <RadioGroup defaultValue="en" className="space-y-3">
-          {languages.map(lang => (
-             <Label key={lang.id} htmlFor={`lang-${lang.id}`} className="flex items-center justify-between p-4 rounded-lg border has-[:checked]:border-primary has-[:checked]:bg-primary/10 dark:has-[:checked]:bg-primary/20 transition-colors duration-200">
-                <span className="font-medium">{lang.name}</span>
-                <RadioGroupItem value={lang.id} id={`lang-${lang.id}`} />
-             </Label>
-          ))}
-        </RadioGroup>
+        <p className="text-muted-foreground text-center mb-6">
+          Your selection will apply to the entire app.
+        </p>
+        <div className="max-w-md mx-auto">
+          <Label htmlFor="language-select" className="text-base font-medium">Language</Label>
+           <Select onValueChange={setLanguage} defaultValue={language}>
+              <SelectTrigger id="language-select" className="mt-2 h-14 text-base">
+                <SelectValue placeholder="Select a language..." />
+              </SelectTrigger>
+              <SelectContent>
+                {languages.map(lang => (
+                  <SelectItem key={lang.id} value={lang.id} className="text-base">
+                    {lang.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+        </div>
       </main>
-      <footer className="p-4 pb-8">
+       <footer className="p-4 pb-8">
          <div className="flex w-full items-center justify-center gap-2 pb-8">
           <div className="h-2 w-2 rounded-full bg-accent"></div>
           <div className="h-2 w-2 rounded-full bg-primary"></div>
           <div className="h-2 w-2 rounded-full bg-accent"></div>
           <div className="h-2 w-2 rounded-full bg-accent"></div>
         </div>
-        <Button className="w-full" asChild>
-            <Link href="/?step=3">Next</Link>
+        <Button className="w-full h-12 text-base font-bold" asChild>
+            <Link href="/?step=3">Confirm</Link>
         </Button>
       </footer>
     </div>
@@ -332,6 +342,8 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
+
+    
 
     
 
