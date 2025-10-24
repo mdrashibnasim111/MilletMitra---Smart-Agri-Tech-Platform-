@@ -9,6 +9,7 @@ import {
   Menu,
   ShoppingCart,
   UserCircle,
+  MessageSquareHeart,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -125,24 +126,15 @@ export function Header() {
   const { user, isUserLoading } = useUser();
   const pathname = usePathname();
 
-  // Hide header on all auth/onboarding pages EXCEPT the main marketing home page.
-  const isAuthPage = ['/login', '/forgot-password', '/join-farmer', '/welcome', '/'].includes(pathname);
-  
-  // The header should not be visible if we are on an auth page and the user isn't logged in.
-  // The exception is the `/home` page, which should always show a header.
-  if (!isUserLoading && !user && isAuthPage) {
+  // Simple rule: if user is not loaded or not logged in, don't show header unless on the marketing home page.
+  if (!isUserLoading && !user && pathname !== '/home') {
     return null;
   }
-  
-  // Specific check for root with query params (onboarding flow)
-  if (!isUserLoading && !user && pathname === '/' && Object.keys(Object.fromEntries(new URLSearchParams(window.location.search))).length > 0) {
-      return null;
-  }
-
 
   const navLinks = [
     { href: '/home', label: 'Home', guest: true },
     { href: '/products', label: 'Products', guest: true },
+    { href: '/translator', label: 'Translator', guest: true },
     { href: '/dashboard', label: 'Dashboard', guest: false },
   ];
 
