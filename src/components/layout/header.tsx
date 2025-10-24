@@ -6,10 +6,8 @@ import {
   Languages,
   LayoutDashboard,
   LogOut,
-  Menu,
   ShoppingCart,
   UserCircle,
-  MessageSquareHeart,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -22,11 +20,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '../icons';
 import { useUser, useFirestore, useDoc, useMemoFirebase, useAuth } from '@/firebase';
-import { doc } from 'firebase/firestore';
-import { signOut } from 'firebase/auth';
+import { doc, signOut } from 'firebase/auth';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter, usePathname } from 'next/navigation';
@@ -34,6 +30,7 @@ import { ThemeToggle } from '../theme-toggle';
 import { useLanguage } from '@/context/language-context';
 import { useCart } from '@/context/cart-context';
 import { Badge } from '@/components/ui/badge';
+import StaggeredMenu from './StaggeredMenu';
 
 function UserNav() {
   const auth = useAuth();
@@ -125,12 +122,10 @@ function UserNav() {
 }
 
 export function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, isUserLoading } = useUser();
   const pathname = usePathname();
   const { languages, setLanguage } = useLanguage();
   const { cart } = useCart();
-  const router = useRouter();
 
 
   // Determine if the header should be shown at all.
@@ -148,6 +143,13 @@ export function Header() {
     { href: '/translator', label: 'Translator', guest: true },
     { href: '/dashboard', label: 'Dashboard', guest: false },
   ];
+  
+  const socialItems = [
+   { label: 'Twitter', link: 'https://twitter.com' },
+   { label: 'GitHub', link: 'https://github.com/firebase/studio' },
+   { label: 'LinkedIn', link: 'https://linkedin.com' }
+ ];
+
 
   // Show dashboard link only if user is logged in. Products should be visible to guests.
   const filteredNavLinks = navLinks.filter(link => user ? true : link.guest);
@@ -156,39 +158,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-          <SheetTrigger asChild className="md:hidden mr-4">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-5 w-5" />
-              <span className="sr-only">Open menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left">
-            <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between border-b pb-4">
-                <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Logo className="h-6 w-6 text-primary" />
-                  <span className="font-bold font-headline">Shree Anna Connect</span>
-                </Link>
-              </div>
-              <nav className="flex-1 mt-6">
-                <ul className="space-y-4">
-                  {filteredNavLinks.map(({ href, label }) => (
-                      <li key={label}>
-                        <Link
-                          href={href}
-                          className="text-lg font-medium transition-colors hover:text-primary"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          {label}
-                        </Link>
-                      </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-          </SheetContent>
-        </Sheet>
+        <div className="md:hidden mr-4">
+             <StaggeredMenu
+                items={filteredNavLinks.map(i => ({label: i.label, link: i.href, ariaLabel: i.label}))}
+                socialItems={socialItems}
+                displaySocials={true}
+                displayItemNumbering={true}
+            />
+        </div>
         <div className="mr-4 hidden md:flex">
           <Link href="/home" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
