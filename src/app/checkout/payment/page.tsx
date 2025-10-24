@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, CreditCard, Banknote, Wallet, Plus, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { usePayment } from '@/context/payment-context';
 
 function UpiIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -68,7 +68,7 @@ function MastercardIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export default function PaymentMethodPage() {
     const router = useRouter();
-    const [paymentMethod, setPaymentMethod] = useState('card');
+    const { paymentMethod, setPaymentMethod } = usePayment();
 
     return (
         <div className="flex flex-col min-h-screen">
