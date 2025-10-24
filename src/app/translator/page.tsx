@@ -65,7 +65,7 @@ export default function TranslatorPage() {
       const data = await res.json();
       setResult(data.translatedText || "No translation found.");
     } catch (err: any) {
-      setResult("❌ Error: Could not fetch translation.");
+      setResult("❌ Error: Could not fetch translation. Please try again.");
       console.error(err);
     } finally {
         setIsLoading(false);
@@ -159,3 +159,5 @@ export default function TranslatorPage() {
     </div>
   );
 }
+
+    

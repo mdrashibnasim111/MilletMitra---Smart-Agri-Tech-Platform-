@@ -54,31 +54,27 @@ export default function LoginPage() {
 
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
 
-  const handleLogin = async () => {
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      // Let the redirect logic handle the rest
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Login Failed',
-        description: error.message,
+  const handleLogin = () => {
+    signInWithEmailAndPassword(auth, email, password)
+      .catch((error: any) => {
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: error.message,
+        });
       });
-    }
   };
 
-  const handleGoogleLogin = async () => {
+  const handleGoogleLogin = () => {
     const provider = new GoogleAuthProvider();
-    try {
-      await signInWithPopup(auth, provider);
-      // Let the redirect logic handle the rest
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Google Login Failed',
-        description: error.message,
+    signInWithPopup(auth, provider)
+      .catch((error: any) => {
+        toast({
+          variant: 'destructive',
+          title: 'Google Login Failed',
+          description: error.message,
+        });
       });
-    }
   };
 
   useEffect(() => {
@@ -182,3 +178,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    

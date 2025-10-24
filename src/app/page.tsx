@@ -12,10 +12,9 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { roles } from '@/lib/roles';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/firebase';
+import { useAuth, useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useLanguage } from '@/context/language-context';
 
@@ -207,7 +206,6 @@ function OnboardingStep4() {
             router.push('/login'); 
           })
           .catch(async (error) => {
-            // This is the new, improved error handling.
             const permissionError = new FirestorePermissionError({
               path: userRef.path,
               operation: 'create',
@@ -343,3 +341,5 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
+
+    

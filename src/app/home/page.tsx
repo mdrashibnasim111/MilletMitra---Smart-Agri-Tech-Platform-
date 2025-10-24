@@ -197,7 +197,7 @@ export default function HomePage() {
               <CardContent>
                 <p className="text-sm text-muted-foreground">Source certified raw materials and market your value-added products.</p>
                 <Button variant="link" className="px-0 mt-2" asChild>
-                  <Link href="/?step=3">Register as a Processor <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/?step=4">Register as a Processor <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
@@ -209,7 +209,7 @@ export default function HomePage() {
               <CardContent>
                 <p className="text-sm text-muted-foreground">Buy authentic, healthy millet products directly from the source.</p>
                 <Button variant="link" className="px-0 mt-2" asChild>
-                  <Link href="/?step=3">Start Shopping <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/?step=4">Start Shopping <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
@@ -219,3 +219,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    

@@ -55,13 +55,22 @@ export default function JoinFarmerPage() {
           createdAt: serverTimestamp(),
         };
 
-        await setDoc(userRef, profileData);
-
-        toast({
-          title: 'Registration Successful!',
-          description: 'Your farmer profile has been created.',
-        });
-        router.push('/login'); // Redirect to login to complete the session
+        setDoc(userRef, profileData)
+          .then(() => {
+            toast({
+              title: 'Registration Successful!',
+              description: 'Your farmer profile has been created.',
+            });
+            router.push('/login'); // Redirect to login to complete the session
+          })
+          .catch((error) => {
+            const permissionError = new FirestorePermissionError({
+              path: userRef.path,
+              operation: 'create',
+              requestResourceData: profileData,
+            });
+            errorEmitter.emit('permission-error', permissionError);
+          });
       }
     } catch (error: any) {
       if (error.code === 'auth/email-already-in-use') {
@@ -200,3 +209,5 @@ export default function JoinFarmerPage() {
     </div>
   );
 }
+
+    
