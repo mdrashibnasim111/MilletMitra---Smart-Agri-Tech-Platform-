@@ -3,7 +3,6 @@
 
 import Link from 'next/link';
 import {
-  Languages,
   LayoutDashboard,
   LogOut,
   ShoppingCart,
@@ -94,17 +93,17 @@ function UserNav() {
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href={getDashboardHref()}>
-                <LayoutDashboard className="mr-2 h-4 w-4" />
+                <span className="material-symbols-outlined mr-2 h-4 w-4">dashboard</span>
                 Dashboard
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <UserCircle className="mr-2 h-4 w-4" />
+            <span className="material-symbols-outlined mr-2 h-4 w-4">account_circle</span>
             Profile
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout}>
-            <LogOut className="mr-2 h-4 w-4" />
+            <span className="material-symbols-outlined mr-2 h-4 w-4">logout</span>
             Logout
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -184,7 +183,7 @@ export function Header() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Languages className="h-5 w-5" />
+                <span className="material-symbols-outlined h-5 w-5">language</span>
                 <span className="sr-only">Change language</span>
               </Button>
             </DropdownMenuTrigger>
@@ -199,7 +198,7 @@ export function Header() {
 
           <Button variant="ghost" size="icon" asChild>
             <Link href="/checkout" className="relative">
-              <ShoppingCart className="h-5 w-5" />
+              <span className="material-symbols-outlined h-5 w-5">shopping_cart</span>
                {cart.length > 0 && (
                 <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center p-0">{cart.reduce((acc, item) => acc + item.quantity, 0)}</Badge>
               )}
