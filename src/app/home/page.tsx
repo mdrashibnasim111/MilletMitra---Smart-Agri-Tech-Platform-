@@ -38,7 +38,9 @@ export default function HomePage() {
           headers: { "Content-Type": "application/json" }
         });
         if (!res.ok) {
-          throw new Error('Translation API request failed');
+          // Instead of throwing an error, log it and return original text
+          console.error('Translation API request failed with status:', res.status);
+          return text;
         }
         const data = await res.json();
         return data.translatedText || text;
@@ -76,7 +78,7 @@ export default function HomePage() {
        <section
         className="relative h-screen bg-cover bg-center flex flex-col justify-end"
         style={{
-          backgroundImage: `url("https://picsum.photos/seed/milletfarm/800/450")`
+          backgroundImage: `linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 60%), url("${heroImage?.imageUrl}")`
         }}
       >
         <div className="p-6 text-white flex flex-col gap-6">
