@@ -2,7 +2,7 @@
 'use client';
 
 import Image from 'next/image';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import { Star, Filter, ShoppingCart } from 'lucide-react';
 
 import { products as allProducts } from '@/lib/data';
@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 function ProductVarieties({ category }: { category: string }) {
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const router = useRouter();
 
   const varieties = allProducts.filter((p) => p.category === category);
 
@@ -22,6 +23,11 @@ function ProductVarieties({ category }: { category: string }) {
         title: "Added to cart",
         description: `${variety.name} has been added to your cart.`,
     });
+  }
+
+  const handleBuyNow = (variety: typeof allProducts[0]) => {
+    addToCart(variety);
+    router.push('/checkout');
   }
 
   return (
@@ -55,7 +61,7 @@ function ProductVarieties({ category }: { category: string }) {
               </div>
               <div className="mt-3 flex-grow flex flex-col justify-end">
                 <div className="grid grid-cols-2 gap-2">
-                  <Button variant="default" size="sm">
+                  <Button variant="default" size="sm" onClick={() => handleBuyNow(variety)}>
                     Buy Now
                   </Button>
                   <Button variant="secondary" size="sm" onClick={() => handleAddToCart(variety)}>
