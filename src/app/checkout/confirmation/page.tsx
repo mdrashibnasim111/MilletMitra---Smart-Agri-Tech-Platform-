@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useCart, CartItem } from '@/context/cart-context';
+import { CartItem } from '@/context/cart-context';
 import { useEffect, useState } from 'react';
 
 type OrderDetails = {
@@ -17,23 +17,31 @@ type OrderDetails = {
 
 export default function ConfirmationPage() {
   const router = useRouter();
-  const [isClient, setIsClient] = useState(false);
   const [order, setOrder] = useState<OrderDetails | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsClient(true);
+    // This code runs only on the client
     const savedOrder = localStorage.getItem('lastOrder');
     if (savedOrder) {
         setOrder(JSON.parse(savedOrder));
-        // Optionally clear it after reading
-        // localStorage.removeItem('lastOrder');
     }
+    setIsLoading(false);
   }, []);
 
-  if (!isClient || !order) {
+  if (isLoading) {
     return (
          <div className="flex flex-col min-h-screen items-center justify-center">
             <p>Loading order details...</p>
+        </div>
+    );
+  }
+
+  if (!order) {
+    return (
+        <div className="flex flex-col min-h-screen items-center justify-center">
+            <p className="text-red-500">Could not find order details.</p>
+             <Button onClick={() => router.push('/home')} className="mt-4">Go Home</Button>
         </div>
     );
   }
