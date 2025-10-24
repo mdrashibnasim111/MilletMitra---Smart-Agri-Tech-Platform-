@@ -1,5 +1,7 @@
 
+'use client';
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, HeartHandshake, Leaf, LineChart, ShoppingCart } from 'lucide-react';
@@ -10,24 +12,78 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo, TractorIcon } from '@/components/icons';
 import { Header } from '@/components/layout/header';
+import { useLanguage } from '@/context/language-context';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
 
+const originalTexts = {
+  title: 'Connecting Millet Farmers to the Nation',
+  description: 'Shree Anna Connect is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform.',
+};
+
 export default function HomePage() {
+  const { language } = useLanguage();
+  const [translatedTitle, setTranslatedTitle] = useState(originalTexts.title);
+  const [translatedDescription, setTranslatedDescription] = useState(originalTexts.description);
+  const [isTranslating, setIsTranslating] = useState(false);
+
+  useEffect(() => {
+    async function translateText(text: string, targetLang: string) {
+      if (targetLang === 'en') return text;
+      
+      try {
+        const res = await fetch("https://libretranslate.com/translate", {
+          method: "POST",
+          body: JSON.stringify({ q: text, source: "en", target: targetLang, format: "text" }),
+          headers: { "Content-Type": "application/json" }
+        });
+        if (!res.ok) {
+          throw new Error('Translation API request failed');
+        }
+        const data = await res.json();
+        return data.translatedText || text;
+      } catch (error) {
+        console.error("Translation failed:", error);
+        return text; // Fallback to original text on error
+      }
+    }
+
+    async function handleLanguageChange() {
+      if (language === 'en') {
+        setTranslatedTitle(originalTexts.title);
+        setTranslatedDescription(originalTexts.description);
+        return;
+      }
+
+      setIsTranslating(true);
+      const [newTitle, newDescription] = await Promise.all([
+        translateText(originalTexts.title, language),
+        translateText(originalTexts.description, language),
+      ]);
+      setTranslatedTitle(newTitle);
+      setTranslatedDescription(newDescription);
+      setIsTranslating(false);
+    }
+
+    handleLanguageChange();
+
+  }, [language]);
+
+
   return (
     <div className="flex flex-col min-h-[100dvh]">
       <Header />
        <section
         className="relative h-screen bg-cover bg-center flex flex-col justify-end"
         style={{
-          backgroundImage: heroImage ? `linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 60%), url("${heroImage.imageUrl}")` : 'none',
+          backgroundImage: `url("https://picsum.photos/seed/milletfarm/800/450")`
         }}
       >
         <div className="p-6 text-white flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <h1 className="text-3xl font-bold">Connecting Millet Farmers to the Nation</h1>
+            <h1 className="text-3xl font-bold">{isTranslating ? 'Translating...' : translatedTitle}</h1>
             <p className="text-base text-gray-200">
-              Shree Anna Connect is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform.
+              {!isTranslating && translatedDescription}
             </p>
           </div>
           <div className="flex flex-row justify-center gap-4 py-8">
