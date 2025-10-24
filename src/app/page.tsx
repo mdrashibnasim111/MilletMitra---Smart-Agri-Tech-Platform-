@@ -101,7 +101,7 @@ function OnboardingStep2() {
         </main>
       </div>
       <footer className="w-full px-6 pt-0 pb-12 h-[156px] flex flex-col justify-start">
-        <Button className="w-full h-12 text-base font-bold" asChild>
+        <Button className="w-full" asChild>
             <Link href="/?step=3">Confirm</Link>
         </Button>
       </footer>
