@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/context/cart-context';
+import { useCart, CartItem } from '@/context/cart-context';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Input } from '@/components/ui/input';
@@ -124,8 +124,15 @@ export default function CheckoutPage() {
   }, []);
 
   const handleConfirmAndPay = () => {
-    // In a real app, you'd process payment here.
-    // For now, we'll just clear the cart and go to confirmation.
+    if (typeof window !== 'undefined') {
+      const orderDetails = {
+        items: cart,
+        orderNumber: `#${Math.floor(Math.random() * 1000000000)}`,
+        estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '-' + new Date(Date.now() + 8 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { day: 'numeric', year: 'numeric' }),
+      };
+      localStorage.setItem('lastOrder', JSON.stringify(orderDetails));
+    }
+    
     clearCart();
     router.push('/checkout/confirmation');
   };

@@ -6,40 +6,36 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/context/cart-context';
+import { useCart, CartItem } from '@/context/cart-context';
 import { useEffect, useState } from 'react';
 
-// Mock data, in a real app this would come from an order API
-const mockOrder = {
-  orderNumber: '#123456789',
-  estimatedDelivery: 'August 12-15, 2024',
-  items: [
-    {
-      id: 'prod_002',
-      name: 'Premium Organic Seeds',
-      quantity: 2,
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLeYgXEjn_XXyr8jr3Z6ZvFuCmG0dFdbZmCeKbeBAwehdh1cDWsS9bTszpHO5EghHXGoD5pxF6nkLwY0C8ZOXdDjd0vY2gN2dsGzuvbtGkJtbDqu7IfeTUiQfF3-T3IIifD8AgbtTzsXLIQnOrFcd3Lz3BB-QOfFMlUoV2gaSv1MOl5Z5Zr-NVvASUVP63JPnACc4KN800YPIYdLUr94waub9m0ICAnQB9xrP4EOIGLIu1iHFhir6U5jSwNyNC96vtjhgAWsdIIgk',
-    },
-    {
-      id: 'prod_007',
-      name: 'Eco-Friendly Fertilizer',
-      quantity: 1,
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHJgGFWNwhrYBx2IqhR4wUFfIQ_rhZ1nXIswt0DiQ0KKMYABF4yH3GtILa6ldlPOZHnxU0lmjLKAx5-vbQFkahXT0zhnLCxv-Xsdm9bKIzkTOH_0UrBwmg1t9ERj7Ba8TcKc75GDa20jMt-qLQQdS0kpUVddCwbatKHnEfpR700NW-l3wZPPcvVxIYlbTecWH-PDdGpp4mUbKp-LKfjb6ZZMpFyRb4e7yQurBndX5hhcnoOr5BeyLA0kOifAodK_LdEeXk72ltbuQ',
-    },
-  ],
-};
-
+type OrderDetails = {
+    orderNumber: string;
+    estimatedDelivery: string;
+    items: CartItem[];
+}
 
 export default function ConfirmationPage() {
   const router = useRouter();
   const [isClient, setIsClient] = useState(false);
+  const [order, setOrder] = useState<OrderDetails | null>(null);
 
   useEffect(() => {
     setIsClient(true);
+    const savedOrder = localStorage.getItem('lastOrder');
+    if (savedOrder) {
+        setOrder(JSON.parse(savedOrder));
+        // Optionally clear it after reading
+        // localStorage.removeItem('lastOrder');
+    }
   }, []);
 
-  if (!isClient) {
-    return null; // or a loading skeleton
+  if (!isClient || !order) {
+    return (
+         <div className="flex flex-col min-h-screen items-center justify-center">
+            <p>Loading order details...</p>
+        </div>
+    );
   }
 
   return (
@@ -64,13 +60,13 @@ export default function ConfirmationPage() {
             <div className="bg-muted/50 rounded-lg p-4">
                 <div className="flex justify-between items-center">
                     <p className="text-muted-foreground text-sm">Order Number:</p>
-                    <p className="font-semibold text-sm">{mockOrder.orderNumber}</p>
+                    <p className="font-semibold text-sm">{order.orderNumber}</p>
                 </div>
             </div>
              <div className="bg-secondary/20 rounded-lg p-4">
                 <div className="flex justify-between items-center">
                     <p className="text-secondary-foreground text-sm">Estimated Delivery:</p>
-                    <p className="text-secondary-foreground font-semibold text-sm">{mockOrder.estimatedDelivery}</p>
+                    <p className="text-secondary-foreground font-semibold text-sm">{order.estimatedDelivery}</p>
                 </div>
             </div>
         </div>
@@ -78,10 +74,10 @@ export default function ConfirmationPage() {
         <div className="p-4">
             <h3 className="font-bold text-lg mb-2">Your Order</h3>
             <div className="bg-muted/50 rounded-lg divide-y divide-border">
-                {mockOrder.items.map((item) => (
+                {order.items.map((item) => (
                     <div key={item.id} className="flex items-center p-4">
                         <Image
-                            src={item.image}
+                            src={item.image.src}
                             alt={item.name}
                             width={64}
                             height={64}
