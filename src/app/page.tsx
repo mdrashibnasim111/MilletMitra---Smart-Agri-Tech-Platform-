@@ -17,6 +17,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useLanguage } from '@/context/language-context';
 
 const languages = [
   { id: 'en', name: 'English' },
@@ -58,7 +59,7 @@ function OnboardingStep1() {
 }
 
 function OnboardingStep2() {
-  const [language, setLanguage] = useState('en');
+  const { language, setLanguage } = useLanguage();
   return (
     <div className="flex flex-col min-h-screen">
        <header className="flex items-center p-4">
@@ -342,9 +343,3 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
-
-    
-
-    
-
-    
