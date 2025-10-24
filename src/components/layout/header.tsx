@@ -31,6 +31,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter, usePathname } from 'next/navigation';
 import { ThemeToggle } from '../theme-toggle';
 import { useLanguage } from '@/context/language-context';
+import { useCart } from '@/context/cart-context';
+import { Badge } from '@/components/ui/badge';
 
 function UserNav() {
   const auth = useAuth();
@@ -126,15 +128,15 @@ export function Header() {
   const { user, isUserLoading } = useUser();
   const pathname = usePathname();
   const { languages, setLanguage } = useLanguage();
+  const { cart } = useCart();
+  const router = useRouter();
 
-  const noHeaderPages = ['/', '/login', '/forgot-password', '/join-farmer', '/welcome'];
 
-  // Hide header on specified pages, or if user is loading but not on the homepage
-  if (!isUserLoading && !user && pathname !== '/home') {
-    return null;
-  }
+  // Determine if the header should be shown at all.
+  const noHeaderPaths = ['/', '/login', '/forgot-password', '/join-farmer', '/welcome'];
+  const showHeader = (user || !noHeaderPaths.includes(pathname)) && !isUserLoading;
   
-  if (noHeaderPages.includes(pathname) && !user) {
+  if (!showHeader) {
     return null;
   }
 
@@ -190,8 +192,11 @@ export function Header() {
           </DropdownMenu>
 
           <Button variant="ghost" size="icon" asChild>
-            <Link href="#">
+            <Link href="/checkout" className="relative">
               <ShoppingCart className="h-5 w-5" />
+               {cart.length > 0 && (
+                <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center p-0">{cart.reduce((acc, item) => acc + item.quantity, 0)}</Badge>
+              )}
               <span className="sr-only">Shopping Cart</span>
             </Link>
 

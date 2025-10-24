@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
+import { CartProvider } from '@/context/cart-context';
 
 export const metadata: Metadata = {
   title: 'Millet Connect',
@@ -32,10 +33,12 @@ export default function RootLayout({
         >
           <FirebaseClientProvider>
             <LanguageProvider>
-              <div className="relative flex min-h-screen flex-col">
-                <main className="flex-1">{children}</main>
-              </div>
-              <Toaster />
+              <CartProvider>
+                <div className="relative flex min-h-screen flex-col">
+                  <main className="flex-1">{children}</main>
+                </div>
+                <Toaster />
+              </CartProvider>
             </LanguageProvider>
           </FirebaseClientProvider>
         </ThemeProvider>

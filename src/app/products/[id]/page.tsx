@@ -1,4 +1,6 @@
 
+'use client';
+
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Star, Filter, ShoppingCart, Bolt } from 'lucide-react';
@@ -6,9 +8,13 @@ import { Star, Filter, ShoppingCart, Bolt } from 'lucide-react';
 import { products as allProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useCart } from '@/context/cart-context';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const product = allProducts.find((p) => p.id === params.id);
+  const { addToCart } = useCart();
+  const { toast } = useToast();
 
   if (!product) {
     notFound();
@@ -18,6 +24,14 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   const varieties = allProducts.filter(
     (p) => p.category === product.category
   );
+
+  const handleAddToCart = (variety: typeof allProducts[0]) => {
+    addToCart(variety);
+    toast({
+        title: "Added to cart",
+        description: `${variety.name} has been added to your cart.`,
+    });
+  }
 
   return (
     <div>
@@ -54,7 +68,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                                   <Button variant="default" size="sm">
                                     Buy Now
                                   </Button>
-                                  <Button variant="secondary" size="sm">
+                                  <Button variant="secondary" size="sm" onClick={() => handleAddToCart(variety)}>
                                     <ShoppingCart className="mr-2 h-4 w-4" />
                                     Add
                                   </Button>
