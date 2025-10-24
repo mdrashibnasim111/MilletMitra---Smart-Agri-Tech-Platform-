@@ -171,6 +171,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="schemes" className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col gap-4 rounded-xl bg-card p-4 shadow-md">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-primary tracking-tight">Explore Government Schemes</h2>
+            </div>
+            <div className="relative w-full overflow-hidden rounded-lg">
+              <Image
+                alt="Farmers working in a field, symbolizing government support for agriculture"
+                className="h-48 w-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAclrEZL0yuEKYL5dfKvR1IhAZZduy91_gzDySphGAP82Ub1YyFv5uTGbPFoKx8H0I5oj4ZdYjbKGo09yUZ_Imo-h5WU5z5XEyNlyoj4CCcKefCL7hz5xEAMhpl9gc8HK_i6jCE_tq74b7vTIsmzlGJtcUhoJ7JxIjt2MaonfrXnXwQyv7dSh3kjh9ep6fiMhIR_s7s34NfIp2VdSEcbrTb9GnPxWy9aTK-l1qNwSL28eN_7TD6uFM-_9fQKDRpf06z_rtSaxF_Qyk"
+                width={600}
+                height={192}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+            </div>
+            <p className="text-muted-foreground text-center text-base mt-1">Discover various government initiatives to empower farmers and agri-businesses.</p>
+            <div className="flex items-center justify-center pt-2">
+              <Button asChild className="w-full h-12 text-base font-bold">
+                <Link href="/schemes">
+                  <span className="truncate">Explore All Schemes</span>
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="join" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
         <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
           <div className="space-y-3">
@@ -222,9 +250,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
-
-    
-
-    
