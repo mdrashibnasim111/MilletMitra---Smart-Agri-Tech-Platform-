@@ -2,7 +2,7 @@
 'use client';
 
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Star, Filter, ShoppingCart } from 'lucide-react';
 
 import { products as allProducts } from '@/lib/data';
@@ -73,7 +73,8 @@ function ProductVarieties({ category }: { category: string }) {
 }
 
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
+export default function ProductDetailPage() {
+  const params = useParams<{ id: string }>();
   const product = allProducts.find((p) => p.id === params.id);
 
   if (!product) {
