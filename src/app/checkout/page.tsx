@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -8,19 +9,22 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Input } from '@/components/ui/input';
 import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 
 export default function CheckoutPage() {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
 
   const subtotal = cart.reduce((acc, item) => acc + item.minPrice * item.quantity, 0);
   const tax = subtotal * 0.05; // 5% tax
-  const total = subtotal + tax;
+  const shipping = cart.length > 0 ? 50 : 0; // Flat shipping fee
+  const total = subtotal + tax + shipping;
 
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 container mx-auto py-8 md:py-12">
-        <h1 className="text-3xl font-bold font-headline mb-8">Shopping Cart</h1>
+        <h1 className="text-3xl font-bold font-headline mb-8 text-center">Checkout</h1>
         {cart.length === 0 ? (
           <div className="text-center">
             <p className="text-muted-foreground mb-4">Your cart is empty.</p>
@@ -29,73 +33,118 @@ export default function CheckoutPage() {
             </Button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="md:col-span-2">
-              <div className="space-y-4">
-                {cart.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center gap-4">
-                      <Image
-                        src={item.image.src}
-                        alt={item.name}
-                        width={80}
-                        height={80}
-                        className="rounded-md object-cover"
-                      />
-                      <div>
-                        <h3 className="font-semibold">{item.name}</h3>
-                        <p className="text-sm text-muted-foreground">₹{item.minPrice.toFixed(2)}</p>
-                      </div>
+          <div className="max-w-2xl mx-auto space-y-6">
+             <Card>
+                <CardHeader>
+                    <CardTitle>Order Summary</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="space-y-4">
+                        {cart.map((item) => (
+                        <div key={item.id} className="flex items-start gap-4">
+                            <Image
+                                src={item.image.src}
+                                alt={item.name}
+                                width={64}
+                                height={64}
+                                className="rounded-lg object-cover aspect-square"
+                            />
+                            <div className="flex-1 space-y-2">
+                                <p className="font-medium leading-normal">{item.name}</p>
+                                <div className="flex items-center gap-3">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateQuantity(item.id, item.quantity - 1)} disabled={item.quantity <= 1}>
+                                        <Minus className="h-4 w-4" />
+                                    </Button>
+                                    <span className="font-bold text-lg w-4 text-center">{item.quantity}</span>
+                                    <Button variant="default" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                                        <Plus className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            </div>
+                            <div className="text-right">
+                                <p className="font-bold text-lg">₹{(item.minPrice * item.quantity).toFixed(2)}</p>
+                                <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => removeFromCart(item.id)}>
+                                    Remove
+                                </Button>
+                            </div>
+                        </div>
+                        ))}
                     </div>
-                    <div className="flex items-center gap-4">
-                       <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" onClick={() => updateQuantity(item.id, item.quantity - 1)} disabled={item.quantity <= 1}>
-                            <Minus className="h-4 w-4" />
-                        </Button>
-                        <Input
-                            type="number"
-                            value={item.quantity}
-                            onChange={(e) => updateQuantity(item.id, parseInt(e.target.value, 10))}
-                            className="w-16 text-center"
-                        />
-                        <Button variant="outline" size="icon" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
-                            <Plus className="h-4 w-4" />
-                        </Button>
-                      </div>
-                      <Button variant="ghost" size="icon" onClick={() => removeFromCart(item.id)}>
-                        <Trash2 className="h-5 w-5 text-destructive" />
-                      </Button>
+                     <Separator className="my-4"/>
+                     <div className="space-y-2">
+                        <div className="flex justify-between">
+                            <span className="text-muted-foreground">Subtotal</span>
+                            <span className="font-medium">₹{subtotal.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-muted-foreground">Tax (5%)</span>
+                            <span className="font-medium">₹{tax.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-muted-foreground">Shipping</span>
+                            <span className="font-medium">₹{shipping.toFixed(2)}</span>
+                        </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-               <Button variant="outline" onClick={clearCart} className="mt-4">
-                    Clear Cart
+                    <Separator className="my-4"/>
+                    <div className="flex justify-between">
+                        <p className="font-bold text-lg">Total</p>
+                        <p className="font-bold text-lg">₹{total.toFixed(2)}</p>
+                    </div>
+                    <div className="mt-4 text-right">
+                        <Button variant="outline" onClick={clearCart}>
+                            Clear Cart
+                        </Button>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <div className="flex justify-between items-center">
+                        <CardTitle>Shipping to</CardTitle>
+                        <Button variant="link" className="text-primary">Change</Button>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">123 Produce Lane, Farmville, KA 560001</p>
+                </CardContent>
+            </Card>
+
+             <Card>
+                <CardHeader>
+                    <div className="flex justify-between items-center">
+                        <CardTitle>Paying with</CardTitle>
+                        <Button variant="link" className="text-primary">Change</Button>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex items-center gap-3">
+                        <p className="text-muted-foreground">Visa ending in 1234</p>
+                    </div>
+                </CardContent>
+            </Card>
+
+             <Card>
+                <CardHeader>
+                    <CardTitle>Promo Code</CardTitle>
+                </CardHeader>
+                <CardContent>
+                     <div className="flex gap-2">
+                        <Input placeholder="Enter promo code" type="text"/>
+                        <Button variant="secondary">Apply</Button>
+                    </div>
+                </CardContent>
+            </Card>
+            
+            <div className="mt-auto sticky bottom-0 bg-background py-4">
+                <Button className="w-full h-12 text-lg font-bold">
+                    Confirm & Pay
                 </Button>
-            </div>
-            <div className="space-y-4">
-              <div className="p-6 border rounded-lg">
-                <h2 className="text-xl font-bold mb-4">Order Summary</h2>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span>Subtotal</span>
-                    <span>₹{subtotal.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Tax (5%)</span>
-                    <span>₹{tax.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between font-bold text-lg">
-                    <span>Total</span>
-                    <span>₹{total.toFixed(2)}</span>
-                  </div>
-                </div>
-                <Button className="w-full mt-6">Proceed to Payment</Button>
-              </div>
             </div>
           </div>
         )}
       </main>
+      {cart.length > 0 && <div className="h-24 md:hidden" />}
       <Footer />
     </div>
   );
