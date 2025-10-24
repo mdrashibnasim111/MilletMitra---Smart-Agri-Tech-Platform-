@@ -8,10 +8,21 @@ import { useCart } from '@/context/cart-context';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Input } from '@/components/ui/input';
-import { Minus, Plus } from 'lucide-react';
+import { Minus, Plus, Edit, Ticket } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useShipping } from '@/context/shipping-context';
+
+function VisaIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg aria-labelledby="pi-visa" role="img" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" {...props}>
+            <title id="pi-visa">Visa</title>
+            <path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" fill="hsl(var(--accent))" fillOpacity="0.2"></path>
+            <path d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" fill="#fff"></path>
+            <path d="M28.8 10.1c-.1-.1-.3-.1-.5 0-.2.1-.4.2-.6.4-.2.2-.3.4-.3.6 0 .2.1.4.3.5.2.2.4.3.6.3.2 0 .4-.1.5-.2.2-.1.3-.3.4-.5.1-.2.1-.4.1-.6 0-.2-.1-.4-.2-.5zm-14.3-.4c.3-.4.7-.6 1.2-.6.8 0 1.4.2 1.9.7.5.5.7 1.1.7 1.8 0 .4-.1.8-.3 1.1-.2.3-.5.6-.9.8-.4.2-.8.3-1.3.3-.4 0-.8-.1-1.1-.2-.3-.1-.6-.3-.8-.5l-.3 1.8h-1.1L14.1 8h1.4l.3 1.7zM25.9 8h-1.1L23.4 16h1.1l.5-1.7h1.6l.3 1.7h1.1l-1.2-8zm-1.1 5.4l.5-2.2.5 2.2h-1zM20.6 8h1.1l-1.2 8h-1.1l1.2-8zM16.4 11.8c.2-.2.5-.3.9-.3.3 0 .6.1.8.3.2.2.3.4.3.7 0 .3-.1.5-.3.7-.2.2-.5.3-.8.3-.3 0-.6-.1-.8-.3-.2-.2-.3-.5-.3-.7 0-.3.1-.5.3-.7zM32.2 8h-1.1l-1.3 5.4-1.4-5.4h-1.2l2 8h.9l2-8z" fill="hsl(var(--foreground))"></path>
+        </svg>
+    )
+}
 
 export default function CheckoutPage() {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
@@ -40,7 +51,7 @@ export default function CheckoutPage() {
             </Button>
           </div>
         ) : (
-          <div className="max-w-2xl mx-auto space-y-6">
+          <div className="max-w-2xl mx-auto space-y-4">
              <Card>
                 <CardHeader>
                     <CardTitle>Order Summary</CardTitle>
@@ -100,7 +111,7 @@ export default function CheckoutPage() {
                         <p className="font-bold text-lg">Total</p>
                         <p className="font-bold text-lg">₹{total.toFixed(2)}</p>
                     </div>
-                    <div className="mt-4 text-right">
+                     <div className="mt-4 text-right">
                         <Button variant="outline" onClick={clearCart}>
                             Clear Cart
                         </Button>
@@ -110,47 +121,45 @@ export default function CheckoutPage() {
 
             <Card>
                 <CardHeader>
-                    <div className="flex justify-between items-center">
-                        <CardTitle>Shipping to</CardTitle>
-                        <Button variant="link" className="text-primary" asChild>
-                            <Link href="/checkout/shipping">Change</Link>
-                        </Button>
-                    </div>
+                    <CardTitle>Shipping to</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">{formatAddress(shippingAddress)}</p>
+                    <p className="text-muted-foreground mb-3">{formatAddress(shippingAddress)}</p>
+                    <Button variant="secondary" className="w-full" asChild>
+                         <Link href="/checkout/shipping">
+                            <Edit className="mr-2 h-4 w-4" />
+                            Change Shipping Address
+                        </Link>
+                    </Button>
                 </CardContent>
             </Card>
 
              <Card>
                 <CardHeader>
-                    <div className="flex justify-between items-center">
-                        <CardTitle>Paying with</CardTitle>
-                        <Button variant="link" className="text-primary" asChild>
-                            <Link href="#">Change</Link>
-                        </Button>
-                    </div>
+                    <CardTitle>Paying with</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 mb-3">
+                        <VisaIcon className="w-8 h-8" />
                         <p className="text-muted-foreground">Visa ending in 1234</p>
                     </div>
-                </CardContent>
-            </Card>
-
-             <Card>
-                <CardHeader>
-                    <CardTitle>Promo Code</CardTitle>
-                </CardHeader>
-                <CardContent>
-                     <div className="flex gap-2">
-                        <Input placeholder="Enter promo code" type="text"/>
-                        <Button variant="secondary">Apply</Button>
-                    </div>
+                    <Button variant="secondary" className="w-full" asChild>
+                        <Link href="#">
+                            <Edit className="mr-2 h-4 w-4" />
+                            Change Payment
+                        </Link>
+                    </Button>
                 </CardContent>
             </Card>
             
-            <div className="mt-auto sticky bottom-0 bg-background py-4">
+            <Button variant="outline" className="w-full justify-between h-auto p-4 items-center">
+                <div className="flex items-center gap-3 text-accent">
+                    <Ticket className="h-6 w-6"/>
+                    <span className="font-bold text-lg">Enter Promo Code</span>
+                </div>
+            </Button>
+            
+            <div className="mt-auto sticky bottom-0 bg-background/90 backdrop-blur-sm py-4">
                 <Button className="w-full h-12 text-lg font-bold">
                     Confirm & Pay
                 </Button>
@@ -163,3 +172,5 @@ export default function CheckoutPage() {
     </div>
   );
 }
+
+    
