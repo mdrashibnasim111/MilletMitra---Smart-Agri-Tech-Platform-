@@ -1,16 +1,20 @@
 
 'use client';
 
+import Link from 'next/link';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import { products } from '@/lib/data';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ShoppingCart } from 'lucide-react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
+import { useCart } from '@/context/cart-context';
+import { Badge } from '@/components/ui/badge';
 
 function ProductsHeader() {
     const router = useRouter();
     const params = useParams();
     const pathname = usePathname();
+    const { cart } = useCart();
     const product = products.find((p) => p.id === params.id);
     
     const isMainProductsPage = pathname === '/products';
@@ -31,7 +35,17 @@ function ProductsHeader() {
                 Back
             </Button>
             {title && <h1 className="text-lg font-bold flex-grow text-center">{title}</h1>}
-             <div className="w-10"></div>
+             <div className="w-20 flex justify-end">
+                <Button variant="ghost" size="icon" asChild>
+                    <Link href="/checkout" className="relative">
+                        <ShoppingCart className="h-5 w-5" />
+                        {cart.length > 0 && (
+                            <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center p-0">{cart.reduce((acc, item) => acc + item.quantity, 0)}</Badge>
+                        )}
+                        <span className="sr-only">Shopping Cart</span>
+                    </Link>
+                </Button>
+             </div>
         </header>
     )
 }
