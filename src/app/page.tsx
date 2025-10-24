@@ -40,19 +40,21 @@ function OnboardingStepper({ activeStep }: { activeStep: number }) {
 
 function OnboardingStep1() {
   return (
-    <div className="flex h-screen flex-col">
-      <header className="p-4">
-        <h1 className="text-center text-lg font-bold">Sign Up</h1>
-      </header>
-      <OnboardingStepper activeStep={1} />
-      <main className="flex-1 flex flex-col items-center justify-center px-6 text-center">
-        <div className="space-y-4">
-          <h2 className="text-3xl font-bold tracking-tight">Welcome to Millet Connect</h2>
-          <p className="text-base text-foreground/80">
-            Let's get you started with connecting to the world of millets.
-          </p>
-        </div>
-      </main>
+    <div className="flex h-screen flex-col justify-between">
+      <div>
+        <header className="p-4">
+          <h1 className="text-center text-lg font-bold">Sign Up</h1>
+        </header>
+        <OnboardingStepper activeStep={1} />
+        <main className="flex flex-col items-center justify-center px-6 text-center mt-24">
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold tracking-tight">Welcome to Millet Connect</h2>
+            <p className="text-base text-foreground/80">
+              Let's get you started with connecting to the world of millets.
+            </p>
+          </div>
+        </main>
+      </div>
       <footer className="w-full px-6 pb-8">
         <Button className="w-full" asChild>
           <Link href="/?step=2">Get Started</Link>
