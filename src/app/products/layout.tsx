@@ -5,12 +5,24 @@ import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import { products } from '@/lib/data';
 import { ArrowLeft } from 'lucide-react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, usePathname } from 'next/navigation';
 
 function ProductsHeader() {
     const router = useRouter();
     const params = useParams();
+    const pathname = usePathname();
     const product = products.find((p) => p.id === params.id);
+    
+    const isMainProductsPage = pathname === '/products';
+    let title = 'All Products';
+    if(product) {
+        title = product.category;
+    } else if (isMainProductsPage) {
+        title = 'All Products';
+    } else {
+        title = '';
+    }
+
 
     return (
         <header className="p-4 flex items-center">
@@ -18,7 +30,7 @@ function ProductsHeader() {
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back
             </Button>
-            {product && <h1 className="text-lg font-bold flex-grow text-center">{product.category}</h1>}
+            {title && <h1 className="text-lg font-bold flex-grow text-center">{title}</h1>}
              <div className="w-10"></div>
         </header>
     )
@@ -30,14 +42,11 @@ export default function ProductsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const params = useParams();
-  // Only show header on detail pages
-  const showHeader = !!params.id;
 
   return (
     <div className="flex flex-col justify-between min-h-screen">
       <div className="flex-grow">
-        {showHeader && <ProductsHeader />}
+        <ProductsHeader />
         <main>{children}</main>
       </div>
       <Footer />
