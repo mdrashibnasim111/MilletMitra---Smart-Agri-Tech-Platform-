@@ -16,6 +16,7 @@ export function MobileNav() {
   const navLinks = [
     { href: '/products', label: 'Products', guest: true },
     { href: '/translator', label: 'Translator', guest: true },
+    { href: '/schemes', label: 'Government Schemes', guest: true },
     { href: '/dashboard', label: 'Dashboard', guest: false },
   ];
 
