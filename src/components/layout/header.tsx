@@ -30,7 +30,7 @@ import { ThemeToggle } from '../theme-toggle';
 import { useLanguage } from '@/context/language-context';
 import { useCart } from '@/context/cart-context';
 import { Badge } from '@/components/ui/badge';
-import StaggeredMenu from './StaggeredMenu';
+import { MobileNav } from './mobile-nav';
 
 function UserNav() {
   const auth = useAuth();
@@ -136,54 +136,42 @@ export function Header() {
     return null;
   }
 
-
-  const navLinks = [
-    { href: '/home', label: 'Home', guest: true },
-    { href: '/products', label: 'Products', guest: true },
-    { href: '/translator', label: 'Translator', guest: true },
-    { href: '/dashboard', label: 'Dashboard', guest: false },
-  ];
-  
-  const socialItems = [
-   { label: 'Twitter', link: 'https://twitter.com' },
-   { label: 'GitHub', link: 'https://github.com/firebase/studio' },
-   { label: 'LinkedIn', link: 'https://linkedin.com' }
- ];
-
-
-  // Show dashboard link only if user is logged in. Products should be visible to guests.
-  const filteredNavLinks = navLinks.filter(link => user ? true : link.guest);
-
-
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <div className="md:hidden mr-4">
-             <StaggeredMenu
-                items={filteredNavLinks.map(i => ({label: i.label, link: i.href, ariaLabel: i.label}))}
-                socialItems={socialItems}
-                logoUrl={null}
-                displaySocials={true}
-                displayItemNumbering={true}
-                menuButtonColor='hsl(var(--foreground))'
-                openMenuButtonColor='hsl(var(--foreground))'
-            />
-        </div>
+        <MobileNav />
         <div className="mr-4 hidden md:flex">
           <Link href="/home" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline inline-block">Shree Anna Connect</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
-            {filteredNavLinks.map(({ href, label }) => (
+            <Link
+              href="/home"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Home
+            </Link>
+            <Link
+              href="/products"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Products
+            </Link>
+            <Link
+              href="/translator"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Translator
+            </Link>
+            {user && (
                 <Link
-                  key={label}
-                  href={href}
+                  href="/dashboard"
                   className="transition-colors hover:text-foreground/80 text-foreground/60"
                 >
-                  {label}
+                  Dashboard
                 </Link>
-            ))}
+            )}
           </nav>
         </div>
         <Link href="/home" className="md:hidden flex items-center space-x-2">

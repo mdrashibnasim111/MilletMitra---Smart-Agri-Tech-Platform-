@@ -1,0 +1,60 @@
+
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Logo } from '../icons';
+import { useUser } from '@/firebase';
+
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+  const { user } = useUser();
+
+  const navLinks = [
+    { href: '/home', label: 'Home', guest: true },
+    { href: '/products', label: 'Products', guest: true },
+    { href: '/translator', label: 'Translator', guest: true },
+    { href: '/dashboard', label: 'Dashboard', guest: false },
+  ];
+
+  // Show dashboard link only if user is logged in. Products should be visible to guests.
+  const filteredNavLinks = navLinks.filter(link => user ? true : link.guest);
+
+  return (
+    <div className="md:hidden mr-4">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <Menu />
+            <span className="sr-only">Open Menu</span>
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="pr-0">
+            <Link
+                href="/home"
+                className="flex items-center gap-2 mb-8"
+                onClick={() => setOpen(false)}
+            >
+                <Logo className="h-6 w-6 text-primary" />
+                <span className="font-bold self-center">Shree Anna Connect</span>
+            </Link>
+            <div className="flex flex-col space-y-3">
+                {filteredNavLinks.map((item) => (
+                    <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="text-lg font-medium transition-colors hover:text-foreground/80 text-foreground/60"
+                    >
+                    {item.label}
+                    </Link>
+                ))}
+            </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}
