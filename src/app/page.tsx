@@ -55,7 +55,7 @@ function OnboardingStep1() {
           </div>
         </main>
       </div>
-      <footer className="w-full px-6 pt-8 pb-12 h-[156px] flex flex-col justify-start">
+      <footer className="w-full px-6 pt-0 pb-12 h-[156px] flex flex-col justify-start">
         <Button className="w-full" asChild>
           <Link href="/?step=2">Get Started</Link>
         </Button>
