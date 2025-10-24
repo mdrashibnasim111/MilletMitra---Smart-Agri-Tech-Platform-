@@ -162,6 +162,7 @@ export function Header() {
              <StaggeredMenu
                 items={filteredNavLinks.map(i => ({label: i.label, link: i.href, ariaLabel: i.label}))}
                 socialItems={socialItems}
+                logoUrl={null}
                 displaySocials={true}
                 displayItemNumbering={true}
                 menuButtonColor='hsl(var(--foreground))'
