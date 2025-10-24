@@ -8,7 +8,7 @@ import { useCart } from '@/context/cart-context';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Input } from '@/components/ui/input';
-import { Minus, Plus, Edit, Ticket } from 'lucide-react';
+import { Minus, Plus, Edit, Ticket, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useShipping } from '@/context/shipping-context';
@@ -144,7 +144,7 @@ export default function CheckoutPage() {
                         <p className="text-muted-foreground">Visa ending in 1234</p>
                     </div>
                     <Button variant="secondary" className="w-full" asChild>
-                        <Link href="#">
+                        <Link href="/checkout/payment">
                             <Edit className="mr-2 h-4 w-4" />
                             Change Payment
                         </Link>
@@ -157,6 +157,7 @@ export default function CheckoutPage() {
                     <Ticket className="h-6 w-6"/>
                     <span className="font-bold text-lg">Enter Promo Code</span>
                 </div>
+                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
             </Button>
             
             <div className="mt-auto sticky bottom-0 bg-background/90 backdrop-blur-sm py-4">
@@ -172,5 +173,3 @@ export default function CheckoutPage() {
     </div>
   );
 }
-
-    
