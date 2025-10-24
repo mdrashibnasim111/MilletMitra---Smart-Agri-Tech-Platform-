@@ -1,13 +1,13 @@
 
 'use client';
 
-import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
-import { Search, Settings2 } from 'lucide-react';
+import { ArrowLeft, Search, Settings2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 const governmentSchemes = [
   {
@@ -43,9 +43,16 @@ const filters = ["For Farmers", "For FPOs", "For Startups", "Central Scheme", "S
 
 
 export default function GovernmentSchemesPage() {
+  const router = useRouter();
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
+      <header className="p-4 flex items-center">
+          <Button variant="ghost" size="icon" onClick={() => router.back()}>
+              <ArrowLeft />
+              <span className="sr-only">Back</span>
+          </Button>
+          <h1 className="text-xl font-bold text-center flex-1 pr-10">Government Schemes</h1>
+      </header>
       <main className="flex-1">
         <div className="px-4 py-3 bg-card">
             <div className="flex items-stretch gap-3">
