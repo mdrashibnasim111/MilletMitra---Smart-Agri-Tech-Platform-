@@ -3,27 +3,18 @@
 
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Star, Filter, ShoppingCart, Bolt } from 'lucide-react';
+import { Star, Filter, ShoppingCart } from 'lucide-react';
 
 import { products as allProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { useCart } from '@/context/cart-context';
 import { useToast } from '@/hooks/use-toast';
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
-  const product = allProducts.find((p) => p.id === params.id);
+function ProductVarieties({ category }: { category: string }) {
   const { addToCart } = useCart();
   const { toast } = useToast();
 
-  if (!product) {
-    notFound();
-  }
-
-  // Find all varieties of the same category
-  const varieties = allProducts.filter(
-    (p) => p.category === product.category
-  );
+  const varieties = allProducts.filter((p) => p.category === category);
 
   const handleAddToCart = (variety: typeof allProducts[0]) => {
     addToCart(variety);
@@ -34,51 +25,60 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   }
 
   return (
-    <div>
-        <main className="px-4 py-6">
-            <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-2xl font-bold">Varieties</h2>
-                <Button variant="link" className="flex items-center gap-2 text-primary font-semibold">
-                    <Filter />
-                    <span>Filters</span>
-                </Button>
-            </div>
+    <main className="px-4 py-6">
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-2xl font-bold">Varieties</h2>
+        <Button variant="link" className="flex items-center gap-2 text-primary font-semibold">
+          <Filter />
+          <span>Filters</span>
+        </Button>
+      </div>
 
-            <div className="grid grid-cols-2 gap-4">
-                {varieties.map((variety) => (
-                    <div key={variety.id} className="bg-card rounded-xl overflow-hidden shadow-md flex flex-col">
-                        <Image 
-                            alt={variety.name} 
-                            className="w-full h-28 object-cover" 
-                            src={variety.image.src}
-                            width={300}
-                            height={200}
-                            data-ai-hint={variety.image.hint}
-                        />
-                        <div className="p-3 flex flex-col flex-grow">
-                            <h3 className="font-bold text-base">{variety.name}</h3>
-                            <p className="text-xs text-muted-foreground">by {variety.seller}</p>
-                            <p className="text-base font-bold text-primary mt-1">₹{variety.minPrice.toFixed(2)}/kg</p>
-                            <div className="flex items-center gap-1 text-card-foreground/80 mt-1">
-                                <Star className="text-yellow-500 fill-yellow-500" style={{ fontSize: '16px' }} size={16} />
-                                <span className="text-xs font-semibold">{variety.rating}</span>
-                            </div>
-                            <div className="mt-3 flex-grow flex flex-col justify-end">
-                                <div className="grid grid-cols-2 gap-2">
-                                  <Button variant="default" size="sm">
-                                    Buy Now
-                                  </Button>
-                                  <Button variant="secondary" size="sm" onClick={() => handleAddToCart(variety)}>
-                                    <ShoppingCart className="mr-2 h-4 w-4" />
-                                    Add
-                                  </Button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                ))}
+      <div className="grid grid-cols-2 gap-4">
+        {varieties.map((variety) => (
+          <div key={variety.id} className="bg-card rounded-xl overflow-hidden shadow-md flex flex-col">
+            <Image
+              alt={variety.name}
+              className="w-full h-28 object-cover"
+              src={variety.image.src}
+              width={300}
+              height={200}
+              data-ai-hint={variety.image.hint}
+            />
+            <div className="p-3 flex flex-col flex-grow">
+              <h3 className="font-bold text-base">{variety.name}</h3>
+              <p className="text-xs text-muted-foreground">by {variety.seller}</p>
+              <p className="text-base font-bold text-primary mt-1">₹{variety.minPrice.toFixed(2)}/kg</p>
+              <div className="flex items-center gap-1 text-card-foreground/80 mt-1">
+                <Star className="text-yellow-500 fill-yellow-500" style={{ fontSize: '16px' }} size={16} />
+                <span className="text-xs font-semibold">{variety.rating}</span>
+              </div>
+              <div className="mt-3 flex-grow flex flex-col justify-end">
+                <div className="grid grid-cols-2 gap-2">
+                  <Button variant="default" size="sm">
+                    Buy Now
+                  </Button>
+                  <Button variant="secondary" size="sm" onClick={() => handleAddToCart(variety)}>
+                    <ShoppingCart className="mr-2 h-4 w-4" />
+                    Add
+                  </Button>
+                </div>
+              </div>
             </div>
-        </main>
-    </div>
+          </div>
+        ))}
+      </div>
+    </main>
   );
+}
+
+
+export default function ProductDetailPage({ params }: { params: { id: string } }) {
+  const product = allProducts.find((p) => p.id === params.id);
+
+  if (!product) {
+    notFound();
+  }
+
+  return <ProductVarieties category={product.category} />;
 }
