@@ -125,29 +125,36 @@ export function Header() {
   const { user, isUserLoading } = useUser();
   const pathname = usePathname();
 
-  // Paths where the header should NOT be shown for unauthenticated users.
-  // This includes all authentication and onboarding flows.
-  const noHeaderPaths = ['/login', '/forgot-password', '/join-farmer', '/welcome', '/'];
+  // Hide header on all auth/onboarding pages EXCEPT the main marketing home page.
+  const isAuthPage = ['/login', '/forgot-password', '/join-farmer', '/welcome', '/'].includes(pathname);
   
-  // The header should not be visible if we are on one of the specified paths
-  // AND the user is not logged in. The loading state is also checked to prevent flicker.
-  if (!isUserLoading && !user && noHeaderPaths.includes(pathname)) {
+  // The header should not be visible if we are on an auth page and the user isn't logged in.
+  // The exception is the `/home` page, which should always show a header.
+  if (!isUserLoading && !user && isAuthPage) {
     return null;
   }
+  
+  // Specific check for root with query params (onboarding flow)
+  if (!isUserLoading && !user && pathname === '/' && Object.keys(Object.fromEntries(new URLSearchParams(window.location.search))).length > 0) {
+      return null;
+  }
+
 
   const navLinks = [
     { href: '/home', label: 'Home', guest: true },
-    { href: '/home#products', label: 'Products', guest: true },
+    { href: '/products', label: 'Products', guest: true },
     { href: '/dashboard', label: 'Dashboard', guest: false },
   ];
 
-  const filteredNavLinks = navLinks.filter(link => user || link.guest);
+  // Show dashboard link only if user is logged in. Products should be visible to guests.
+  const filteredNavLinks = navLinks.filter(link => user ? true : link.guest);
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Link href="/home" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline inline-block">Shree Anna Connect</span>
           </Link>

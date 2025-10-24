@@ -9,12 +9,14 @@ import { ProductCard } from '@/components/product-card';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo, TractorIcon } from '@/components/icons';
+import { Header } from '@/components/layout/header';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
 
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-[100dvh]">
+      <Header />
        <section
         className="relative h-screen bg-cover bg-center flex flex-col justify-end"
         style={{

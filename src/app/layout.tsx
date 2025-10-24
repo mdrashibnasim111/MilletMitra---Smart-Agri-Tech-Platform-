@@ -3,7 +3,6 @@ import { cn } from '@/lib/utils';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
-import { Header } from '@/components/layout/header';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
@@ -32,7 +31,6 @@ export default function RootLayout({
         >
           <FirebaseClientProvider>
             <div className="relative flex min-h-screen flex-col">
-              <Header />
               <main className="flex-1">{children}</main>
             </div>
             <Toaster />
