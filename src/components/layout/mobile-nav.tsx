@@ -14,7 +14,6 @@ export function MobileNav() {
   const { user } = useUser();
 
   const navLinks = [
-    { href: '/home', label: 'Home', guest: true },
     { href: '/products', label: 'Products', guest: true },
     { href: '/translator', label: 'Translator', guest: true },
     { href: '/dashboard', label: 'Dashboard', guest: false },
