@@ -10,7 +10,7 @@ export default function WelcomePage() {
       </header>
       <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
         <div className="space-y-4">
-          <h2 className="text-3xl font-bold tracking-tight">Welcome to Millet Connect</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Welcome to MilletMitra</h2>
           <p className="text-base text-foreground/80">
             Let's get you started with connecting to the world of millets.
           </p>

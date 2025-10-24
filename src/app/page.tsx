@@ -48,7 +48,7 @@ function OnboardingStep1() {
         <OnboardingStepper activeStep={1} />
         <main className="flex flex-col items-center justify-center px-6 text-center mt-24">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold tracking-tight">Welcome to Millet Connect</h2>
+            <h2 className="text-3xl font-bold tracking-tight">Welcome to MilletMitra</h2>
             <p className="text-base text-foreground/80">
               Let's get you started with connecting to the world of millets.
             </p>
@@ -101,7 +101,7 @@ function OnboardingStep2() {
         </main>
       </div>
       <footer className="w-full px-6 pt-0 pb-12 h-[156px] flex flex-col justify-start">
-        <Button className="w-full" asChild>
+        <Button asChild>
             <Link href="/?step=3">Confirm</Link>
         </Button>
       </footer>

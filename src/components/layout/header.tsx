@@ -143,7 +143,7 @@ export function Header() {
         <div className="mr-4 hidden md:flex">
           <Link href="/home" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline inline-block">Shree Anna Connect</span>
+            <span className="font-bold font-headline inline-block">MilletMitra</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link
@@ -176,7 +176,7 @@ export function Header() {
         </div>
         <Link href="/home" className="md:hidden flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline inline-block">Shree Anna Connect</span>
+            <span className="font-bold font-headline inline-block">MilletMitra</span>
         </Link>
 
         <div className="flex flex-1 items-center justify-end space-x-2">

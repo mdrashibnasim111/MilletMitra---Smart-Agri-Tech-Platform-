@@ -11,7 +11,7 @@ import { ShippingProvider } from '@/context/shipping-context';
 import { PaymentProvider } from '@/context/payment-context';
 
 export const metadata: Metadata = {
-  title: 'Millet Connect',
+  title: 'MilletMitra',
   description: 'Connecting Farmers, SHGs, FPOs, Processors, and Consumers',
 };
 
