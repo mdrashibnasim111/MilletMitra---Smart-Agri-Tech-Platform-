@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { Logo } from '../icons';
 import { useUser } from '@/firebase';
 
@@ -33,6 +33,7 @@ export function MobileNav() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="pr-0">
+          <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
             <Link
                 href="/home"
                 className="flex items-center gap-2 mb-8"
