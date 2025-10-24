@@ -55,7 +55,10 @@ export default function CheckoutPage() {
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateQuantity(item.id, item.quantity - 1)} disabled={item.quantity <= 1}>
                                         <Minus className="h-4 w-4" />
                                     </Button>
-                                    <span className="font-bold text-lg w-4 text-center">{item.quantity}</span>
+                                    <div className="flex items-baseline">
+                                      <span className="font-bold text-lg w-4 text-center">{item.quantity}</span>
+                                      <span className="text-sm text-muted-foreground ml-1">{item.unit}</span>
+                                    </div>
                                     <Button variant="default" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
                                         <Plus className="h-4 w-4" />
                                     </Button>
