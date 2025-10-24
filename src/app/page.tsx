@@ -67,38 +67,40 @@ function OnboardingStep1() {
 function OnboardingStep2() {
   const { language, setLanguage } = useLanguage();
   return (
-    <div className="flex flex-col min-h-screen">
-       <header className="flex items-center p-4">
-        <Button variant="ghost" size="icon" asChild>
-            <Link href="/?step=1">
-                <ArrowLeft/>
-                <span className="sr-only">Back</span>
-            </Link>
-        </Button>
-        <h1 className="text-lg font-bold text-center flex-1 pr-10">Select Language</h1>
-      </header>
-      <OnboardingStepper activeStep={2} />
-      <main className="flex-grow px-4">
-        <p className="text-muted-foreground text-center mb-6">
-          Your selection will apply to the entire app.
-        </p>
-        <div className="max-w-md mx-auto">
-          <Label htmlFor="language-select" className="text-base font-medium">Language</Label>
-           <Select onValueChange={setLanguage} defaultValue={language}>
-              <SelectTrigger id="language-select" className="mt-2 h-14 text-base">
-                <SelectValue placeholder="Select a language..." />
-              </SelectTrigger>
-              <SelectContent>
-                {languages.map(lang => (
-                  <SelectItem key={lang.id} value={lang.id} className="text-base">
-                    {lang.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-        </div>
-      </main>
-       <footer className="p-4 pb-8">
+    <div className="flex flex-col min-h-screen justify-between">
+      <div>
+        <header className="flex items-center p-4">
+          <Button variant="ghost" size="icon" asChild>
+              <Link href="/?step=1">
+                  <ArrowLeft/>
+                  <span className="sr-only">Back</span>
+              </Link>
+          </Button>
+          <h1 className="text-lg font-bold text-center flex-1 pr-10">Select Language</h1>
+        </header>
+        <OnboardingStepper activeStep={2} />
+        <main className="flex-grow px-4">
+          <p className="text-muted-foreground text-center mb-6">
+            Your selection will apply to the entire app.
+          </p>
+          <div className="max-w-md mx-auto">
+            <Label htmlFor="language-select" className="text-base font-medium">Language</Label>
+            <Select onValueChange={setLanguage} defaultValue={language}>
+                <SelectTrigger id="language-select" className="mt-2 h-14 text-base">
+                  <SelectValue placeholder="Select a language..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {languages.map(lang => (
+                    <SelectItem key={lang.id} value={lang.id} className="text-base">
+                      {lang.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+          </div>
+        </main>
+      </div>
+      <footer className="w-full px-6 pt-0 pb-12 h-[156px] flex flex-col justify-start">
         <Button className="w-full h-12 text-base font-bold" asChild>
             <Link href="/?step=3">Confirm</Link>
         </Button>
