@@ -9,7 +9,6 @@ import {
   ShoppingCart,
   UserCircle,
 } from 'lucide-react';
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -165,6 +164,8 @@ export function Header() {
                 socialItems={socialItems}
                 displaySocials={true}
                 displayItemNumbering={true}
+                menuButtonColor='hsl(var(--foreground))'
+                openMenuButtonColor='hsl(var(--foreground))'
             />
         </div>
         <div className="mr-4 hidden md:flex">
