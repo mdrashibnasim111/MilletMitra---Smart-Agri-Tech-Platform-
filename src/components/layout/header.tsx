@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -31,6 +30,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter, usePathname } from 'next/navigation';
 import { ThemeToggle } from '../theme-toggle';
+import { useLanguage } from '@/context/language-context';
 
 function UserNav() {
   const auth = useAuth();
@@ -125,11 +125,19 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, isUserLoading } = useUser();
   const pathname = usePathname();
+  const { languages, setLanguage } = useLanguage();
 
-  // Simple rule: if user is not loaded or not logged in, don't show header unless on the marketing home page.
+  const noHeaderPages = ['/', '/login', '/forgot-password', '/join-farmer', '/welcome'];
+
+  // Hide header on specified pages, or if user is loading but not on the homepage
   if (!isUserLoading && !user && pathname !== '/home') {
     return null;
   }
+  
+  if (noHeaderPages.includes(pathname) && !user) {
+    return null;
+  }
+
 
   const navLinks = [
     { href: '/home', label: 'Home', guest: true },
@@ -173,9 +181,11 @@ export function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem>हिंदी</DropdownMenuItem>
-              <DropdownMenuItem>ಕನ್ನಡ</DropdownMenuItem>
+              {languages.map((lang) => (
+                <DropdownMenuItem key={lang.id} onClick={() => setLanguage(lang.id)}>
+                  {lang.name}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
