@@ -12,7 +12,7 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 // Input Schema for the Crop Diagnosis Flow
-export const DiagnoseCropInputSchema = z.object({
+const DiagnoseCropInputSchema = z.object({
   photoDataUri: z
     .string()
     .describe(
@@ -22,7 +22,7 @@ export const DiagnoseCropInputSchema = z.object({
 export type DiagnoseCropInput = z.infer<typeof DiagnoseCropInputSchema>;
 
 // Output Schema for the Crop Diagnosis Flow
-export const DiagnoseCropOutputSchema = z.object({
+const DiagnoseCropOutputSchema = z.object({
   isPlant: z.boolean().describe('Whether or not the input is a plant.'),
   identification: z.object({
     commonName: z
