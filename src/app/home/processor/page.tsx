@@ -1,3 +1,4 @@
+
 'use client';
 
 import { withAuth } from '@/components/withAuth';
@@ -95,3 +96,5 @@ function ProcessorHomePage() {
 }
 
 export default withAuth(ProcessorHomePage, ['processor_startup']);
+
+    
