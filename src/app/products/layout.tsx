@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
-import { products } from '@/lib/data';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import { useCart } from '@/context/cart-context';
 import { Badge } from '@/components/ui/badge';
@@ -13,25 +12,30 @@ import { ThemeToggle } from '@/components/theme-toggle';
 function ProductsHeader() {
     const router = useRouter();
     const { cart } = useCart();
+    const cartItemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
     return (
-        <header className="p-4 flex items-center justify-between">
-            <Button variant="outline" onClick={() => router.back()} className="bg-muted text-foreground hover:bg-muted/80">
-                <span className="material-symbols-outlined mr-2 h-4 w-4">arrow_back</span>
-                Back
-            </Button>
-             <div className="w-auto flex justify-end items-center gap-2">
-                <ThemeToggle />
-                <Button variant="ghost" size="icon" asChild>
-                    <Link href="/checkout" className="relative">
-                        <span className="material-symbols-outlined h-5 w-5">shopping_cart</span>
-                        {cart.length > 0 && (
-                            <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center p-0">{cart.reduce((acc, item) => acc + item.quantity, 0)}</Badge>
-                        )}
-                        <span className="sr-only">Shopping Cart</span>
-                    </Link>
+        <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div className="container flex h-14 items-center justify-between px-4">
+                <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                    <span className="material-symbols-outlined">arrow_back</span>
+                    <span className="sr-only">Back</span>
                 </Button>
-             </div>
+                <div className="flex items-center gap-2">
+                    <ThemeToggle />
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href="/checkout" className="relative">
+                            <span className="material-symbols-outlined h-5 w-5">shopping_cart</span>
+                            {cartItemCount > 0 && (
+                                <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">
+                                    {cartItemCount}
+                                </Badge>
+                            )}
+                            <span className="sr-only">Shopping Cart</span>
+                        </Link>
+                    </Button>
+                </div>
+            </div>
         </header>
     )
 }
