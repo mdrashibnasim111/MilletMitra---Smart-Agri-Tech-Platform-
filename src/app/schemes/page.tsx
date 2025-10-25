@@ -1,12 +1,21 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuCheckboxItem,
+} from '@/components/ui/dropdown-menu';
 
 const governmentSchemes = [
   {
@@ -37,6 +46,17 @@ const filters = ["For Farmers", "For FPOs", "For Startups", "Central Scheme", "S
 
 export default function GovernmentSchemesPage() {
   const router = useRouter();
+  const [selectedFilters, setSelectedFilters] = useState<Record<string, boolean>>({
+    "For Farmers": true,
+  });
+
+  const handleFilterChange = (filter: string) => {
+    setSelectedFilters(prev => ({
+      ...prev,
+      [filter]: !prev[filter],
+    }));
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex items-center">
@@ -53,17 +73,27 @@ export default function GovernmentSchemesPage() {
                     <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">search</span>
                     <Input placeholder="Search schemes by name..." className="pl-10 h-12" />
                 </div>
-                 <Button variant="outline" size="icon" className="h-12 w-12 flex-shrink-0">
-                    <span className="material-symbols-outlined h-6 w-6">tune</span>
-                </Button>
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="icon" className="h-12 w-12 flex-shrink-0">
+                            <span className="material-symbols-outlined h-6 w-6">tune</span>
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                        <DropdownMenuLabel>Filter Schemes</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        {filters.map((filter) => (
+                           <DropdownMenuCheckboxItem
+                            key={filter}
+                            checked={selectedFilters[filter] || false}
+                            onCheckedChange={() => handleFilterChange(filter)}
+                           >
+                            {filter}
+                           </DropdownMenuCheckboxItem>
+                        ))}
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
-        </div>
-        <div className="flex gap-3 px-4 py-2 overflow-x-auto bg-card">
-            {filters.map((filter, index) => (
-                <Button key={filter} variant={index === 0 ? 'secondary': 'ghost'} className="h-9 shrink-0 px-4">
-                    {filter}
-                </Button>
-            ))}
         </div>
 
         <div className="p-4 space-y-6">
