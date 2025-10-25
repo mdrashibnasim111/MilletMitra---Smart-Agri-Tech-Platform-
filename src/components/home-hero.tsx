@@ -45,20 +45,24 @@ export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
         }
 
         async function handleLanguageChange() {
-        if (language === 'en') {
-            setTranslatedTitle(originalTexts.title);
-            setTranslatedDescription(originalTexts.description);
-            return;
-        }
+            if (!originalTexts.title) {
+                return;
+            }
 
-        setIsTranslating(true);
-        const [newTitle, newDescription] = await Promise.all([
-            translateText(originalTexts.title, language),
-            translateText(originalTexts.description, language),
-        ]);
-        setTranslatedTitle(newTitle);
-        setTranslatedDescription(newDescription);
-        setIsTranslating(false);
+            if (language === 'en') {
+                setTranslatedTitle(originalTexts.title);
+                setTranslatedDescription(originalTexts.description);
+                return;
+            }
+
+            setIsTranslating(true);
+            const [newTitle, newDescription] = await Promise.all([
+                translateText(originalTexts.title, language),
+                translateText(originalTexts.description, language),
+            ]);
+            setTranslatedTitle(newTitle);
+            setTranslatedDescription(newDescription);
+            setIsTranslating(false);
         }
 
         handleLanguageChange();
