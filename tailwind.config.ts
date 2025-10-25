@@ -23,6 +23,8 @@ export default {
         headline: ['Poppins', 'sans-serif'],
       },
       colors: {
+        'background-dark': '#182111',
+        'text-primary': '#5C4833',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

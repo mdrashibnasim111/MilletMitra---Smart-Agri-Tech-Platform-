@@ -1,66 +1,134 @@
 
 'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
-import { Button } from '@/components/ui/button';
-import { Wand2 } from 'lucide-react';
-import Link from 'next/link';
+import { RecommendationCarousel } from '@/components/ai/recommendation-carousel';
 
-const suggestions = [
-    {
-        title: "Personalized Product Recommendations",
-        description: "Get product suggestions based on your purchase history and preferences.",
-        icon: "shopping_cart",
-        link: "#"
-    },
-    {
-        title: "Market Price Predictions",
-        description: "AI-powered insights into future market trends for millet crops.",
-        icon: "trending_up",
-        link: "#"
-    },
-    {
-        title: "Crop Health Diagnosis",
-        description: "Upload a photo of your crop to get an AI-based health assessment.",
-        icon: "grass",
-        link: "#"
-    }
-]
+
+function PricePredictionChart() {
+    return (
+        <div className="relative h-48 w-full">
+            <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 300 150">
+                <path d="M 0 120 C 50 80, 100 130, 150 100 S 250 40, 300 60" fill="none" stroke="#8B5DFF" strokeWidth="2"></path>
+                <path className="opacity-30" d="M 0 100 C 50 130, 100 70, 150 90 S 250 110, 300 80" fill="none" stroke="#563A9C" strokeWidth="2"></path>
+            </svg>
+            <div className="absolute w-full h-full top-0 left-0 flex flex-col justify-between text-xs text-foreground/50 dark:text-background/50">
+                <div className="border-b border-dashed border-foreground/20 dark:border-background/20"></div>
+                <div className="border-b border-dashed border-foreground/20 dark:border-background/20"></div>
+                <div className="border-b border-dashed border-foreground/20 dark:border-background/20"></div>
+                <div></div>
+            </div>
+        </div>
+    );
+}
 
 export default function AiSuggestionsPage() {
-  return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-1 container mx-auto py-8 md:py-12">
-         <div className="text-center mb-12">
-            <Wand2 className="h-12 w-12 mx-auto text-primary mb-4" />
-            <h1 className="text-4xl font-bold font-headline">AI Suggestions</h1>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore AI-powered features to enhance your experience on MilletMitra.</p>
-        </div>
+    const [showDiagnosisResult, setShowDiagnosisResult] = useState(false);
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto">
-            {suggestions.map((item) => (
-                 <Card key={item.title} className="hover:shadow-lg transition-shadow">
-                    <CardHeader className="flex-row gap-4 items-center">
-                        <div className="flex items-center justify-center bg-primary/10 text-primary rounded-lg size-12">
-                            <span className="material-symbols-outlined text-3xl">{item.icon}</span>
+  return (
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
+      <Header />
+      <main className="flex-1">
+        <div className="flex-grow space-y-4">
+            <section className="bg-card p-4 shadow-sm">
+                <div className="flex items-center gap-2 pb-3">
+                    <span className="material-symbols-outlined text-accent">trending_up</span>
+                    <h2 className="text-foreground text-[22px] font-bold leading-tight tracking-[-0.015em]">Market Price Predictions</h2>
+                </div>
+                <div className="flex justify-start items-center mb-4 p-1 bg-muted rounded-lg">
+                    <button className="flex-1 text-center py-1.5 px-3 rounded-md text-sm font-medium bg-primary text-primary-foreground">Predicted</button>
+                    <button className="flex-1 text-center py-1.5 px-3 rounded-md text-sm font-medium text-muted-foreground">Historical</button>
+                </div>
+
+                <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
+                    <div className="relative flex gap-2 flex-wrap">
+                         <select className="w-full rounded-lg border-border bg-transparent text-foreground focus:ring-primary focus:border-primary text-sm appearance-none pr-8 pl-3 py-2">
+                            <option>Foxtail Millet</option>
+                            <option>Pearl Millet</option>
+                            <option>Finger Millet</option>
+                        </select>
+                        <span className="material-symbols-outlined absolute top-1/2 right-2 -translate-y-1/2 pointer-events-none text-muted-foreground">expand_more</span>
+                        <button className="flex items-center gap-1.5 text-sm font-medium text-primary">
+                            <span className="material-symbols-outlined text-base">add</span>
+                            <span>Add Millet</span>
+                        </button>
+                    </div>
+                     <select className="rounded-lg border-border bg-transparent text-foreground focus:ring-primary focus:border-primary text-sm py-2">
+                        <option>Next 30 days</option>
+                        <option>Next 6 months</option>
+                        <option>Next 12 months</option>
+                    </select>
+                </div>
+
+                <PricePredictionChart />
+
+                <div className="mt-4 space-y-2">
+                    <div className="flex items-center gap-2 text-sm">
+                        <div className="w-3 h-3 rounded-full bg-primary"></div>
+                        <span className="font-medium text-foreground">Foxtail Millet:</span>
+                        <span className="text-muted-foreground">Slight increase expected.</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm">
+                        <div className="w-3 h-3 rounded-full bg-accent"></div>
+                        <span className="font-medium text-foreground">Pearl Millet:</span>
+                        <span className="text-muted-foreground">Stable outlook.</span>
+                    </div>
+                </div>
+            </section>
+
+             <div className="p-4 flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2">
+                        <span className="material-symbols-outlined text-secondary-foreground">lightbulb</span>
+                        <h2 className="text-foreground text-[22px] font-bold leading-tight tracking-[-0.015em]">Recommended For You</h2>
+                    </div>
+                    <RecommendationCarousel />
+                </div>
+                
+                <div className="flex flex-col gap-2">
+                     <div className="flex items-center gap-2">
+                        <span className="material-symbols-outlined text-secondary-foreground">camera_alt</span>
+                        <h2 className="text-foreground text-[22px] font-bold leading-tight tracking-[-0.015em]">Diagnose Your Crop</h2>
+                    </div>
+                     <div className="bg-card rounded-xl shadow-sm p-4 text-center">
+                        <div className="flex flex-col items-center justify-center border-2 border-dashed border-border rounded-xl p-8 space-y-4">
+                            <span className="material-symbols-outlined text-5xl text-muted-foreground">upload_file</span>
+                            <p className="text-muted-foreground">Upload a photo of the affected plant leaf for an instant health diagnosis.</p>
+                            <Button onClick={() => setShowDiagnosisResult(true)}>
+                                <span className="material-symbols-outlined">add_a_photo</span>
+                                <span>Upload Photo</span>
+                            </Button>
                         </div>
-                        <div>
-                            <CardTitle>{item.title}</CardTitle>
-                        </div>
-                    </CardHeader>
-                    <CardContent>
-                        <CardDescription>{item.description}</CardDescription>
-                    </CardContent>
-                    <CardContent>
-                         <Button className="w-full" asChild>
-                            <Link href={item.link}>Try Now</Link>
-                        </Button>
-                    </CardContent>
-                 </Card>
-            ))}
+
+                         {showDiagnosisResult && (
+                            <div className="mt-6">
+                                <p className="text-left text-lg font-bold mb-2">Diagnosis Result</p>
+                                <div className="flex flex-col md:flex-row gap-4">
+                                    <img className="w-full md:w-1/3 h-auto object-cover rounded-lg" alt="A close-up of a diseased plant leaf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDssDWo0tqQ-XDOy7Dx6N9p5UQLbtsXdzI0MIsWzznpGYhwoucb48ekmKyyO90hKJrw36s_44BYO-HT8YN1DiBSJ4ARCaf7VneQxM520FsgmmANC7SmtdnsmvLeinXITpOPtvnpmXfQZwgMKQ1LExWwyTE1AZx4FnJxDlwpNlUWhPttQRmCmwwtWMTsd7TUSLZG7yG8154Z7DwYv9V9M10Qm3pwT0sZEid6byOzjZEXTUwIRD2tCcNZY0qF72Pl9Pk19aF6Q_KSwrI"/>
+                                    <div className="text-left flex-1 bg-muted p-4 rounded-lg">
+                                        <div className="flex justify-between items-start">
+                                            <div>
+                                                <p className="text-xl font-bold text-foreground">Leaf Blight</p>
+                                                <p className="text-sm text-muted-foreground">92% Confidence</p>
+                                            </div>
+                                            <span className="px-3 py-1 text-sm font-medium rounded-full bg-destructive/20 text-destructive-foreground">High Severity</span>
+                                        </div>
+                                        <p className="mt-4 font-semibold text-foreground">Recommended Actions:</p>
+                                        <ul className="list-disc list-inside mt-2 text-foreground/80 space-y-1">
+                                            <li>Apply a copper-based fungicide.</li>
+                                            <li>Remove and destroy infected leaves.</li>
+                                            <li>Improve air circulation around plants.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
         </div>
       </main>
       <Footer />
