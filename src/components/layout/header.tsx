@@ -143,25 +143,7 @@ export function Header() {
             >
               Home
             </Link>
-            <Link
-              href="/products"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              Products
-            </Link>
-            <Link
-              href="/translator"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              Translator
-            </Link>
-             <Link
-              href="/ai-suggestions"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              AI Suggestions
-            </Link>
-            {user && (
+             {user && (
                 <Link
                   href="/dashboard"
                   className="transition-colors hover:text-foreground/80 text-foreground/60"
@@ -169,6 +151,24 @@ export function Header() {
                   Dashboard
                 </Link>
             )}
+            <Link
+              href="/products"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Products
+            </Link>
+             <Link
+              href="/ai-suggestions"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              AI Suggestions
+            </Link>
+            <Link
+              href="/translator"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Translator
+            </Link>
           </nav>
         </div>
         <div className="flex-1 md:hidden">

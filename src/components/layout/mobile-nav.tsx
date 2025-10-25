@@ -12,11 +12,11 @@ export function MobileNav() {
   const { user } = useUser();
 
   const navLinks = [
+    { href: '/dashboard', label: 'Dashboard', icon: 'dashboard', guest: false },
     { href: '/products', label: 'Products', icon: 'storefront', guest: true },
-    { href: '/translator', label: 'Translator', icon: 'translate', guest: true },
     { href: '/schemes', label: 'Government Schemes', icon: 'account_balance', guest: true },
     { href: '/ai-suggestions', label: 'AI Suggestions', icon: 'auto_awesome', guest: true },
-    { href: '/dashboard', label: 'Dashboard', icon: 'dashboard', guest: false },
+    { href: '/translator', label: 'Translator', icon: 'translate', guest: true },
   ];
 
   // Show dashboard link only if user is logged in. Products should be visible to guests.
@@ -48,8 +48,8 @@ export function MobileNav() {
                     onClick={() => setOpen(false)}
                     className="flex items-center gap-4 text-lg font-medium transition-colors text-primary hover:text-primary/80"
                     >
-                    <span className="material-symbols-outlined w-6 text-center">{item.icon}</span>
-                    <span>{item.label}</span>
+                    <span className="material-symbols-outlined w-6 text-center text-primary">{item.icon}</span>
+                    <span className="text-primary">{item.label}</span>
                     </Link>
                 ))}
             </div>
