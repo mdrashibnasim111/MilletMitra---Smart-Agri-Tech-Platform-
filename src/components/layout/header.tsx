@@ -134,7 +134,7 @@ export function Header() {
         <MobileNav />
         <div className="mr-4 hidden md:flex">
           <Link href="/home" className="mr-6 flex items-center space-x-2">
-            <span className="font-bold font-headline inline-block">MilletMitra</span>
+            <span className="font-bold font-headline inline-block" style={{ color: '#469c21' }}>MilletMitra</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link
@@ -167,7 +167,7 @@ export function Header() {
         </div>
         <div className="flex-1 md:hidden">
           <Link href="/home" className="ml-2 flex items-center space-x-2">
-              <span className="font-bold font-headline inline-block">MilletMitra</span>
+              <span className="font-bold font-headline inline-block" style={{ color: '#469c21' }}>MilletMitra</span>
           </Link>
         </div>
 
@@ -207,5 +207,3 @@ export function Header() {
     </header>
   );
 }
-
-    
