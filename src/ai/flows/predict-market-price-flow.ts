@@ -13,21 +13,21 @@ import { z } from 'zod';
 import { format } from 'date-fns';
 
 // Input Schema
-export const PredictMarketPriceInputSchema = z.object({
+const PredictMarketPriceInputSchema = z.object({
   milletType: z.string().describe("The type of millet for which to predict the price (e.g., 'Pearl Millet')."),
   days: z.number().int().positive().describe("The number of days into the future to predict."),
 });
 export type PredictMarketPriceInput = z.infer<typeof PredictMarketPriceInputSchema>;
 
 // Individual Price Prediction Schema
-export const PricePredictionSchema = z.object({
+const PricePredictionSchema = z.object({
     date: z.string().describe("The date for the prediction in 'MMM d' format (e.g., 'Jul 15')."),
     price: z.number().describe("The predicted price for that date."),
 });
 export type PricePrediction = z.infer<typeof PricePredictionSchema>;
 
 // Output Schema
-export const PredictMarketPriceOutputSchema = z.object({
+const PredictMarketPriceOutputSchema = z.object({
   predictions: z.array(PricePredictionSchema).describe("An array of price predictions for the specified period."),
   analysis: z.string().describe("A brief, one-sentence analysis of the price trend."),
 });
