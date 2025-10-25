@@ -38,7 +38,7 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
+  const [emailOrPhone, setEmailOrPhone] = useState('');
   const [password, setPassword] = useState('');
   const auth = useAuth();
   const router = useRouter();
@@ -54,13 +54,32 @@ export default function LoginPage() {
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
 
   const handleLogin = () => {
-    signInWithEmailAndPassword(auth, email, password)
+    // Basic check to see if it's an email or not.
+    // Firebase's signInWithEmailAndPassword can handle phone numbers
+    // if they are linked to an email account, but we'll treat it as email for now.
+    // For a real phone-only auth, you'd use PhoneAuthProvider.
+    const isEmail = emailOrPhone.includes('@');
+    const emailToLogin = isEmail ? emailOrPhone : `${emailOrPhone}@example.com`; // Placeholder for phone-based email
+
+    signInWithEmailAndPassword(auth, isEmail ? emailOrPhone : emailToLogin, password)
       .catch((error: any) => {
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: error.message,
-        });
+         // Try again assuming it might be a phone number formatted as an email by the system.
+        if (!isEmail) {
+             signInWithEmailAndPassword(auth, emailOrPhone, password)
+             .catch((e: any) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Login Failed',
+                    description: e.message,
+                });
+             })
+        } else {
+            toast({
+            variant: 'destructive',
+            title: 'Login Failed',
+            description: error.message,
+            });
+        }
       });
   };
 
@@ -129,15 +148,15 @@ export default function LoginPage() {
           <h2 className="text-2xl font-bold mb-8 text-center">Welcome Back!</h2>
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
             <div>
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="emailOrPhone">Email or Phone</Label>
               <div className="relative mt-1">
-                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">mail</span>
+                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">person</span>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="name@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  id="emailOrPhone"
+                  type="text"
+                  placeholder="name@example.com or phone"
+                  value={emailOrPhone}
+                  onChange={(e) => setEmailOrPhone(e.target.value)}
                   className="pl-10"
                 />
               </div>

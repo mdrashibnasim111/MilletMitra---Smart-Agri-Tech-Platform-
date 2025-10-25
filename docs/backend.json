@@ -48,7 +48,8 @@
         "id",
         "role",
         "name",
-        "email"
+        "email",
+        "phone"
       ]
     },
     "Product": {

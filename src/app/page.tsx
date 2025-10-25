@@ -114,18 +114,16 @@ function OnboardingStep3() {
         <OnboardingStepper activeStep={3} />
         <main className="px-4 py-6">
           <h2 className="text-2xl font-bold mb-8 text-center">Authentication</h2>
-          <div className="space-y-4">
-            <p className="text-center text-muted-foreground">
-              Please sign in or sign up to continue.
-            </p>
-            <div className="flex flex-col space-y-4 pt-6">
-              <Button asChild>
-                <Link href="/login">Sign In</Link>
-              </Button>
-              <Button variant="secondary" asChild>
-                <Link href="/?step=4">Sign Up</Link>
-              </Button>
-            </div>
+          <p className="text-center text-muted-foreground">
+            Please sign in or sign up to continue.
+          </p>
+          <div className="flex flex-col space-y-4 pt-6">
+            <Button asChild>
+              <Link href="/login">Sign In</Link>
+            </Button>
+            <Button variant="secondary" asChild>
+              <Link href="/?step=4">Sign Up</Link>
+            </Button>
           </div>
         </main>
       </div>
@@ -140,6 +138,7 @@ function OnboardingStep4() {
   const { toast } = useToast();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreed, setAgreed] = useState(false);
@@ -147,7 +146,7 @@ function OnboardingStep4() {
   const { language } = useLanguage();
 
   const handleSignUp = async () => {
-    if (!name || !email || !password || !confirmPassword) {
+    if (!name || !email || !phone || !password || !confirmPassword) {
       toast({
         variant: "destructive",
         title: "Missing fields",
@@ -182,6 +181,7 @@ function OnboardingStep4() {
           id: user.uid,
           name,
           email,
+          phone,
           role,
           language,
           createdAt: serverTimestamp(),
@@ -245,13 +245,24 @@ function OnboardingStep4() {
               />
             </div>
             <div>
-              <Label htmlFor="email-phone">Email</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
-                id="email-phone"
+                id="email"
                 placeholder="Enter your email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="phone">Phone Number</Label>
+              <Input
+                id="phone"
+                placeholder="Enter your phone number"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
                 className="mt-1"
               />
             </div>
