@@ -21,27 +21,25 @@ export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
     const originalTexts = { title, description };
 
     useEffect(() => {
-        async function translateText(text: string, targetLang: string) {
-        if (!text || !text.trim()) return "";
+        async function translateText(text: string, sourceLang: string, targetLang: string) {
+            if (!text || !text.trim() || sourceLang === targetLang) return text;
         
-        if (targetLang === 'en') return text;
-        
-        try {
-            const res = await fetch("https://libretranslate.com/translate", {
-            method: "POST",
-            body: JSON.stringify({ q: text, source: "en", target: targetLang, format: "text" }),
-            headers: { "Content-Type": "application/json" }
-            });
-            if (!res.ok) {
-            console.error('Translation API request failed with status:', res.status);
-            return text;
+            try {
+                const res = await fetch("https://libretranslate.com/translate", {
+                method: "POST",
+                body: JSON.stringify({ q: text, source: sourceLang, target: targetLang, format: "text" }),
+                headers: { "Content-Type": "application/json" }
+                });
+                if (!res.ok) {
+                console.error('Translation API request failed with status:', res.status);
+                return text;
+                }
+                const data = await res.json();
+                return data.translatedText || text;
+            } catch (error) {
+                console.error("Translation failed:", error);
+                return text; 
             }
-            const data = await res.json();
-            return data.translatedText || text;
-        } catch (error) {
-            console.error("Translation failed:", error);
-            return text; 
-        }
         }
 
         async function handleLanguageChange() {
@@ -57,8 +55,8 @@ export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
 
             setIsTranslating(true);
             const [newTitle, newDescription] = await Promise.all([
-                translateText(originalTexts.title, language),
-                translateText(originalTexts.description, language),
+                translateText(originalTexts.title, 'en', language),
+                translateText(originalTexts.description, 'en', language),
             ]);
             setTranslatedTitle(newTitle);
             setTranslatedDescription(newDescription);
@@ -67,6 +65,7 @@ export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
 
         handleLanguageChange();
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [language, originalTexts.title, originalTexts.description]);
 
     return (
