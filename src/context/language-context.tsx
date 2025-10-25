@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 type Language = {
   id: string;
@@ -30,7 +30,32 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState('en');
+  const [language, setLanguageState] = useState('en');
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    try {
+      const savedLanguage = localStorage.getItem('language');
+      if (savedLanguage) {
+        setLanguageState(JSON.parse(savedLanguage));
+      }
+    } catch (e) {
+      console.error("Failed to parse language from localStorage", e);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isLoading) {
+      localStorage.setItem('language', JSON.stringify(language));
+    }
+  }, [language, isLoading]);
+
+  const setLanguage = (lang: string) => {
+    setLanguageState(lang);
+  };
+
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, languages }}>

@@ -16,16 +16,6 @@ import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useLanguage } from '@/context/language-context';
 
-const languages = [
-  { id: 'en', name: 'English' },
-  { id: 'hi', name: 'Hindi' },
-  { id: 'mr', name: 'Marathi' },
-  { id: 'ta', name: 'Tamil' },
-  { id: 'te', name: 'Telugu' },
-  { id: 'kn', name: 'Kannada' },
-  { id: 'pa', name: 'Punjabi' },
-];
-
 function OnboardingStepper({ activeStep }: { activeStep: number }) {
     return (
         <div className="flex w-full items-center justify-center gap-2 py-4">
@@ -63,7 +53,7 @@ function OnboardingStep1() {
 }
 
 function OnboardingStep2() {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, languages } = useLanguage();
   return (
     <div className="flex flex-col min-h-screen justify-between">
       <div>
@@ -339,5 +329,3 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
-
-    
