@@ -41,7 +41,7 @@ const governmentSchemes = [
   },
 ];
 
-const filters = ["For Farmers", "For FPOs", "For Startups", "Central Scheme", "State Scheme"];
+const filters = ["For Farmers", "For FPOs", "For Startups", "Central", "State Scheme"];
 
 
 export default function GovernmentSchemesPage() {
