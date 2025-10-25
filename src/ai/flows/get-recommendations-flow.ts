@@ -20,7 +20,8 @@ export type GetRecommendationsInput = z.infer<typeof GetRecommendationsInputSche
 // Individual Recommendation Schema
 const RecommendationSchema = z.object({
     title: z.string().describe("The catchy title of the recommended product or content."),
-    description: z.string().describe("A short, compelling reason why this is recommended for the user."),
+    description: z.string().describe("A short, compelling one-sentence reason why this is recommended for the user."),
+    fullDescription: z.string().describe("A detailed, two-paragraph explanation of the recommendation, providing depth and context."),
     imageUrl: z.string().url().describe("A URL to an appealing and relevant image for the recommendation."),
 });
 export type Recommendation = z.infer<typeof RecommendationSchema>;
@@ -38,7 +39,11 @@ const recommendationPrompt = ai.definePrompt({
     output: { schema: GetRecommendationsOutputSchema },
     prompt: `You are an AI assistant for MilletMitra, an agricultural platform. Your task is to provide personalized recommendations to users based on their context.
 
-Generate a list of 3 relevant recommendations. For each recommendation, provide a title, a short description explaining the relevance, and a valid public image URL.
+Generate a list of 3 relevant recommendations. For each recommendation, provide:
+1. A catchy title.
+2. A short, one-sentence description explaining the relevance.
+3. A longer, two-paragraph 'fullDescription' that goes into more detail.
+4. A valid public image URL.
 
 User Context: {{{userContext}}}
 
