@@ -13,7 +13,6 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { dashboardStats, salesData, productCategories } from '@/lib/data';
-import { ArrowUpRight, DollarSign, Package, ShoppingCart, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 export default function DashboardPage() {
@@ -23,7 +22,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <span className="material-symbols-outlined h-4 w-4 text-muted-foreground">attach_money</span>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{dashboardStats.totalSales}</div>
@@ -35,7 +34,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">New Orders</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+            <span className="material-symbols-outlined h-4 w-4 text-muted-foreground">shopping_cart</span>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{dashboardStats.newOrders}</div>
@@ -47,7 +46,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Top Product</CardTitle>
-            <Package className="h-4 w-4 text-muted-foreground" />
+            <span className="material-symbols-outlined h-4 w-4 text-muted-foreground">package</span>
           </CardHeader>
           <CardContent>
             <div className="text-lg font-bold truncate">{dashboardStats.topProduct}</div>
@@ -57,7 +56,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">New Farmers</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <span className="material-symbols-outlined h-4 w-4 text-muted-foreground">group</span>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">+{dashboardStats.farmerGrowth}</div>
@@ -144,3 +143,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

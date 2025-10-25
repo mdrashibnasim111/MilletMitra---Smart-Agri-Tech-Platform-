@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import { products } from '@/lib/data';
-import { ArrowLeft, ShoppingCart } from 'lucide-react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import { useCart } from '@/context/cart-context';
 import { Badge } from '@/components/ui/badge';
@@ -31,14 +30,14 @@ function ProductsHeader() {
     return (
         <header className="p-4 flex items-center">
             <Button variant="outline" onClick={() => router.back()} className="bg-muted text-foreground hover:bg-muted/80">
-                <ArrowLeft className="mr-2 h-4 w-4" />
+                <span className="material-symbols-outlined mr-2 h-4 w-4">arrow_back</span>
                 Back
             </Button>
             {title && <h1 className="text-lg font-bold flex-grow text-center">{title}</h1>}
              <div className="w-20 flex justify-end">
                 <Button variant="ghost" size="icon" asChild>
                     <Link href="/checkout" className="relative">
-                        <ShoppingCart className="h-5 w-5" />
+                        <span className="material-symbols-outlined h-5 w-5">shopping_cart</span>
                         {cart.length > 0 && (
                             <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center p-0">{cart.reduce((acc, item) => acc + item.quantity, 0)}</Badge>
                         )}
@@ -67,3 +66,5 @@ export default function ProductsLayout({
     </div>
   );
 }
+
+    

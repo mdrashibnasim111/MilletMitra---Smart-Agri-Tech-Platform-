@@ -2,7 +2,6 @@
 'use client';
 
 import Link from 'next/link';
-import { Logo } from '../icons';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
@@ -38,7 +37,6 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-2">
-              
               <span className="text-xl font-bold font-headline">MilletMitra</span>
             </Link>
             <p className="text-sm text-muted-foreground">
@@ -79,3 +77,5 @@ export function Footer() {
     </footer>
   );
 }
+
+    

@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import { notFound, useParams, useRouter } from 'next/navigation';
-import { Star, Filter, ShoppingCart } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 import { products as allProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,7 @@ function ProductVarieties({ category }: { category: string }) {
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-2xl font-bold">Varieties</h2>
         <Button variant="link" className="flex items-center gap-2 text-primary font-semibold">
-          <Filter />
+          <span className="material-symbols-outlined">filter_list</span>
           <span>Filters</span>
         </Button>
       </div>
@@ -65,7 +65,7 @@ function ProductVarieties({ category }: { category: string }) {
                     Buy Now
                   </Button>
                   <Button variant="secondary" size="sm" onClick={() => handleAddToCart(variety)}>
-                    <ShoppingCart className="mr-2 h-4 w-4" />
+                    <span className="material-symbols-outlined mr-2 h-4 w-4">add_shopping_cart</span>
                     Add
                   </Button>
                 </div>
@@ -89,3 +89,5 @@ export default function ProductDetailPage() {
 
   return <ProductVarieties category={product.category} />;
 }
+
+    

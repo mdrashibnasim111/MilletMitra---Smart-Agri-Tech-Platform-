@@ -4,7 +4,6 @@
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CartItem } from '@/context/cart-context';
 import { useEffect, useState } from 'react';
@@ -50,7 +49,7 @@ export default function ConfirmationPage() {
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex items-center justify-between">
         <Button variant="ghost" size="icon" onClick={() => router.push('/home')}>
-          <ArrowLeft />
+          <span className="material-symbols-outlined">arrow_back</span>
         </Button>
         <h1 className="text-lg font-bold flex-1 text-center pr-10">Confirmation</h1>
       </header>
@@ -58,7 +57,7 @@ export default function ConfirmationPage() {
       <main className="flex-grow flex flex-col">
         <div className="flex-grow flex flex-col items-center justify-center p-4 text-center">
             <div className="bg-primary rounded-full p-4 inline-block mb-4">
-                <Check className="text-white h-12 w-12" />
+                <span className="material-symbols-outlined text-white text-5xl">check</span>
             </div>
             <h1 className="text-3xl font-bold font-headline pb-3">Thank you for your order!</h1>
             <p className="text-muted-foreground max-w-sm">Your payment was successful and your order is being processed.</p>
@@ -114,3 +113,5 @@ export default function ConfirmationPage() {
     </div>
   );
 }
+
+    

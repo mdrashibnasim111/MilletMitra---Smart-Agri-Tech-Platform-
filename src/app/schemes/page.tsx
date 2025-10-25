@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
-import { ArrowLeft, Search, Settings2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 const governmentSchemes = [
@@ -48,7 +47,7 @@ export default function GovernmentSchemesPage() {
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex items-center">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
-              <ArrowLeft />
+              <span className="material-symbols-outlined">arrow_back</span>
               <span className="sr-only">Back</span>
           </Button>
           <h1 className="text-xl font-bold text-center flex-1 pr-10">Government Schemes</h1>
@@ -57,11 +56,11 @@ export default function GovernmentSchemesPage() {
         <div className="px-4 py-3 bg-card">
             <div className="flex items-stretch gap-3">
                 <div className="relative flex-grow">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">search</span>
                     <Input placeholder="Search schemes by name..." className="pl-10 h-12" />
                 </div>
                  <Button variant="outline" size="icon" className="h-12 w-12 flex-shrink-0">
-                    <Settings2 className="h-6 w-6" />
+                    <span className="material-symbols-outlined h-6 w-6">tune</span>
                 </Button>
             </div>
         </div>
@@ -112,3 +111,5 @@ export default function GovernmentSchemesPage() {
     </div>
   );
 }
+
+    

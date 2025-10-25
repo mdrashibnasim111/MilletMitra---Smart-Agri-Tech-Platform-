@@ -5,7 +5,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
-import { Logo } from '../icons';
 import { useUser } from '@/firebase';
 
 export function MobileNav() {
@@ -38,7 +37,6 @@ export function MobileNav() {
                 className="flex items-center gap-2 mb-8"
                 onClick={() => setOpen(false)}
             >
-                
                 <span className="font-bold self-center">MilletMitra</span>
             </Link>
             <div className="flex flex-col space-y-3">
@@ -58,3 +56,5 @@ export function MobileNav() {
     </div>
   );
 }
+
+    

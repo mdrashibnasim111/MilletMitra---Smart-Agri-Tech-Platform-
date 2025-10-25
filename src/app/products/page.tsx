@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, Star, ShoppingCart } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -52,7 +52,7 @@ function ProductShowcaseCard({ product }: { product: Product }) {
           </div>
         </div>
         <div className="flex items-center gap-2 text-muted-foreground mt-2 text-sm">
-          <ShoppingCart size={16} />
+          <span className="material-symbols-outlined text-base">shopping_cart</span>
           <span>{product.reviews > 1000 ? `${(product.reviews / 1000).toFixed(1)}k` : product.reviews}+ purchased</span>
         </div>
         <p className="text-sm text-muted-foreground mt-3">{product.description}</p>
@@ -103,7 +103,7 @@ export default function ProductsPage() {
       </div>
       <div className="mb-6 flex gap-3">
         <div className="relative flex-grow">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">search</span>
           <Input
             className="w-full bg-card border border-border text-card-foreground rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
             placeholder="Search for millets (e.g., Bajra, Ragi)..."
@@ -145,3 +145,5 @@ export default function ProductsPage() {
     </main>
   );
 }
+
+    

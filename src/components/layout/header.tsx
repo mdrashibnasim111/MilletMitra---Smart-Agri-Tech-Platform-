@@ -12,7 +12,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Logo } from '../icons';
 import { useUser, useFirestore, useDoc, useMemoFirebase, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
@@ -122,7 +121,7 @@ export function Header() {
 
 
   // Determine if the header should be shown at all.
-  const noHeaderPaths = ['/', '/login', '/forgot-password', '/join-farmer', '/welcome'];
+  const noHeaderPaths = ['/', '/login', '/forgot-password', '/join-farmer'];
   const showHeader = (user || !noHeaderPaths.includes(pathname)) && !isUserLoading;
   
   if (!showHeader) {
@@ -135,7 +134,6 @@ export function Header() {
         <MobileNav />
         <div className="mr-4 hidden md:flex">
           <Link href="/home" className="mr-6 flex items-center space-x-2">
-            
             <span className="font-bold font-headline inline-block">MilletMitra</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -169,7 +167,6 @@ export function Header() {
         </div>
         <div className="flex-1 md:hidden">
           <Link href="/home" className="ml-2 flex items-center space-x-2">
-              
               <span className="font-bold font-headline inline-block">MilletMitra</span>
           </Link>
         </div>
@@ -210,3 +207,5 @@ export function Header() {
     </header>
   );
 }
+
+    

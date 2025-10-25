@@ -1,8 +1,7 @@
+
 import Image from 'next/image';
 import {
-  File,
   MoreHorizontal,
-  PlusCircle,
 } from 'lucide-react';
 import { ROLE_LABELS } from '@/lib/roles';
 
@@ -18,7 +17,6 @@ import {
 } from '@/components/ui/card';
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -55,13 +53,13 @@ export default function DashboardUsersPage() {
           </TabsList>
           <div className="ml-auto flex items-center gap-2">
             <Button size="sm" variant="outline" className="h-8 gap-1">
-              <File className="h-3.5 w-3.5" />
+              <span className="material-symbols-outlined h-3.5 w-3.5">upload_file</span>
               <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                 Export
               </span>
             </Button>
             <Button size="sm" className="h-8 gap-1">
-              <PlusCircle className="h-3.5 w-3.5" />
+              <span className="material-symbols-outlined h-3.5 w-3.5">add_circle</span>
               <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                 Add User
               </span>
@@ -161,3 +159,5 @@ export default function DashboardUsersPage() {
     </main>
   );
 }
+
+    

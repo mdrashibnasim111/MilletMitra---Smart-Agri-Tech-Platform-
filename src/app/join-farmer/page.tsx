@@ -4,7 +4,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, User, Mail, KeyRound, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -98,7 +97,7 @@ export default function JoinFarmerPage() {
         <header className="flex items-center p-4">
           <Button variant="ghost" size="icon" asChild>
             <Link href="/home">
-              <ArrowLeft />
+              <span className="material-symbols-outlined">arrow_back</span>
               <span className="sr-only">Back</span>
             </Link>
           </Button>
@@ -112,7 +111,7 @@ export default function JoinFarmerPage() {
                   Full Name
                 </Label>
                  <div className="relative">
-                   <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                   <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">person</span>
                    <Input
                       id="name"
                       placeholder="Enter your full name"
@@ -128,7 +127,7 @@ export default function JoinFarmerPage() {
                 Email
               </Label>
                <div className="relative">
-                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">mail</span>
                  <Input
                     id="email"
                     placeholder="Enter your email address"
@@ -144,7 +143,7 @@ export default function JoinFarmerPage() {
                 Password
               </Label>
               <div className="relative">
-                 <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">key</span>
                 <Input
                   id="password"
                   placeholder="Create a password"

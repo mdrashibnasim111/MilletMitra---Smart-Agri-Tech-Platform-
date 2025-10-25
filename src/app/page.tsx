@@ -3,9 +3,7 @@
 
 import { useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
@@ -72,7 +70,7 @@ function OnboardingStep2() {
         <header className="flex items-center p-4">
           <Button variant="ghost" size="icon" asChild>
               <Link href="/?step=1">
-                  <ArrowLeft/>
+                  <span className="material-symbols-outlined">arrow_back</span>
                   <span className="sr-only">Back</span>
               </Link>
           </Button>
@@ -116,7 +114,7 @@ function OnboardingStep3() {
         <header className="p-4 flex items-center">
           <Button variant="ghost" size="icon" asChild>
             <Link href="/?step=2">
-                <ArrowLeft/>
+                <span className="material-symbols-outlined">arrow_back</span>
                 <span className="sr-only">Back</span>
             </Link>
           </Button>
@@ -227,7 +225,7 @@ function OnboardingStep4() {
       <header className="flex items-center p-4">
         <Button variant="ghost" size="icon" asChild>
           <Link href="/?step=3">
-            <ArrowLeft />
+            <span className="material-symbols-outlined">arrow_back</span>
             <span className="sr-only">Back</span>
           </Link>
         </Button>
@@ -341,3 +339,5 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
+
+    

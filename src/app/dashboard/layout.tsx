@@ -3,14 +3,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  BarChart,
-  Home,
-  Package,
-  PanelLeft,
-  ShoppingCart,
-  Users,
-} from 'lucide-react';
 
 import {
   SidebarProvider,
@@ -24,7 +16,6 @@ import {
   SidebarInset,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -39,10 +30,10 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { withAuth } from '@/components/withAuth';
 
 const navItems = [
-  { href: '/dashboard', label: 'Overview', icon: BarChart },
-  { href: '/dashboard/orders', label: 'Orders', icon: ShoppingCart },
-  { href: '/dashboard/products', label: 'Products', icon: Package },
-  { href: '/dashboard/users', label: 'Users', icon: Users },
+  { href: '/dashboard', label: 'Overview', icon: 'bar_chart' },
+  { href: '/dashboard/orders', label: 'Orders', icon: 'shopping_cart' },
+  { href: '/dashboard/products', label: 'Products', icon: 'package' },
+  { href: '/dashboard/users', label: 'Users', icon: 'users' },
 ];
 
 function DashboardSidebar() {
@@ -57,11 +48,6 @@ function DashboardSidebar() {
           }`}
         >
           <div className="flex items-center gap-2">
-            <Logo
-              className={`transition-all duration-300 ${
-                open ? 'h-6 w-6' : 'h-8 w-8'
-              }`}
-            />
             {open && (
               <span className="font-bold font-headline text-lg">
                 Dashboard
@@ -80,7 +66,7 @@ function DashboardSidebar() {
                   isActive={pathname === item.href}
                   tooltip={item.label}
                 >
-                  <item.icon />
+                  <span className="material-symbols-outlined">{item.icon}</span>
                   <span>{item.label}</span>
                 </SidebarMenuButton>
               </Link>
@@ -98,14 +84,14 @@ function DashboardHeader() {
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       {isMobile && (
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          <PanelLeft />
+          <span className="material-symbols-outlined">panel_left</span>
           <span className="sr-only">Toggle Menu</span>
         </Button>
       )}
       <div className="ml-auto flex items-center gap-2">
         <Button variant="outline" size="icon" asChild>
           <Link href="/">
-            <Home className="h-4 w-4" />
+            <span className="material-symbols-outlined h-4 w-4">home</span>
             <span className="sr-only">Back to site</span>
           </Link>
         </Button>
@@ -156,3 +142,5 @@ function DashboardLayout({
 
 
 export default withAuth(DashboardLayout, ['admin']);
+
+    

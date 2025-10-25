@@ -4,7 +4,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, KeyRound, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -107,11 +106,11 @@ export default function LoginPage() {
         <header className="p-4 flex items-center">
            <Button variant="ghost" size="icon" asChild>
             <Link href="/?step=3">
-                <ArrowLeft/>
+                <span className="material-symbols-outlined">arrow_back</span>
                 <span className="sr-only">Back</span>
             </Link>
         </Button>
-          <h1 className="text-lg font-bold flex-grow text-center pr-10">Sign In</h1>
+          <h1 className="text-lg font-bold flex-grow text-center">Sign In</h1>
         </header>
         <main className="px-4 py-6">
           <h2 className="text-2xl font-bold mb-8 text-center">Welcome Back!</h2>
@@ -119,7 +118,7 @@ export default function LoginPage() {
             <div>
               <Label htmlFor="email">Email</Label>
               <div className="relative mt-1">
-                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">mail</span>
                 <Input
                   id="email"
                   type="email"
@@ -141,7 +140,7 @@ export default function LoginPage() {
                 </Link>
               </div>
               <div className="relative mt-1">
-                 <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">key</span>
                 <Input
                   id="password"
                   type="password"

@@ -9,7 +9,7 @@ import { useCart, CartItem } from '@/context/cart-context';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Input } from '@/components/ui/input';
-import { Minus, Plus, Edit, Ticket, ChevronRight, CreditCard, Banknote, Wallet } from 'lucide-react';
+import { Minus, Plus, Edit, Ticket, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useShipping } from '@/context/shipping-context';
@@ -63,10 +63,10 @@ function UpiIcon(props: React.SVGProps<SVGSVGElement>) {
 
 function PaymentMethodDisplay({ method }: { method: string }) {
     const paymentMethods: { [key: string]: { icon: React.ReactNode, label: string } } = {
-        card: { icon: <CreditCard className="w-8 h-8 text-primary" />, label: "Visa ending in 1234" },
-        cod: { icon: <Banknote className="w-8 h-8 text-primary" />, label: "Cash on Delivery" },
+        card: { icon: <span className="material-symbols-outlined w-8 h-8 text-primary">credit_card</span>, label: "Visa ending in 1234" },
+        cod: { icon: <span className="material-symbols-outlined w-8 h-8 text-primary">payments</span>, label: "Cash on Delivery" },
         upi: { icon: <UpiIcon className="h-8 w-8 text-primary" />, label: "UPI" },
-        wallet: { icon: <Wallet className="w-8 h-8 text-primary" />, label: "Digital Wallet" },
+        wallet: { icon: <span className="material-symbols-outlined w-8 h-8 text-primary">account_balance_wallet</span>, label: "Digital Wallet" },
     }
     const selected = paymentMethods[method] || paymentMethods.card;
 
@@ -292,3 +292,5 @@ export default function CheckoutPage() {
     </div>
   );
 }
+
+    

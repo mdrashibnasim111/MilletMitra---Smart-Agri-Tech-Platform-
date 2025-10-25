@@ -1,7 +1,6 @@
+
 import {
-    Copy,
     MoreVertical,
-    Truck,
   } from 'lucide-react'
   
   import { Badge } from '@/components/ui/badge'
@@ -21,7 +20,6 @@ import {
     DropdownMenuTrigger,
   } from '@/components/ui/dropdown-menu'
   import { Progress } from '@/components/ui/progress'
-  import { Separator } from '@/components/ui/separator'
   import {
     Table,
     TableBody,
@@ -95,7 +93,7 @@ import {
                       <TableCell className="text-right">₹{order.total.toFixed(2)}</TableCell>
                       <TableCell className="hidden md:table-cell">
                         <div className="flex items-center gap-2">
-                           <Truck className="h-4 w-4 text-muted-foreground" />
+                           <span className="material-symbols-outlined h-4 w-4 text-muted-foreground">local_shipping</span>
                            <Progress value={getProgressValue(order.status)} aria-label={`${getProgressValue(order.status)}% complete`} />
                         </div>
                       </TableCell>
@@ -128,4 +126,5 @@ import {
       </main>
     )
   }
-  
+
+    

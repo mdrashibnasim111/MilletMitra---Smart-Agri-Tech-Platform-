@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Home, MapPin, RadioTower } from 'lucide-react';
+import { Home, MapPin, RadioTower } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -105,7 +105,7 @@ export default function ShippingAddressPage() {
         <div className="max-w-2xl mx-auto">
             <div className="flex items-center mb-6">
                 <Button variant="ghost" size="icon" onClick={() => router.back()}>
-                    <ArrowLeft />
+                    <span className="material-symbols-outlined">arrow_back</span>
                 </Button>
                 <h1 className="text-xl font-bold text-center flex-1 pr-10">Change Shipping Address</h1>
             </div>
@@ -210,3 +210,5 @@ export default function ShippingAddressPage() {
     </div>
   );
 }
+
+    

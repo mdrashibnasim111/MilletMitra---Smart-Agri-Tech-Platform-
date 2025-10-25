@@ -2,7 +2,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, CreditCard, Banknote, Wallet, Plus, ChevronRight } from 'lucide-react';
+import { Plus, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -77,7 +77,7 @@ export default function PaymentMethodPage() {
                  <div className="max-w-2xl mx-auto">
                     <div className="flex items-center mb-6">
                         <Button variant="ghost" size="icon" onClick={() => router.back()}>
-                            <ArrowLeft />
+                            <span className="material-symbols-outlined">arrow_back</span>
                         </Button>
                         <h1 className="text-xl font-bold text-center flex-1 pr-10">Change Payment Method</h1>
                     </div>
@@ -88,7 +88,7 @@ export default function PaymentMethodPage() {
                             <Label htmlFor="cod" className="flex items-center gap-4 rounded-lg border p-4 cursor-pointer bg-card has-[:checked]:border-primary">
                                 <div className="flex items-center gap-4 grow">
                                     <div className="flex items-center justify-center size-8 bg-primary/10 rounded-full text-primary">
-                                        <Banknote />
+                                        <span className="material-symbols-outlined">payments</span>
                                     </div>
                                     <p className="font-medium">Cash on Delivery (COD)</p>
                                 </div>
@@ -109,7 +109,7 @@ export default function PaymentMethodPage() {
                                 <Label htmlFor="card" className="flex items-center gap-4 rounded-lg border p-4 cursor-pointer bg-card has-[:checked]:border-primary">
                                     <div className="flex items-center gap-4 grow">
                                         <div className="flex items-center justify-center size-8 bg-primary/10 rounded-full text-primary">
-                                            <CreditCard />
+                                            <span className="material-symbols-outlined">credit_card</span>
                                         </div>
                                         <p className="font-medium">Credit/Debit Card</p>
                                     </div>
@@ -131,7 +131,7 @@ export default function PaymentMethodPage() {
                              <Label htmlFor="wallet" className="flex items-center gap-4 rounded-lg border p-4 cursor-pointer bg-card has-[:checked]:border-primary">
                                 <div className="flex items-center gap-4 grow">
                                     <div className="flex items-center justify-center size-8 bg-primary/10 rounded-full text-primary">
-                                        <Wallet />
+                                        <span className="material-symbols-outlined">account_balance_wallet</span>
                                     </div>
                                     <p className="font-medium">Digital Wallets</p>
                                 </div>
@@ -160,3 +160,5 @@ export default function PaymentMethodPage() {
         </div>
     );
 }
+
+    
