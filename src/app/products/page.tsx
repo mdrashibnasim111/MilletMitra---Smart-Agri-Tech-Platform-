@@ -101,8 +101,8 @@ export default function ProductsPage() {
       <div className="text-center mb-6">
         <h1 className="text-4xl font-bold">Explore Millets</h1>
       </div>
-      <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="relative">
+      <div className="mb-6 flex flex-col sm:flex-row gap-3">
+        <div className="relative w-full sm:w-3/5">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">search</span>
           <Input
             className="w-full bg-card border border-border text-card-foreground rounded-lg py-3 pl-10 pr-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50"
@@ -112,7 +112,7 @@ export default function ProductsPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="relative">
+        <div className="relative w-full sm:w-2/5">
           <Select value={selectedCategory} onValueChange={setSelectedCategory}>
             <SelectTrigger className="w-full appearance-none bg-card border border-border text-card-foreground rounded-lg py-3 px-4 h-auto leading-tight focus:outline-none focus:ring-2 focus:ring-primary/50">
               <SelectValue placeholder="All Categories" />
