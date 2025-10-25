@@ -12,8 +12,6 @@ const governmentSchemes = [
   {
     title: 'Odisha Millet Mission',
     description: 'Comprehensive support for millet cultivation and promotion in Odisha, fostering sustainable farming practices.',
-    imageUrl: 'https://images.unsplash.com/photo-1627923227318-c8631583272e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    imageAlt: 'Vibrant millet field with happy farmers, symbolizing growth and community prosperity',
     tags: ['Subsidy', 'State: Odisha', 'For Farmers'],
     impact: 'Empowering local farmers with better yields and market access, contributing to food security and rural development in the region.',
     link: '#',
@@ -21,8 +19,6 @@ const governmentSchemes = [
   {
     title: 'PM Fasal Bima Yojana - Millets',
     description: 'A robust crop insurance scheme for millet farmers, providing financial protection against unforeseen yield losses due to natural calamities.',
-    imageUrl: 'https://images.unsplash.com/photo-1615880798725-797c62d07a5b?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    imageAlt: 'Farmer standing proudly in a resilient millet field, protected by insurance',
     tags: ['Insurance', 'Central', 'For Farmers'],
     impact: 'Securing livelihoods of millet farmers by mitigating risks, ensuring financial stability and encouraging continued cultivation.',
     link: '#',
@@ -30,8 +26,6 @@ const governmentSchemes = [
   {
     title: 'Millet Value Chain Development',
     description: 'Comprehensive support for startups and FPOs in millet processing, value addition, and effective marketing strategies.',
-    imageUrl: 'https://images.unsplash.com/photo-1518475943484-a8a54a6549a1?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    imageAlt: 'Diverse millet products on a market stall, showcasing innovation and growth for startups',
     tags: ['Training', 'Central', 'For Startups'],
     impact: 'Fostering entrepreneurship and innovation, creating new economic opportunities, and bringing diverse millet products to consumers.',
     link: '#',
@@ -75,13 +69,6 @@ export default function GovernmentSchemesPage() {
         <div className="p-4 space-y-6">
             {governmentSchemes.map((scheme, index) => (
                 <div key={index} className="flex flex-col gap-4 rounded-xl bg-card shadow-lg overflow-hidden">
-                    <Image
-                        alt={scheme.imageAlt}
-                        className="aspect-video w-full object-cover"
-                        src={scheme.imageUrl}
-                        width={600}
-                        height={338}
-                    />
                     <div className="p-4 flex flex-col gap-3">
                         <h2 className="text-xl font-bold">{scheme.title}</h2>
                         <p className="text-muted-foreground">{scheme.description}</p>
