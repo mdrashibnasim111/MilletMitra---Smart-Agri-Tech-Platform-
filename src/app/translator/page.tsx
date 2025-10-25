@@ -11,30 +11,58 @@ import { ArrowRightLeft } from 'lucide-react';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { useLanguage } from '@/context/language-context';
+import { translateText } from '@/ai/flows/translate-text-flow';
 
 const supportedLanguages = [
-    { value: 'en', label: 'English' },
-    { value: 'hi', label: 'Hindi' },
-    { value: 'es', label: 'Spanish' },
-    { value: 'fr', label: 'French' },
-    { value: 'de', 'label': 'German' },
-    { value: 'mr', 'label': 'Marathi' },
-    { value: 'ta', 'label': 'Tamil' },
-    { value: 'te', 'label': 'Telugu' },
-    { value: 'kn', 'label': 'Kannada' },
-    { value: 'pa', 'label': 'Punjabi' },
+    { value: 'English', label: 'English' },
+    { value: 'Hindi', label: 'Hindi' },
+    { value: 'Spanish', label: 'Spanish' },
+    { value: 'French', label: 'French' },
+    { value: 'German', label: 'German' },
+    { value: 'Marathi', label: 'Marathi' },
+    { value: 'Tamil', label: 'Tamil' },
+    { value: 'Telugu', label: 'Telugu' },
+    { value: 'Kannada', label: 'Kannada' },
+    { value: 'Punjabi', label: 'Punjabi' },
 ];
+
+const languageCodeToName: { [key: string]: string } = {
+    en: 'English',
+    hi: 'Hindi',
+    es: 'Spanish',
+    fr: 'French',
+    de: 'German',
+    mr: 'Marathi',
+    ta: 'Tamil',
+    te: 'Telugu',
+    kn: 'Kannada',
+    pa: 'Punjabi',
+};
+
+const languageNameToCode: { [key: string]: string } = {
+    English: 'en',
+    Hindi: 'hi',
+    Spanish: 'es',
+    French: 'fr',
+    German: 'de',
+    Marathi: 'mr',
+    Tamil: 'ta',
+    Telugu: 'te',
+    Kannada: 'kn',
+    Punjabi: 'pa',
+};
+
 
 export default function TranslatorPage() {
   const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
   const [inputText, setInputText] = useState('');
-  const [sourceLang, setSourceLang] = useState('en');
-  const [targetLang, setTargetLang] = useState(globalLanguage);
+  const [sourceLang, setSourceLang] = useState('English');
+  const [targetLang, setTargetLang] = useState(languageCodeToName[globalLanguage] || 'Hindi');
   const [result, setResult] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    setTargetLang(globalLanguage);
+    setTargetLang(languageCodeToName[globalLanguage] || 'Hindi');
   }, [globalLanguage]);
 
   const handleTranslate = async () => {
@@ -47,23 +75,12 @@ export default function TranslatorPage() {
     setResult("Translating... ⏳");
 
     try {
-      const res = await fetch("https://libretranslate.com/translate", {
-        method: "POST",
-        body: JSON.stringify({
-          q: inputText,
-          source: sourceLang,
-          target: targetLang,
-          format: "text"
-        }),
-        headers: { "Content-Type": "application/json" }
+      const response = await translateText({
+          text: inputText,
+          sourceLanguage: sourceLang,
+          targetLanguage: targetLang,
       });
-
-      if (!res.ok) {
-        throw new Error(`API request failed with status ${res.status}`);
-      }
-
-      const data = await res.json();
-      setResult(data.translatedText || "No translation found.");
+      setResult(response.translatedText || "No translation found.");
     } catch (err: any) {
       setResult("❌ Error: Could not fetch translation. Please try again.");
       console.error(err);
@@ -76,13 +93,19 @@ export default function TranslatorPage() {
     const temp = sourceLang;
     setSourceLang(targetLang);
     setTargetLang(temp);
-    // Also update global language if it's part of the swap
-    setGlobalLanguage(temp);
+    
+    const newGlobalLangCode = languageNameToCode[temp];
+    if (newGlobalLangCode) {
+        setGlobalLanguage(newGlobalLangCode);
+    }
   }
 
-  const handleTargetLangChange = (lang: string) => {
-    setTargetLang(lang);
-    setGlobalLanguage(lang);
+  const handleTargetLangChange = (langName: string) => {
+    setTargetLang(langName);
+    const langCode = languageNameToCode[langName];
+    if (langCode) {
+        setGlobalLanguage(langCode);
+    }
   };
 
   return (
@@ -91,8 +114,8 @@ export default function TranslatorPage() {
       <main className="flex-1 container mx-auto py-8 md:py-12">
         <Card className="max-w-2xl mx-auto">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">🌍 Free Language Translator</CardTitle>
-            <CardDescription>Translate text between supported languages.</CardDescription>
+            <CardTitle className="text-2xl font-bold font-headline">🌍 AI Language Translator</CardTitle>
+            <CardDescription>Translate text between supported languages using Gemini.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -114,7 +137,7 @@ export default function TranslatorPage() {
                   </SelectTrigger>
                   <SelectContent>
                     {supportedLanguages.map(lang => (
-                      <SelectItem key={`source-${lang.value}`} value={lang.value}>{lang.label}</SelectItem>
+                      <SelectItem key={`source-${lang.value}`} value={lang.label}>{lang.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -132,7 +155,7 @@ export default function TranslatorPage() {
                   </SelectTrigger>
                   <SelectContent>
                     {supportedLanguages.map(lang => (
-                      <SelectItem key={`target-${lang.value}`} value={lang.value}>{lang.label}</SelectItem>
+                      <SelectItem key={`target-${lang.value}`} value={lang.label}>{lang.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
