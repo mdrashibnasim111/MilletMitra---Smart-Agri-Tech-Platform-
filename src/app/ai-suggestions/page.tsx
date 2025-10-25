@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { RecommendationCarousel } from '@/components/ai/recommendation-carousel';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 function PricePredictionChart() {
@@ -56,11 +57,16 @@ export default function AiSuggestionsPage() {
                             <span>Add Millet</span>
                         </button>
                     </div>
-                     <select className="rounded-lg border-border bg-transparent text-foreground focus:ring-primary focus:border-primary text-sm py-2">
-                        <option>Next 30 days</option>
-                        <option>Next 6 months</option>
-                        <option>Next 12 months</option>
-                    </select>
+                    <Select>
+                        <SelectTrigger className="w-auto">
+                            <SelectValue placeholder="Next 30 days" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="30">Next 30 days</SelectItem>
+                            <SelectItem value="180">Next 6 months</SelectItem>
+                            <SelectItem value="365">Next 12 months</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 <PricePredictionChart />
