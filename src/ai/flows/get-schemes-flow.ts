@@ -12,14 +12,14 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 // Input Schema
-export const GetSchemesInputSchema = z.object({
+const GetSchemesInputSchema = z.object({
   filters: z.array(z.string()).describe("A list of filters to apply, such as 'For Farmers', 'Central', or 'State: Odisha'."),
   searchTerm: z.string().optional().describe("A search term to narrow down the schemes."),
 });
 export type GetSchemesInput = z.infer<typeof GetSchemesInputSchema>;
 
 // Individual Scheme Schema
-export const SchemeSchema = z.object({
+const SchemeSchema = z.object({
     title: z.string().describe("The official title of the government scheme."),
     description: z.string().describe("A concise, one-paragraph summary of the scheme's purpose and benefits."),
     tags: z.array(z.string()).describe("A list of relevant tags (e.g., 'Subsidy', 'Insurance', 'For Farmers', 'Central')."),
@@ -29,7 +29,7 @@ export const SchemeSchema = z.object({
 export type Scheme = z.infer<typeof SchemeSchema>;
 
 // Output Schema
-export const GetSchemesOutputSchema = z.object({
+const GetSchemesOutputSchema = z.object({
   schemes: z.array(SchemeSchema).max(5).describe("A list of up to 5 relevant government schemes based on the filters."),
 });
 export type GetSchemesOutput = z.infer<typeof GetSchemesOutputSchema>;
