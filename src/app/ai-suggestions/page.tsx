@@ -163,7 +163,7 @@ export default function AiSuggestionsPage() {
                      <div className="bg-card rounded-xl shadow-sm p-4 text-center">
                         <div className="flex flex-col items-center justify-center border-2 border-dashed border-border rounded-xl p-8 space-y-4">
                             <span className="material-symbols-outlined text-5xl text-muted-foreground">upload_file</span>
-                            <p className="text-muted-foreground">Upload a photo of the affected plant leaf for an instant health diagnosis.</p>
+                            <p className="text-muted-foreground">Upload a photo of your millet plant for an instant health diagnosis.</p>
                              <input
                                 type="file"
                                 ref={fileInputRef}

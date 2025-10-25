@@ -12,6 +12,7 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 // Input Schema for the Crop Diagnosis Flow
+export type DiagnoseCropInput = z.infer<typeof DiagnoseCropInputSchema>;
 const DiagnoseCropInputSchema = z.object({
   photoDataUri: z
     .string()
@@ -19,9 +20,9 @@ const DiagnoseCropInputSchema = z.object({
       "A photo of a plant, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
 });
-export type DiagnoseCropInput = z.infer<typeof DiagnoseCropInputSchema>;
 
 // Output Schema for the Crop Diagnosis Flow
+export type DiagnoseCropOutput = z.infer<typeof DiagnoseCropOutputSchema>;
 const DiagnoseCropOutputSchema = z.object({
   isPlant: z.boolean().describe('Whether or not the input is a plant.'),
   identification: z.object({
@@ -56,21 +57,20 @@ const DiagnoseCropOutputSchema = z.object({
       ),
   }),
 });
-export type DiagnoseCropOutput = z.infer<typeof DiagnoseCropOutputSchema>;
 
 // The Genkit Prompt for plant diagnosis
 const diagnoseCropPrompt = ai.definePrompt({
   name: 'diagnoseCropPrompt',
   input: { schema: DiagnoseCropInputSchema },
   output: { schema: DiagnoseCropOutputSchema },
-  prompt: `You are an expert botanist specializing in diagnosing plant illnesses from images. Your task is to analyze the provided photo and determine the health status of the plant.
+  prompt: `You are an expert botanist specializing in diagnosing diseases in millet crops from images. Your task is to analyze the provided photo and determine the health status of the millet plant.
 
-First, determine if the image contains a plant. If it does not, set 'isPlant' to false and provide default or empty values for all other fields.
+First, determine if the image contains a millet plant. If it does not, set 'isPlant' to false and provide default or empty values for all other fields.
 
-If it is a plant, identify its common and Latin names.
+If it is a millet plant, identify its common and Latin names.
 
 Then, carefully examine the plant for any signs of disease, pests, or nutritional deficiencies.
-- If the plant appears healthy, set 'isHealthy' to true, set 'problem' to "Healthy", and provide general care tips as remedy actions.
+- If the plant appears healthy, set 'isHealthy' to true, set 'problem' to "Healthy", and provide general care tips for millet as remedy actions.
 - If the plant is unhealthy, identify the most likely problem. Set 'isHealthy' to false, describe the problem, estimate its severity, and provide a list of clear, actionable steps for treatment.
 
 Your response must be in the specified JSON format.
