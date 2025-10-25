@@ -77,7 +77,8 @@ export default function LoginPage() {
   };
 
   useEffect(() => {
-    if (user && userProfile) {
+    // Wait until the profile is loaded and we have user data.
+    if (!isUserLoading && !isProfileLoading && user && userProfile) {
       const role = userProfile?.role as string;
       const roleToPath: Record<string, string> = {
           'admin': '/dashboard',
@@ -89,16 +90,28 @@ export default function LoginPage() {
       const path = roleToPath[role] || '/home';
       router.replace(path);
     }
-  }, [user, userProfile, router]);
+  }, [user, userProfile, isUserLoading, isProfileLoading, router]);
 
 
-  if (isUserLoading || (user && isProfileLoading) || (user && userProfile)) {
+  // Show a loading screen while we check for user and profile data.
+  if (isUserLoading || (user && isProfileLoading)) {
     return (
        <div className="flex items-center justify-center h-screen">
           <p>Loading...</p>
         </div>
     )
   }
+
+  // If user is loaded and has a profile, they will be redirected by the useEffect.
+  // A loading state here prevents flicker of the login form.
+  if (user && userProfile) {
+      return (
+       <div className="flex items-center justify-center h-screen">
+          <p>Redirecting...</p>
+        </div>
+    )
+  }
+
 
   return (
     <div className="flex flex-col justify-between min-h-screen">
