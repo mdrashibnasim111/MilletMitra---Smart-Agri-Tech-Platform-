@@ -28,6 +28,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { withAuth } from '@/components/withAuth';
+import { useUser } from '@/firebase';
 
 const navItems = [
   { href: '/dashboard', label: 'Overview', icon: 'bar_chart' },
@@ -80,6 +81,7 @@ function DashboardSidebar() {
 
 function DashboardHeader() {
   const { isMobile, toggleSidebar } = useSidebar();
+  const { user } = useUser();
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       {isMobile && (
@@ -99,7 +101,7 @@ function DashboardHeader() {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
               <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/admin/40/40" alt="Admin"/>
+                <AvatarImage src={user?.photoURL || `https://picsum.photos/seed/admin/40/40`} alt="Admin"/>
                 <AvatarFallback>A</AvatarFallback>
               </Avatar>
             </Button>
@@ -142,5 +144,3 @@ function DashboardLayout({
 
 
 export default withAuth(DashboardLayout, ['admin']);
-
-    

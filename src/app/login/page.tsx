@@ -77,7 +77,7 @@ export default function LoginPage() {
   };
 
   useEffect(() => {
-    if (!isUserLoading && !isProfileLoading && userProfile) {
+    if (user && userProfile) {
       const role = userProfile?.role as string;
       const roleToPath: Record<string, string> = {
           'admin': '/dashboard',
@@ -89,10 +89,10 @@ export default function LoginPage() {
       const path = roleToPath[role] || '/home';
       router.replace(path);
     }
-  }, [isUserLoading, isProfileLoading, userProfile, router]);
+  }, [user, userProfile, router]);
 
 
-  if (isUserLoading || (user && isProfileLoading) || (!isUserLoading && !isProfileLoading && userProfile)) {
+  if (isUserLoading || (user && isProfileLoading) || (user && userProfile)) {
     return (
        <div className="flex items-center justify-center h-screen">
           <p>Loading...</p>
@@ -177,5 +177,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    

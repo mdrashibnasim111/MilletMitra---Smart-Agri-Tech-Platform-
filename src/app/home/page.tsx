@@ -143,7 +143,7 @@ export default function HomePage() {
             </Card>
             <Card className="text-left">
               <CardHeader>
-                
+                <span className="material-symbols-outlined w-10 h-10 text-primary mb-2">precision_manufacturing</span>
                 <CardTitle className="font-headline">Processors & Startups</CardTitle>
               </CardHeader>
               <CardContent>
@@ -171,5 +171,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    

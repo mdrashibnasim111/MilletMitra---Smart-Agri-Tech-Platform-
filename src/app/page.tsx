@@ -144,6 +144,7 @@ function OnboardingStep4() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [role, setRole] = useState<string>('consumer'); // Default role
+  const { language } = useLanguage();
 
   const handleSignUp = async () => {
     if (!name || !email || !password || !confirmPassword) {
@@ -178,21 +179,28 @@ function OnboardingStep4() {
       if (user && firestore) {
         const userRef = doc(firestore, 'users', user.uid);
         const profileData = {
+          id: user.uid,
           name,
           email,
-          role, // Use the default or selected role
+          role,
+          language,
           createdAt: serverTimestamp(),
         };
 
+        // We use a non-blocking setDoc call and handle the success navigation
+        // in a .then() block to ensure the user is only redirected after the
+        // data has been sent to Firestore.
         setDoc(userRef, profileData)
           .then(() => {
             toast({
               title: "Account Created!",
-              description: "Your profile has been successfully created.",
+              description: "Please sign in to continue.",
             });
+            // Redirect to login, so the user can sign in and be redirected to the correct dashboard.
             router.push('/login'); 
           })
           .catch(async (error) => {
+             // If the Firestore write fails, we emit a detailed error for debugging.
             const permissionError = new FirestorePermissionError({
               path: userRef.path,
               operation: 'create',
@@ -237,11 +245,11 @@ function OnboardingStep4() {
               />
             </div>
             <div>
-              <Label htmlFor="email-phone">Email/Phone</Label>
+              <Label htmlFor="email-phone">Email</Label>
               <Input
                 id="email-phone"
-                placeholder="Enter your email or phone"
-                type="text"
+                placeholder="Enter your email"
+                type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-1"
@@ -270,7 +278,7 @@ function OnboardingStep4() {
               />
             </div>
              <div>
-              <Label htmlFor="role">Role</Label>
+              <Label htmlFor="role">I am a...</Label>
               <Select onValueChange={setRole} defaultValue={role}>
                 <SelectTrigger id="role" className="mt-1">
                   <SelectValue placeholder="Select a role" />
