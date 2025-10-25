@@ -4,7 +4,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import {
@@ -18,6 +17,7 @@ import {
 import { getSchemes, type Scheme } from '@/ai/flows/get-schemes-flow';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import { SchemeDialog } from './scheme-dialog';
 
 const availableFilters = ["For Farmers", "For FPOs", "For Startups", "Central", "State Scheme"];
 
@@ -53,6 +53,9 @@ export default function GovernmentSchemesPage() {
     "For Farmers": true,
   });
 
+  const [selectedScheme, setSelectedScheme] = useState<Scheme | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   const activeFilters = useMemo(() => {
     return Object.keys(selectedFilters).filter(key => selectedFilters[key]);
   }, [selectedFilters]);
@@ -78,10 +81,9 @@ export default function GovernmentSchemesPage() {
         }
     };
     
-    // Debounce the fetch call
     const handler = setTimeout(() => {
         fetchSchemes();
-    }, 500); // 500ms delay
+    }, 500);
 
     return () => {
         clearTimeout(handler);
@@ -97,7 +99,13 @@ export default function GovernmentSchemesPage() {
     }));
   };
 
+  const handleLearnMore = (scheme: Scheme) => {
+    setSelectedScheme(scheme);
+    setIsDialogOpen(true);
+  };
+
   return (
+    <>
     <div className="flex flex-col min-h-screen">
       <header className="p-4 flex items-center">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
@@ -161,11 +169,9 @@ export default function GovernmentSchemesPage() {
                                 <h3 className="font-semibold">Impact:</h3>
                                 <p className="text-sm text-foreground/80">{scheme.impact}</p>
                             </div>
-                            <Button className="w-full mt-2 h-12 text-base" asChild>
-                               <Link href={scheme.link}>
-                                 <span>Learn More</span>
-                                 <span className="material-symbols-outlined text-xl">arrow_forward</span>
-                               </Link>
+                            <Button className="w-full mt-2 h-12 text-base" onClick={() => handleLearnMore(scheme)}>
+                               <span>Learn More</span>
+                               <span className="material-symbols-outlined text-xl">arrow_forward</span>
                             </Button>
                         </div>
                     </div>
@@ -179,5 +185,11 @@ export default function GovernmentSchemesPage() {
       </main>
       <Footer />
     </div>
+    <SchemeDialog
+        isOpen={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        scheme={selectedScheme}
+    />
+    </>
   );
 }

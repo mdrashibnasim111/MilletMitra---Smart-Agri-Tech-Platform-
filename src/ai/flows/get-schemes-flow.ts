@@ -22,6 +22,7 @@ export type GetSchemesInput = z.infer<typeof GetSchemesInputSchema>;
 const SchemeSchema = z.object({
     title: z.string().describe("The official title of the government scheme."),
     description: z.string().describe("A concise, one-paragraph summary of the scheme's purpose and benefits."),
+    fullDescription: z.string().describe("A detailed, multi-paragraph article about the scheme, explaining its objective, benefits, and eligibility criteria."),
     tags: z.array(z.string()).describe("A list of relevant tags (e.g., 'Subsidy', 'Insurance', 'For Farmers', 'Central')."),
     impact: z.string().describe("A short paragraph explaining the real-world impact or significance of the scheme."),
     link: z.string().url().describe("The valid, official URL for the government scheme's details page."),
@@ -44,9 +45,10 @@ const schemePrompt = ai.definePrompt({
 Generate a list of up to 5 schemes. For each scheme, provide:
 1.  The official title.
 2.  A concise, one-paragraph summary.
-3.  A list of relevant tags (e.g., 'Subsidy', 'Insurance', 'For Farmers', 'Central', 'State: [StateName]').
-4.  A short paragraph explaining the scheme's impact.
-5.  The official government URL for the scheme's details page. Ensure this is a real and valid URL.
+3.  A detailed, multi-paragraph 'fullDescription' about the scheme, explaining its objective, benefits, and eligibility criteria.
+4.  A list of relevant tags (e.g., 'Subsidy', 'Insurance', 'For Farmers', 'Central', 'State: [StateName]').
+5.  A short paragraph explaining the scheme's impact.
+6.  The official government URL for the scheme's details page. Ensure this is a real and valid URL.
 
 Context:
 - User Filters: {{{json filters}}}
