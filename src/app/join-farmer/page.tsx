@@ -22,7 +22,6 @@ export default function JoinFarmerPage() {
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
   const [farmSize, setFarmSize] = useState('');
   const [cropsGrown, setCropsGrown] = useState('');
   const [location, setLocation] = useState('');
@@ -113,7 +112,7 @@ export default function JoinFarmerPage() {
   };
 
   const handleRegister = async () => {
-    if (!name || !password || !farmSize || !cropsGrown || !location) {
+    if (!name || !farmSize || !cropsGrown || !location) {
       toast({
         variant: 'destructive',
         title: 'Missing Information',
@@ -215,24 +214,6 @@ export default function JoinFarmerPage() {
                 />
               </div>
             )}
-
-            <div className="flex flex-col gap-2">
-              <Label className="text-base font-medium" htmlFor="password">
-                Password
-              </Label>
-              <div className="relative">
-                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">key</span>
-                <Input
-                  id="password"
-                  placeholder="Create a password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-auto p-4 pl-12 text-base"
-                  disabled={otpSent}
-                />
-              </div>
-            </div>
 
               <div className="flex flex-col gap-2">
                 <Label className="text-base font-medium" htmlFor="farm-size">
