@@ -1,11 +1,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import {
@@ -16,39 +15,80 @@ import {
   DropdownMenuSeparator,
   DropdownMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu';
+import { getSchemes, type Scheme } from '@/ai/flows/get-schemes-flow';
+import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const governmentSchemes = [
-  {
-    title: 'Odisha Millet Mission',
-    description: 'Comprehensive support for millet cultivation and promotion in Odisha, fostering sustainable farming practices.',
-    tags: ['Subsidy', 'State: Odisha', 'For Farmers'],
-    impact: 'Empowering local farmers with better yields and market access, contributing to food security and rural development in the region.',
-    link: '#',
-  },
-  {
-    title: 'PM Fasal Bima Yojana - Millets',
-    description: 'A robust crop insurance scheme for millet farmers, providing financial protection against unforeseen yield losses due to natural calamities.',
-    tags: ['Insurance', 'Central', 'For Farmers'],
-    impact: 'Securing livelihoods of millet farmers by mitigating risks, ensuring financial stability and encouraging continued cultivation.',
-    link: '#',
-  },
-  {
-    title: 'Millet Value Chain Development',
-    description: 'Comprehensive support for startups and FPOs in millet processing, value addition, and effective marketing strategies.',
-    tags: ['Training', 'Central', 'For Startups'],
-    impact: 'Fostering entrepreneurship and innovation, creating new economic opportunities, and bringing diverse millet products to consumers.',
-    link: '#',
-  },
-];
+const availableFilters = ["For Farmers", "For FPOs", "For Startups", "Central", "State Scheme"];
 
-const filters = ["For Farmers", "For FPOs", "For Startups", "Central", "State Scheme"];
+function SchemeSkeleton() {
+    return (
+        <div className="flex flex-col gap-4 rounded-xl bg-card shadow-lg overflow-hidden p-4">
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <div className="flex flex-wrap items-center gap-2">
+                <Skeleton className="h-6 w-20 rounded-full" />
+                <Skeleton className="h-6 w-24 rounded-full" />
+            </div>
+            <div className="mt-2 pt-3 border-t">
+                <Skeleton className="h-5 w-1/4 mb-2" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+            </div>
+            <Skeleton className="w-full mt-2 h-12" />
+        </div>
+    );
+}
 
 
 export default function GovernmentSchemesPage() {
   const router = useRouter();
+  const { toast } = useToast();
+  
+  const [schemes, setSchemes] = useState<Scheme[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
   const [selectedFilters, setSelectedFilters] = useState<Record<string, boolean>>({
     "For Farmers": true,
   });
+
+  const activeFilters = useMemo(() => {
+    return Object.keys(selectedFilters).filter(key => selectedFilters[key]);
+  }, [selectedFilters]);
+
+  useEffect(() => {
+    const fetchSchemes = async () => {
+        setIsLoading(true);
+        try {
+            const result = await getSchemes({
+                filters: activeFilters,
+                searchTerm: searchTerm,
+            });
+            setSchemes(result.schemes);
+        } catch (error) {
+            console.error("Failed to fetch schemes:", error);
+            toast({
+                variant: 'destructive',
+                title: 'Error Fetching Schemes',
+                description: 'Could not load recommendations from the AI. Please try again later.',
+            });
+        } finally {
+            setIsLoading(false);
+        }
+    };
+    
+    // Debounce the fetch call
+    const handler = setTimeout(() => {
+        fetchSchemes();
+    }, 500); // 500ms delay
+
+    return () => {
+        clearTimeout(handler);
+    };
+
+  }, [activeFilters, searchTerm, toast]);
+
 
   const handleFilterChange = (filter: string) => {
     setSelectedFilters(prev => ({
@@ -67,11 +107,16 @@ export default function GovernmentSchemesPage() {
           <h1 className="text-xl font-bold text-center flex-1 pr-10">Government Schemes</h1>
       </header>
       <main className="flex-1">
-        <div className="px-4 py-3 bg-card">
+        <div className="px-4 py-3 bg-card sticky top-0 z-10 border-b">
             <div className="flex items-stretch gap-3">
                 <div className="relative flex-grow">
                     <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">search</span>
-                    <Input placeholder="Search schemes by name..." className="pl-10 h-12" />
+                    <Input 
+                        placeholder="Search schemes by name..." 
+                        className="pl-10 h-12"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
                 </div>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -82,7 +127,7 @@ export default function GovernmentSchemesPage() {
                     <DropdownMenuContent className="w-56">
                         <DropdownMenuLabel>Filter Schemes</DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        {filters.map((filter) => (
+                        {availableFilters.map((filter) => (
                            <DropdownMenuCheckboxItem
                             key={filter}
                             checked={selectedFilters[filter] || false}
@@ -97,31 +142,39 @@ export default function GovernmentSchemesPage() {
         </div>
 
         <div className="p-4 space-y-6">
-            {governmentSchemes.map((scheme, index) => (
-                <div key={index} className="flex flex-col gap-4 rounded-xl bg-card shadow-lg overflow-hidden">
-                    <div className="p-4 flex flex-col gap-3">
-                        <h2 className="text-xl font-bold">{scheme.title}</h2>
-                        <p className="text-muted-foreground">{scheme.description}</p>
-                        <div className="flex flex-wrap items-center gap-2">
-                            {scheme.tags.map(tag => (
-                                <div key={tag} className="flex items-center gap-1 rounded-full bg-accent/20 px-2 py-1 text-xs font-medium text-foreground">
-                                    <span>{tag}</span>
-                                </div>
-                            ))}
+            {isLoading ? (
+                 Array.from({ length: 3 }).map((_, index) => <SchemeSkeleton key={index} />)
+            ) : schemes.length > 0 ? (
+                schemes.map((scheme, index) => (
+                    <div key={index} className="flex flex-col gap-4 rounded-xl bg-card shadow-lg overflow-hidden">
+                        <div className="p-4 flex flex-col gap-3">
+                            <h2 className="text-xl font-bold">{scheme.title}</h2>
+                            <p className="text-muted-foreground">{scheme.description}</p>
+                            <div className="flex flex-wrap items-center gap-2">
+                                {scheme.tags.map(tag => (
+                                    <div key={tag} className="flex items-center gap-1 rounded-full bg-accent/20 px-2 py-1 text-xs font-medium text-foreground">
+                                        <span>{tag}</span>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="mt-2 pt-3 border-t">
+                                <h3 className="font-semibold">Impact:</h3>
+                                <p className="text-sm text-foreground/80">{scheme.impact}</p>
+                            </div>
+                            <Button className="w-full mt-2 h-12 text-base" asChild>
+                               <Link href={scheme.link}>
+                                 <span>Learn More</span>
+                                 <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                               </Link>
+                            </Button>
                         </div>
-                        <div className="mt-2 pt-3 border-t">
-                            <h3 className="font-semibold">Impact:</h3>
-                            <p className="text-sm text-foreground/80">{scheme.impact}</p>
-                        </div>
-                        <Button className="w-full mt-2 h-12 text-base" asChild>
-                           <Link href={scheme.link}>
-                             <span>Learn More</span>
-                             <span className="material-symbols-outlined text-xl">arrow_forward</span>
-                           </Link>
-                        </Button>
                     </div>
+                ))
+            ) : (
+                <div className="text-center py-16">
+                    <p className="text-muted-foreground">No schemes found for the selected criteria.</p>
                 </div>
-            ))}
+            )}
         </div>
       </main>
       <Footer />

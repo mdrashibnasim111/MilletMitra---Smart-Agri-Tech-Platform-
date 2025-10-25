@@ -3,3 +3,4 @@
 import './flows/diagnose-crop-flow';
 import './flows/predict-market-price-flow';
 import './flows/get-recommendations-flow';
+import './flows/get-schemes-flow';
