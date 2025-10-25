@@ -12,7 +12,7 @@ const governmentSchemes = [
   {
     title: 'Odisha Millet Mission',
     description: 'Comprehensive support for millet cultivation and promotion in Odisha, fostering sustainable farming practices.',
-    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDv01CuIB5NZ0mVNKwv2ER9FK-6XCOrtvLE4yWHpubJGOwAiz16C1YcWrSRCjJCNfssx3FIQzu2O6AEUrBsmNmKoZedZJPbWjciWcaLitvz7TEuY28QYyZYpRkvkJqWAu_GBpFHSnQQWnqowQY_vXUPGxZI-FiHiELEVpmoq5yUTOlqMDG-4GTJXvj2rNnOAivbjTclzEePlUnCPXspDEXIg2ogLw8c8olH2S_p2v4Gl2gfrbEIEtB9l5m90xq6HIwAQAtcG1Uup9A',
+    imageUrl: 'https://images.unsplash.com/photo-1627923227318-c8631583272e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     imageAlt: 'Vibrant millet field with happy farmers, symbolizing growth and community prosperity',
     tags: ['Subsidy', 'State: Odisha', 'For Farmers'],
     impact: 'Empowering local farmers with better yields and market access, contributing to food security and rural development in the region.',
@@ -21,7 +21,7 @@ const governmentSchemes = [
   {
     title: 'PM Fasal Bima Yojana - Millets',
     description: 'A robust crop insurance scheme for millet farmers, providing financial protection against unforeseen yield losses due to natural calamities.',
-    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCyrSycaEzLkj_iPpLN7jFQcEJULc4YejhgXZ-5YturwfvdMREfBwrTfOBftifJJnIEdoFvo_aEan3_-lsMI64hv-9teo9QW5noCwV1oFZt-ABWnIMiRXQ-VHsSPp-DrWo2uBK0X8rJCavWPottZpAoskWeD2pqsQGYRNWJdKpPReTCzEHgGzVGt7nH-sfSlDBUUMTwcWUgsfZjd3a0X8vP8wZ07JF1nMH42OouM1Z1_qeaJ4GVgJoUC0iJjLOB_lxJmyatAjz0A_s',
+    imageUrl: 'https://images.unsplash.com/photo-1615880798725-797c62d07a5b?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     imageAlt: 'Farmer standing proudly in a resilient millet field, protected by insurance',
     tags: ['Insurance', 'Central', 'For Farmers'],
     impact: 'Securing livelihoods of millet farmers by mitigating risks, ensuring financial stability and encouraging continued cultivation.',
@@ -30,7 +30,7 @@ const governmentSchemes = [
   {
     title: 'Millet Value Chain Development',
     description: 'Comprehensive support for startups and FPOs in millet processing, value addition, and effective marketing strategies.',
-    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuASlZ4574cbIQ_9VQ0egWf56gqrOCnjU8ZhEovH1iyGyFMCffOT8YO2liHDd-aE1zugJqtyQsMvtFQfTrUCW6glZfvIGH3qi-thB-kIj2sVlid-Z_AWB2TEr5mfAJqxsiOj1TgHyDNSATVC7G4VIMkqYzYFlRNwbax0E71RXxRVP5vgMBA3AB9OnbsULdKCbCOGInu1QNriADMlYAgjthfc_etFgciRAmhMBAId2FyHKQ4CoM_hX5WIkugi4YjqbeQCvVVT4KJP4xs',
+    imageUrl: 'https://images.unsplash.com/photo-1518475943484-a8a54a6549a1?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     imageAlt: 'Diverse millet products on a market stall, showcasing innovation and growth for startups',
     tags: ['Training', 'Central', 'For Startups'],
     impact: 'Fostering entrepreneurship and innovation, creating new economic opportunities, and bringing diverse millet products to consumers.',
@@ -111,5 +111,3 @@ export default function GovernmentSchemesPage() {
     </div>
   );
 }
-
-    
