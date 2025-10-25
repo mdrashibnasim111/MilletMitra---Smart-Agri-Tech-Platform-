@@ -46,7 +46,7 @@ export function MobileNav() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-4 text-lg font-medium transition-colors hover:text-foreground/80 text-foreground/60"
+                    className="flex items-center gap-4 text-lg font-medium transition-colors text-primary hover:text-primary/80"
                     >
                     <span className="material-symbols-outlined w-6 text-center">{item.icon}</span>
                     <span>{item.label}</span>
