@@ -29,6 +29,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { withAuth } from '@/components/withAuth';
 import { useUser } from '@/firebase';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const navItems = [
   { href: '/dashboard', label: 'Overview', icon: 'bar_chart' },
@@ -91,6 +92,7 @@ function DashboardHeader() {
         </Button>
       )}
       <div className="ml-auto flex items-center gap-2">
+        <ThemeToggle />
         <Button variant="outline" size="icon" asChild>
           <Link href="/">
             <span className="material-symbols-outlined h-4 w-4">home</span>
