@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, HeartHandshake, Leaf, LineChart, ShoppingCart } from 'lucide-react';
@@ -12,99 +11,19 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TractorIcon } from '@/components/icons';
 import { Header } from '@/components/layout/header';
-import { useLanguage } from '@/context/language-context';
+import { HomeHero } from '@/components/home-hero';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
 
-const originalTexts = {
-  title: 'Connecting Millet Farmers to the Nation',
-  description: 'MilletMitra is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform.',
-};
-
 export default function HomePage() {
-  const { language } = useLanguage();
-  const [translatedTitle, setTranslatedTitle] = useState(originalTexts.title);
-  const [translatedDescription, setTranslatedDescription] = useState(originalTexts.description);
-  const [isTranslating, setIsTranslating] = useState(false);
-
-  useEffect(() => {
-    async function translateText(text: string, targetLang: string) {
-      // Do not call the API if there is no text to translate.
-      if (!text || !text.trim()) return "";
-      
-      if (targetLang === 'en') return text;
-      
-      try {
-        const res = await fetch("https://libretranslate.com/translate", {
-          method: "POST",
-          body: JSON.stringify({ q: text, source: "en", target: targetLang, format: "text" }),
-          headers: { "Content-Type": "application/json" }
-        });
-        if (!res.ok) {
-          // Instead of throwing an error, log it and return original text
-          console.error('Translation API request failed with status:', res.status);
-          return text;
-        }
-        const data = await res.json();
-        return data.translatedText || text;
-      } catch (error) {
-        console.error("Translation failed:", error);
-        return text; // Fallback to original text on error
-      }
-    }
-
-    async function handleLanguageChange() {
-      if (language === 'en') {
-        setTranslatedTitle(originalTexts.title);
-        setTranslatedDescription(originalTexts.description);
-        return;
-      }
-
-      setIsTranslating(true);
-      const [newTitle, newDescription] = await Promise.all([
-        translateText(originalTexts.title, language),
-        translateText(originalTexts.description, language),
-      ]);
-      setTranslatedTitle(newTitle);
-      setTranslatedDescription(newDescription);
-      setIsTranslating(false);
-    }
-
-    handleLanguageChange();
-
-  }, [language]);
-
-
   return (
     <div className="flex flex-col min-h-[100dvh]">
       <Header />
-       <section
-        className="relative h-screen bg-cover bg-center flex flex-col justify-end"
-        style={{
-          backgroundImage: `linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 60%), url("${heroImage?.imageUrl}")`
-        }}
-      >
-        <div className="p-6 text-white flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-3xl font-bold">{isTranslating ? 'Translating...' : translatedTitle}</h1>
-            <p className="text-base text-gray-200">
-              {!isTranslating && translatedDescription}
-            </p>
-          </div>
-          <div className="flex flex-row justify-center gap-4 py-8">
-            <Button asChild className="flex-1 max-w-[180px] h-12 rounded-xl text-base font-bold">
-              <Link href="/products">
-                Explore Products
-              </Link>
-            </Button>
-            <Button asChild variant="secondary" className="flex-1 max-w-[180px] h-12 rounded-xl text-base font-bold bg-white/20 text-white backdrop-blur-sm hover:bg-white/30">
-              <Link href="/join-farmer">
-                Join as a Farmer
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+       <HomeHero
+        imageUrl={heroImage?.imageUrl}
+        title="Connecting Millet Farmers to the Nation"
+        description="MilletMitra is a digital marketplace dedicated to millets, bringing together farmers, producers, and consumers on a single, trusted platform."
+      />
 
       <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
         <div className="container px-4 md:px-6">
