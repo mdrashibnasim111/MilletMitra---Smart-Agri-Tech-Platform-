@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Footer } from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
-import { useParams, useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/cart-context';
 import { Badge } from '@/components/ui/badge';
 import { ThemeToggle } from '@/components/theme-toggle';
