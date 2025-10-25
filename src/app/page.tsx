@@ -11,12 +11,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { roles } from '@/lib/roles';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth, useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
-import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, UserCredential } from 'firebase/auth';
+import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, UserCredential, createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useLanguage } from '@/context/language-context';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
+
+function isEmail(input: string): boolean {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(input);
+}
 
 function OnboardingStepper({ activeStep }: { activeStep: number }) {
     return (
@@ -140,8 +145,7 @@ function OnboardingStep4() {
   const { toast } = useToast();
   
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState<string | undefined>('');
+  const [emailOrPhone, setEmailOrPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreed, setAgreed] = useState(false);
@@ -154,24 +158,22 @@ function OnboardingStep4() {
   const [isLoading, setIsLoading] = useState(false);
   
   const recaptchaContainerRef = useRef<HTMLDivElement>(null);
+  const isPhone = !isEmail(emailOrPhone) && emailOrPhone.length > 5;
+  const isMail = isEmail(emailOrPhone);
 
   const generateRecaptcha = () => {
     if (auth && recaptchaContainerRef.current) {
-        // Ensure the container is empty before rendering
         recaptchaContainerRef.current.innerHTML = '';
-        const recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+        return new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
             'size': 'invisible',
-            'callback': (response: any) => {
-              // reCAPTCHA solved, allow signInWithPhoneNumber.
-            }
+            'callback': () => {},
         });
-        return recaptchaVerifier;
     }
     return null;
   }
 
   const handleSendOtp = async () => {
-    if (!phone || !isValidPhoneNumber(phone)) {
+    if (!emailOrPhone || !isValidPhoneNumber(emailOrPhone)) {
         toast({
             variant: "destructive",
             title: "Invalid Phone Number",
@@ -184,7 +186,7 @@ function OnboardingStep4() {
     try {
         const recaptchaVerifier = generateRecaptcha();
         if (recaptchaVerifier && auth) {
-            const confirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+            const confirmation = await signInWithPhoneNumber(auth, emailOrPhone, recaptchaVerifier);
             setConfirmationResult(confirmation);
             setOtpSent(true);
             toast({
@@ -203,10 +205,69 @@ function OnboardingStep4() {
         setIsLoading(false);
     }
   };
+  
+  const createProfile = (user: any, additionalData: object = {}) => {
+      if (!firestore) return;
+      const userRef = doc(firestore, 'users', user.uid);
+      const profileData = {
+          id: user.uid,
+          name,
+          email: user.email || (isMail ? emailOrPhone : ''),
+          phone: user.phoneNumber || (!isMail ? emailOrPhone : ''),
+          role,
+          language,
+          createdAt: serverTimestamp(),
+          ...additionalData
+      };
 
+      setDoc(userRef, profileData)
+          .then(() => {
+              toast({
+                  title: "Account Created!",
+                  description: "Please sign in to continue.",
+              });
+              router.push('/login'); 
+          })
+          .catch(async (error) => {
+              const permissionError = new FirestorePermissionError({
+                  path: userRef.path,
+                  operation: 'create',
+                  requestResourceData: profileData,
+              });
+              errorEmitter.emit('permission-error', permissionError);
+          });
+  };
+
+  const handlePhoneSignUp = async () => {
+    if (!confirmationResult || !otp) {
+        toast({ variant: "destructive", title: "OTP Required", description: "Please verify your phone number with OTP." });
+        return;
+    }
+    setIsLoading(true);
+    try {
+        const userCredential: UserCredential = await confirmationResult.confirm(otp);
+        createProfile(userCredential.user);
+    } catch (error: any) {
+        toast({ variant: "destructive", title: "Authentication Error", description: error.message });
+    } finally {
+        setIsLoading(false);
+    }
+  }
+
+  const handleEmailSignUp = async () => {
+    setIsLoading(true);
+    try {
+        const userCredential = await createUserWithEmailAndPassword(auth, emailOrPhone, password);
+        createProfile(userCredential.user);
+    } catch (error: any) {
+        toast({ variant: "destructive", title: "Authentication Error", description: error.message });
+    } finally {
+        setIsLoading(false);
+    }
+  };
 
   const handleSignUp = async () => {
-    if (!name || !password || !confirmPassword) {
+    if (!name || !password || !confirmPassword || !emailOrPhone) {
       toast({ variant: "destructive", title: "Missing fields", description: "Please fill out all required fields." });
       return;
     }
@@ -218,55 +279,28 @@ function OnboardingStep4() {
       toast({ variant: "destructive", title: "Terms and Conditions", description: "You must agree to the terms and conditions." });
       return;
     }
-    if (!confirmationResult || !otp) {
-        toast({ variant: "destructive", title: "OTP Required", description: "Please verify your phone number with OTP." });
-        return;
-    }
-
-    setIsLoading(true);
-    try {
-        const userCredential: UserCredential = await confirmationResult.confirm(otp);
-        const user = userCredential.user;
-
-        if (user && firestore) {
-            const userRef = doc(firestore, 'users', user.uid);
-            const profileData = {
-                id: user.uid,
-                name,
-                email, // Email is optional now
-                phone: user.phoneNumber,
-                role,
-                language,
-                createdAt: serverTimestamp(),
-            };
-
-            setDoc(userRef, profileData)
-                .then(() => {
-                    toast({
-                        title: "Account Created!",
-                        description: "Please sign in to continue.",
-                    });
-                    router.push('/login'); 
-                })
-                .catch(async (error) => {
-                    const permissionError = new FirestorePermissionError({
-                        path: userRef.path,
-                        operation: 'create',
-                        requestResourceData: profileData,
-                    });
-                    errorEmitter.emit('permission-error', permissionError);
-                });
-        }
-    } catch (error: any) {
-        toast({
-            variant: "destructive",
-            title: "Authentication Error",
-            description: error.message,
-        });
-    } finally {
-        setIsLoading(false);
+    
+    if (isMail) {
+      handleEmailSignUp();
+    } else if (otpSent) {
+      handlePhoneSignUp();
     }
   };
+
+  const renderPrimaryButton = () => {
+    if (isPhone && !otpSent) {
+        return (
+            <Button type="button" onClick={handleSendOtp} className="w-full text-base font-bold" disabled={isLoading}>
+                {isLoading ? 'Sending...' : 'Send OTP'}
+            </Button>
+        );
+    }
+    return (
+        <Button type="submit" className="w-full text-base font-bold" disabled={isLoading}>
+            {isLoading ? 'Processing...' : 'Sign Up'}
+        </Button>
+    )
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -282,7 +316,7 @@ function OnboardingStep4() {
        <OnboardingStepper activeStep={4} />
       <main className="flex-grow flex flex-col justify-center px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-md mx-auto space-y-6">
-          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); !otpSent ? handleSendOtp() : handleSignUp(); }}>
+          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleSignUp(); }}>
             <div>
               <Label htmlFor="full-name">Full Name</Label>
               <Input
@@ -295,31 +329,31 @@ function OnboardingStep4() {
                 disabled={otpSent}
               />
             </div>
-            <div>
-              <Label htmlFor="email">Email (Optional)</Label>
-              <Input
-                id="email"
-                placeholder="Enter your email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1"
-                disabled={otpSent}
-              />
-            </div>
              <div>
-              <Label htmlFor="phone">Phone Number</Label>
-               <PhoneInput
-                  id="phone"
-                  placeholder="Enter phone number"
-                  value={phone}
-                  onChange={setPhone}
+              <Label htmlFor="emailOrPhone">Email or Phone</Label>
+              {isPhone ? (
+                 <PhoneInput
+                    id="emailOrPhone"
+                    placeholder="Enter phone number"
+                    value={emailOrPhone}
+                    onChange={(value) => setEmailOrPhone(value || '')}
+                    className="mt-1"
+                    defaultCountry="IN"
+                    disabled={otpSent}
+                  />
+              ) : (
+                <Input
+                  id="emailOrPhone"
+                  placeholder="Enter your email or phone"
+                  type="text"
+                  value={emailOrPhone}
+                  onChange={(e) => setEmailOrPhone(e.target.value)}
                   className="mt-1"
-                  defaultCountry="IN"
                   disabled={otpSent}
-              />
+                />
+              )}
             </div>
-            {otpSent && (
+            {otpSent && isPhone && (
                 <div>
                     <Label htmlFor="otp">Enter OTP</Label>
                     <Input
@@ -333,7 +367,8 @@ function OnboardingStep4() {
                     />
                 </div>
             )}
-            {!otpSent && (
+            
+            {(!isPhone || !otpSent) && (
               <>
                  <div>
                     <Label htmlFor="password">Password</Label>
@@ -344,6 +379,7 @@ function OnboardingStep4() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         className="mt-1"
+                        disabled={otpSent}
                     />
                 </div>
                 <div>
@@ -355,6 +391,7 @@ function OnboardingStep4() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         className="mt-1"
+                        disabled={otpSent}
                     />
                 </div>
               </>
@@ -387,9 +424,7 @@ function OnboardingStep4() {
             </div>
             <div ref={recaptchaContainerRef}></div>
             <div>
-              <Button type="submit" className="w-full text-base font-bold" disabled={isLoading}>
-                 {isLoading ? 'Processing...' : (otpSent ? 'Verify & Sign Up' : 'Send OTP')}
-              </Button>
+              {renderPrimaryButton()}
             </div>
           </form>
         </div>
@@ -421,3 +456,5 @@ export default function OnboardingPage() {
       return <OnboardingStep1 />;
   }
 }
+
+    

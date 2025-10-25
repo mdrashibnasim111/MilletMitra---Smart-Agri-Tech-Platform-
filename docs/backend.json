@@ -47,8 +47,7 @@
       "required": [
         "id",
         "role",
-        "name",
-        "phone"
+        "name"
       ]
     },
     "Product": {
@@ -382,3 +381,5 @@
     "reasoning": "The Firestore structure is designed to provide a secure and scalable platform for Shree Anna Connect, prioritizing authorization independence, clarity, and adherence to best practices. The key principle is to denormalize authorization data to avoid costly and insecure `get()` calls in security rules.\n\n1.  **Users (users/{userId}):** Stores user profiles. Roles are directly stored within the user document to avoid needing a separate lookup. This supports simple role-based access control.\n2.  **Products (products/{productId}):** Stores product information. The `sellerId` field links to the user who owns the product. This structure supports listing products and filtering them by seller.  No denormalized data is required as security rules will filter based on `request.auth.uid` and the `sellerId`.\n3.  **User Products (users/{userId}/products/{productId})**: Stores product information related to the product owner. The `sellerId` field links to the user who owns the product. This structure supports listing products and filtering them by seller.  This second product collection is to simplify listing all products owned by a user.\n4.  **Orders (orders/{orderId}):** Stores order information.  Includes `buyerId` and `productId` for linking to users and products. No denormalized data required.\n5.  **User Orders (users/{userId}/orders/{orderId})**: Stores order information related to the user. This collection is to simplify listing all orders by a user.\n6.  **Payments (payments/{paymentId}):** Stores payment information related to orders. Includes `orderId` for linking.\n7.  **Reviews (reviews/{reviewId}):** Stores product reviews. Includes `userId` and `productId`.\n8.  **Product Reviews (products/{productId}/reviews/{reviewId})**: Stores review information related to products. This collection is to simplify listing all reviews for a product.\n\n**Authorization Independence:**\n\n*   User Roles: The user's role (Farmer, Buyer, etc.) is stored directly in the `users` document. This eliminates the need for `get()` calls to a separate roles collection, enabling atomic operations and simpler security rules.\n\n**QAPs (Rules are Not Filters):**\n\n*   Secure List Operations: The structure supports secure `list` operations because each collection maintains a consistent security posture. For example, listing products is secure as only the owner can list products in their private collection (users/{userId}/products/{productId}).  Public listing is supported in `/products` and is secured using rules that validate read access.\n"
   }
 }
+
+    
