@@ -13,7 +13,7 @@ interface HomeHeroProps {
 }
 
 export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
-    const { language } = useLanguage();
+    const { translateText, language } = useLanguage();
     const [originalTexts, setOriginalTexts] = useState({ title, description });
     const [translatedTitle, setTranslatedTitle] = useState(title);
     const [translatedDescription, setTranslatedDescription] = useState(description);
@@ -26,51 +26,34 @@ export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
     }, [title, description]);
 
     useEffect(() => {
-        async function translateText(text: string, sourceLang: string, targetLang: string) {
-            if (!text || !text.trim() || sourceLang === targetLang) return text;
-        
-            try {
-                const res = await fetch("https://libretranslate.com/translate", {
-                method: "POST",
-                body: JSON.stringify({ q: text, source: sourceLang, target: targetLang, format: "text" }),
-                headers: { "Content-Type": "application/json" }
-                });
-                if (!res.ok) {
-                console.error('Translation API request failed with status:', res.status);
-                return text;
-                }
-                const data = await res.json();
-                return data.translatedText || text;
-            } catch (error) {
-                console.error("Translation failed:", error);
-                return text; 
-            }
-        }
-
         async function handleLanguageChange() {
-            if (!originalTexts.title) {
-                return;
-            }
-
-            if (language === 'en') {
+            if (!originalTexts.title || language === 'en') {
                 setTranslatedTitle(originalTexts.title);
                 setTranslatedDescription(originalTexts.description);
                 return;
             }
 
             setIsTranslating(true);
-            const [newTitle, newDescription] = await Promise.all([
-                translateText(originalTexts.title, 'en', language),
-                translateText(originalTexts.description, 'en', language),
-            ]);
-            setTranslatedTitle(newTitle);
-            setTranslatedDescription(newDescription);
-            setIsTranslating(false);
+            try {
+                const [newTitle, newDescription] = await Promise.all([
+                    translateText(originalTexts.title, 'English', language),
+                    translateText(originalTexts.description, 'English', language),
+                ]);
+                setTranslatedTitle(newTitle);
+                setTranslatedDescription(newDescription);
+            } catch (error) {
+                console.error("Translation failed:", error);
+                // Fallback to original text on error
+                setTranslatedTitle(originalTexts.title);
+                setTranslatedDescription(originalTexts.description);
+            } finally {
+                setIsTranslating(false);
+            }
         }
 
         handleLanguageChange();
 
-    }, [language, originalTexts.title, originalTexts.description]);
+    }, [language, originalTexts, translateText]);
 
     return (
         <section

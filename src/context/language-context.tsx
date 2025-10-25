@@ -1,7 +1,8 @@
 
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
+import { translateText as translateTextFlow, TranslateTextInput } from '@/ai/flows/translate-text-flow';
 
 type Language = {
   id: string;
@@ -21,10 +22,24 @@ const languages: Language[] = [
   { id: 'pa', name: 'Punjabi' },
 ];
 
+const languageCodeToName: { [key: string]: string } = {
+    en: 'English',
+    hi: 'Hindi',
+    es: 'Spanish',
+    fr: 'French',
+    de: 'German',
+    mr: 'Marathi',
+    ta: 'Tamil',
+    te: 'Telugu',
+    kn: 'Kannada',
+    pa: 'Punjabi',
+};
+
 interface LanguageContextType {
-  language: string;
+  language: string; // The language code (e.g., 'en', 'hi')
   setLanguage: (language: string) => void;
   languages: Language[];
+  translateText: (text: string, sourceLang: string, targetLangCode: string) => Promise<string>;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -56,9 +71,28 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLanguageState(lang);
   };
 
+  const translateText = useCallback(async (text: string, sourceLang: string, targetLangCode: string): Promise<string> => {
+    if (!text || sourceLang.toLowerCase() === targetLangCode.toLowerCase()) {
+        return text;
+    }
+
+    try {
+        const targetLanguageName = languageCodeToName[targetLangCode] || targetLangCode;
+        const response = await translateTextFlow({
+            text,
+            sourceLanguage: sourceLang,
+            targetLanguage: targetLanguageName
+        });
+        return response.translatedText || text;
+    } catch (error) {
+        console.error("AI translation failed:", error);
+        return text; // Fallback to original text on error
+    }
+  }, []);
+
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, languages }}>
+    <LanguageContext.Provider value={{ language, setLanguage, languages, translateText }}>
       {children}
     </LanguageContext.Provider>
   );
