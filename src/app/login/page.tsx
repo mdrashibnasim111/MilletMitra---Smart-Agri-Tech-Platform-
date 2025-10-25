@@ -47,7 +47,7 @@ export default function LoginPage() {
   const firestore = useFirestore();
 
   const userDocRef = useMemoFirebase(() => {
-    if (!user) return null;
+    if (!user || !firestore) return null;
     return doc(firestore, 'users', user.uid);
   }, [firestore, user]);
 
@@ -96,23 +96,24 @@ export default function LoginPage() {
   };
 
   useEffect(() => {
-    // Wait until the profile is loaded and we have user data.
-    if (!isUserLoading && !isProfileLoading && user && userProfile) {
-      const role = userProfile?.role as string;
-      const roleToPath: Record<string, string> = {
-          'admin': '/dashboard',
-          'farmer_shg': '/home/farmer',
-          'fpo': '/dashboard/fpo',
-          'processor_startup': '/home/processor',
-          'consumer': '/home/consumer'
-      };
-      const path = roleToPath[role] || '/home';
-      router.replace(path);
+    if (isUserLoading || isProfileLoading) {
+        return; 
+    }
+
+    if (user && userProfile) {
+        const role = userProfile?.role as string;
+        const roleToPath: Record<string, string> = {
+            'admin': '/dashboard',
+            'farmer_shg': '/home/farmer',
+            'fpo': '/dashboard/fpo',
+            'processor_startup': '/home/processor',
+            'consumer': '/home/consumer'
+        };
+        const path = roleToPath[role] || '/home';
+        router.replace(path);
     }
   }, [user, userProfile, isUserLoading, isProfileLoading, router]);
 
-
-  // Show a loading screen while we check for user and profile data.
   if (isUserLoading || (user && isProfileLoading)) {
     return (
        <div className="flex items-center justify-center h-screen">
@@ -121,16 +122,13 @@ export default function LoginPage() {
     )
   }
 
-  // If user is loaded and has a profile, they will be redirected by the useEffect.
-  // A loading state here prevents flicker of the login form.
-  if (user && userProfile) {
-      return (
-       <div className="flex items-center justify-center h-screen">
-          <p>Redirecting...</p>
-        </div>
-    )
+  if (user && !userProfile && !isProfileLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <p>Creating your profile, please wait...</p>
+      </div>
+    );
   }
-
 
   return (
     <div className="flex flex-col justify-between min-h-screen">

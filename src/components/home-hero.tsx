@@ -14,11 +14,16 @@ interface HomeHeroProps {
 
 export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
     const { language } = useLanguage();
+    const [originalTexts, setOriginalTexts] = useState({ title, description });
     const [translatedTitle, setTranslatedTitle] = useState(title);
     const [translatedDescription, setTranslatedDescription] = useState(description);
     const [isTranslating, setIsTranslating] = useState(false);
 
-    const originalTexts = { title, description };
+    useEffect(() => {
+        setOriginalTexts({ title, description });
+        setTranslatedTitle(title);
+        setTranslatedDescription(description);
+    }, [title, description]);
 
     useEffect(() => {
         async function translateText(text: string, sourceLang: string, targetLang: string) {
@@ -65,7 +70,6 @@ export function HomeHero({ imageUrl, title, description }: HomeHeroProps) {
 
         handleLanguageChange();
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [language, originalTexts.title, originalTexts.description]);
 
     return (

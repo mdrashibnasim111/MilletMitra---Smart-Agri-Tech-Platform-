@@ -18,9 +18,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Public Sans"', 'sans-serif'],
-        body: ['"Public Sans"', 'sans-serif'],
-        headline: ['"Public Sans"', 'sans-serif'],
+        display: ['Poppins', 'sans-serif'],
+        body: ['"PT Sans"', 'sans-serif'],
+        headline: ['Poppins', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

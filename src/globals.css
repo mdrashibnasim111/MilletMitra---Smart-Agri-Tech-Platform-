@@ -1,0 +1,84 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 100% 98%; /* #FEFDFB */
+    --foreground: 22 28% 21%; /* #41352D */
+    --card: 48 100% 98%;
+    --card-foreground: 22 28% 21%;
+    --popover: 48 100% 98%;
+    --popover-foreground: 22 28% 21%;
+    --primary: 274 61% 55%; /* #8A4DBC */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 46 95% 82%; /* #FDEAAE */
+    --secondary-foreground: 22 28% 21%;
+    --muted: 46 95% 92%;
+    --muted-foreground: 22 28% 41%;
+    --accent: 45 93% 62%; /* #FBC02D */
+    --accent-foreground: 22 28% 21%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 46 95% 87%;
+    --input: 46 95% 92%;
+    --ring: 274 61% 55%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 24 16% 12%; /* #231F1D */
+    --foreground: 40 25% 94%;
+    --card: 24 16% 12%;
+    --card-foreground: 40 25% 94%;
+    --popover: 24 16% 12%;
+    --popover-foreground: 40 25% 94%;
+    --primary: 274 61% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 46 95% 72%;
+    --secondary-foreground: 22 28% 11%;
+    --muted: 24 16% 22%;
+    --muted-foreground: 40 25% 80%;
+    --accent: 45 93% 62%;
+    --accent-foreground: 22 28% 11%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 16% 27%;
+    --input: 24 16% 22%;
+    --ring: 274 61% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+    .PhoneInput {
+        @apply flex items-center;
+    }
+    .PhoneInputInput {
+        @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
+    }
+    .PhoneInputCountry {
+        @apply mr-2;
+    }
+}
+
+@keyframes fill-progress {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+.progress-bar {
+    animation: fill-progress 2.5s ease-in-out forwards;
+}

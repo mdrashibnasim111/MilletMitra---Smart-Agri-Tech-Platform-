@@ -161,7 +161,7 @@ export default function HomePage() {
               <CardContent>
                 <p className="text-sm text-muted-foreground">Buy authentic, healthy millet products directly from the source.</p>
                 <Button variant="link" className="px-0 mt-2" asChild>
-                  <Link href="/?step=4">Start Shopping <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/products">Start Shopping <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>

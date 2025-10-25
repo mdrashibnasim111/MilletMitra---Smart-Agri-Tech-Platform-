@@ -20,7 +20,6 @@ export default function ConfirmationPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // This code runs only on the client
     const savedOrder = localStorage.getItem('lastOrder');
     if (savedOrder) {
         setOrder(JSON.parse(savedOrder));
@@ -113,5 +112,3 @@ export default function ConfirmationPage() {
     </div>
   );
 }
-
-    
