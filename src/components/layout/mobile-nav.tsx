@@ -15,6 +15,7 @@ export function MobileNav() {
     { href: '/products', label: 'Products', guest: true },
     { href: '/translator', label: 'Translator', guest: true },
     { href: '/schemes', label: 'Government Schemes', guest: true },
+    { href: '/ai-suggestions', label: 'AI Suggestions', guest: true },
     { href: '/dashboard', label: 'Dashboard', guest: false },
   ];
 

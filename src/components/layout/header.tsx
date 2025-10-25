@@ -155,6 +155,12 @@ export function Header() {
             >
               Translator
             </Link>
+             <Link
+              href="/ai-suggestions"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              AI Suggestions
+            </Link>
             {user && (
                 <Link
                   href="/dashboard"
