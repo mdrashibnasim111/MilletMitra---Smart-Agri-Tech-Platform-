@@ -134,7 +134,6 @@ function DashboardLayout({
           <DashboardSidebar />
           <SidebarInset>
             <div className="flex flex-col sm:gap-4 sm:py-4">
-              <DashboardHeader />
               <main className="flex-1 p-4 sm:px-6 sm:py-0">{children}</main>
             </div>
           </SidebarInset>
