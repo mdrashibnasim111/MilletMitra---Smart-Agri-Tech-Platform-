@@ -4,10 +4,9 @@ export const roles = [
   { value: 'fpo', label: 'FPO' },
   { value: 'processor_startup', label: 'Processor/Startup' },
   { value: 'consumer', label: 'Consumer' },
-  { value: 'admin', label: 'Admin' },
 ];
 
-export type UserRole = (typeof roles)[number]['value'];
+export type UserRole = (typeof roles)[number]['value'] | 'admin';
 
 export const ROLE_LABELS: Record<UserRole, string> = {
     farmer_shg: 'Farmer/SHG',
