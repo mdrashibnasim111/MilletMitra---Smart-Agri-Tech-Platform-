@@ -8,6 +8,7 @@ import { products } from '@/lib/data';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import { useCart } from '@/context/cart-context';
 import { Badge } from '@/components/ui/badge';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 function ProductsHeader() {
     const router = useRouter();
@@ -34,7 +35,8 @@ function ProductsHeader() {
                 Back
             </Button>
             {title && <h1 className="text-lg font-bold flex-grow text-center">{title}</h1>}
-             <div className="w-20 flex justify-end">
+             <div className="w-auto flex justify-end items-center gap-2">
+                <ThemeToggle />
                 <Button variant="ghost" size="icon" asChild>
                     <Link href="/checkout" className="relative">
                         <span className="material-symbols-outlined h-5 w-5">shopping_cart</span>
