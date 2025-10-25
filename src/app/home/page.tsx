@@ -10,7 +10,7 @@ import { products } from '@/lib/data';
 import { ProductCard } from '@/components/product-card';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Logo, TractorIcon } from '@/components/icons';
+import { TractorIcon } from '@/components/icons';
 import { Header } from '@/components/layout/header';
 import { useLanguage } from '@/context/language-context';
 
