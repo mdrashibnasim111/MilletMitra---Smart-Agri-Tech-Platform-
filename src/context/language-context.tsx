@@ -2,7 +2,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
-import { translateText as translateTextFlow, TranslateTextInput } from '@/ai/flows/translate-text-flow';
+import { translateText as translateTextFlow, translateObject as translateObjectFlow, TranslateTextInput } from '@/ai/flows/translate-text-flow';
 
 type Language = {
   id: string;
@@ -40,6 +40,7 @@ interface LanguageContextType {
   setLanguage: (language: string) => void;
   languages: Language[];
   translateText: (text: string, sourceLang: string, targetLangCode: string) => Promise<string>;
+  translateObject: <T extends object>(obj: T, sourceLang: string, targetLangCode: string) => Promise<T>;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -72,7 +73,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   };
 
   const translateText = useCallback(async (text: string, sourceLang: string, targetLangCode: string): Promise<string> => {
-    if (!text || sourceLang.toLowerCase() === targetLangCode.toLowerCase()) {
+    if (!text || sourceLang.toLowerCase() === languageCodeToName[targetLangCode]?.toLowerCase()) {
         return text;
     }
 
@@ -90,9 +91,32 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const translateObject = useCallback(async <T extends object>(obj: T, sourceLang: string, targetLangCode: string): Promise<T> => {
+    const targetLanguageName = languageCodeToName[targetLangCode];
+    if (!targetLanguageName || sourceLang.toLowerCase() === targetLanguageName.toLowerCase()) {
+        return obj;
+    }
+
+    try {
+        const response = await translateObjectFlow({
+            jsonString: JSON.stringify(obj),
+            sourceLanguage: sourceLang,
+            targetLanguage: targetLanguageName,
+        });
+
+        if (response.translatedJsonString) {
+            return JSON.parse(response.translatedJsonString) as T;
+        }
+        return obj;
+    } catch (error) {
+        console.error("AI object translation failed:", error);
+        return obj; // Fallback to original object on error
+    }
+  }, []);
+
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, languages, translateText }}>
+    <LanguageContext.Provider value={{ language, setLanguage, languages, translateText, translateObject }}>
       {children}
     </LanguageContext.Provider>
   );

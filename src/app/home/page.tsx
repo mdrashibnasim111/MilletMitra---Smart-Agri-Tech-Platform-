@@ -15,8 +15,6 @@ import { Header } from '@/components/layout/header';
 import { HomeHero } from '@/components/home-hero';
 import { useLanguage } from '@/context/language-context';
 
-const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
-
 const originalTexts = {
     sectionWhy: {
         title: "Why MilletMitra?",
@@ -54,7 +52,7 @@ const originalTexts = {
 };
 
 export default function HomePage() {
-  const { language, translateText } = useLanguage();
+  const { language, translateObject } = useLanguage();
   const [translatedTexts, setTranslatedTexts] = useState(originalTexts);
   const [isTranslating, setIsTranslating] = useState(false);
 
@@ -67,15 +65,7 @@ export default function HomePage() {
 
         setIsTranslating(true);
         try {
-            const newTexts = JSON.parse(JSON.stringify(originalTexts));
-
-            for (const sectionKey in newTexts) {
-                const section = (newTexts as any)[sectionKey];
-                for (const key in section) {
-                    section[key] = await translateText(section[key], 'English', language);
-                }
-            }
-            
+            const newTexts = await translateObject(originalTexts, 'English', language);
             setTranslatedTexts(newTexts);
 
         } catch (error) {
@@ -88,8 +78,9 @@ export default function HomePage() {
 
     handleLanguageChange();
 
-  }, [language, translateText]);
+  }, [language, translateObject]);
 
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero_image');
 
   return (
     <div className="flex flex-col min-h-[100dvh]">
