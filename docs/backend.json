@@ -48,7 +48,6 @@
         "id",
         "role",
         "name",
-        "email",
         "phone"
       ]
     },
@@ -233,7 +232,8 @@
     "providers": [
       "password",
       "anonymous",
-      "google.com"
+      "google.com",
+      "phone"
     ]
   },
   "firestore": {

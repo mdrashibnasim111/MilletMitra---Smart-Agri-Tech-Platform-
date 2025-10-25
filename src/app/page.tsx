@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Label } from "@/components/ui/label"
@@ -11,10 +11,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { roles } from '@/lib/roles';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth, useFirestore, errorEmitter, FirestorePermissionError } from '@/firebase';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, UserCredential } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useLanguage } from '@/context/language-context';
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
 
 function OnboardingStepper({ activeStep }: { activeStep: number }) {
     return (
@@ -136,85 +138,133 @@ function OnboardingStep4() {
   const auth = useAuth();
   const firestore = useFirestore();
   const { toast } = useToast();
+  
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState<string | undefined>('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreed, setAgreed] = useState(false);
-  const [role, setRole] = useState<string>('consumer'); // Default role
+  const [role, setRole] = useState<string>('consumer');
   const { language } = useLanguage();
 
+  const [otp, setOtp] = useState('');
+  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
+  const [otpSent, setOtpSent] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  
+  const recaptchaContainerRef = useRef<HTMLDivElement>(null);
+
+  const generateRecaptcha = () => {
+    if (auth && recaptchaContainerRef.current) {
+        // Ensure the container is empty before rendering
+        recaptchaContainerRef.current.innerHTML = '';
+        const recaptchaVerifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+            'size': 'invisible',
+            'callback': (response: any) => {
+              // reCAPTCHA solved, allow signInWithPhoneNumber.
+            }
+        });
+        return recaptchaVerifier;
+    }
+    return null;
+  }
+
+  const handleSendOtp = async () => {
+    if (!phone || !isValidPhoneNumber(phone)) {
+        toast({
+            variant: "destructive",
+            title: "Invalid Phone Number",
+            description: "Please enter a valid phone number.",
+        });
+        return;
+    }
+
+    setIsLoading(true);
+    try {
+        const recaptchaVerifier = generateRecaptcha();
+        if (recaptchaVerifier && auth) {
+            const confirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+            setConfirmationResult(confirmation);
+            setOtpSent(true);
+            toast({
+                title: "OTP Sent!",
+                description: "Please check your phone for the verification code.",
+            });
+        }
+    } catch (error: any) {
+        console.error("Error sending OTP:", error);
+        toast({
+            variant: "destructive",
+            title: "Failed to send OTP",
+            description: error.message,
+        });
+    } finally {
+        setIsLoading(false);
+    }
+  };
+
+
   const handleSignUp = async () => {
-    if (!name || !email || !phone || !password || !confirmPassword) {
-      toast({
-        variant: "destructive",
-        title: "Missing fields",
-        description: "Please fill out all fields.",
-      });
+    if (!name || !password || !confirmPassword) {
+      toast({ variant: "destructive", title: "Missing fields", description: "Please fill out all required fields." });
       return;
     }
     if (password !== confirmPassword) {
-      toast({
-        variant: "destructive",
-        title: "Passwords do not match",
-        description: "Please re-enter your password.",
-      });
+      toast({ variant: "destructive", title: "Passwords do not match", description: "Please re-enter your password." });
       return;
     }
     if (!agreed) {
-      toast({
-        variant: "destructive",
-        title: "Terms and Conditions",
-        description: "You must agree to the terms and conditions.",
-      });
+      toast({ variant: "destructive", title: "Terms and Conditions", description: "You must agree to the terms and conditions." });
       return;
     }
-    
+    if (!confirmationResult || !otp) {
+        toast({ variant: "destructive", title: "OTP Required", description: "Please verify your phone number with OTP." });
+        return;
+    }
+
+    setIsLoading(true);
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
+        const userCredential: UserCredential = await confirmationResult.confirm(otp);
+        const user = userCredential.user;
 
-      if (user && firestore) {
-        const userRef = doc(firestore, 'users', user.uid);
-        const profileData = {
-          id: user.uid,
-          name,
-          email,
-          phone,
-          role,
-          language,
-          createdAt: serverTimestamp(),
-        };
+        if (user && firestore) {
+            const userRef = doc(firestore, 'users', user.uid);
+            const profileData = {
+                id: user.uid,
+                name,
+                email, // Email is optional now
+                phone: user.phoneNumber,
+                role,
+                language,
+                createdAt: serverTimestamp(),
+            };
 
-        // We use a non-blocking setDoc call and handle the success navigation
-        // in a .then() block to ensure the user is only redirected after the
-        // data has been sent to Firestore.
-        setDoc(userRef, profileData)
-          .then(() => {
-            toast({
-              title: "Account Created!",
-              description: "Please sign in to continue.",
-            });
-            // Redirect to login, so the user can sign in and be redirected to the correct dashboard.
-            router.push('/login'); 
-          })
-          .catch(async (error) => {
-             // If the Firestore write fails, we emit a detailed error for debugging.
-            const permissionError = new FirestorePermissionError({
-              path: userRef.path,
-              operation: 'create',
-              requestResourceData: profileData,
-            });
-            errorEmitter.emit('permission-error', permissionError);
-          });
-      }
+            setDoc(userRef, profileData)
+                .then(() => {
+                    toast({
+                        title: "Account Created!",
+                        description: "Please sign in to continue.",
+                    });
+                    router.push('/login'); 
+                })
+                .catch(async (error) => {
+                    const permissionError = new FirestorePermissionError({
+                        path: userRef.path,
+                        operation: 'create',
+                        requestResourceData: profileData,
+                    });
+                    errorEmitter.emit('permission-error', permissionError);
+                });
+        }
     } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Authentication Error",
-        description: error.message,
-      });
+        toast({
+            variant: "destructive",
+            title: "Authentication Error",
+            description: error.message,
+        });
+    } finally {
+        setIsLoading(false);
     }
   };
 
@@ -232,7 +282,7 @@ function OnboardingStep4() {
        <OnboardingStepper activeStep={4} />
       <main className="flex-grow flex flex-col justify-center px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-md mx-auto space-y-6">
-          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleSignUp(); }}>
+          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); !otpSent ? handleSendOtp() : handleSignUp(); }}>
             <div>
               <Label htmlFor="full-name">Full Name</Label>
               <Input
@@ -242,10 +292,11 @@ function OnboardingStep4() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="mt-1"
+                disabled={otpSent}
               />
             </div>
             <div>
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Email (Optional)</Label>
               <Input
                 id="email"
                 placeholder="Enter your email"
@@ -253,44 +304,64 @@ function OnboardingStep4() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-1"
-              />
-            </div>
-            <div>
-              <Label htmlFor="phone">Phone Number</Label>
-              <Input
-                id="phone"
-                placeholder="Enter your phone number"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="mt-1"
-              />
-            </div>
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                placeholder="Enter your password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1"
-              />
-            </div>
-            <div>
-              <Label htmlFor="confirm-password">Confirm Password</Label>
-              <Input
-                id="confirm-password"
-                placeholder="Confirm your password"
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="mt-1"
+                disabled={otpSent}
               />
             </div>
              <div>
+              <Label htmlFor="phone">Phone Number</Label>
+               <PhoneInput
+                  id="phone"
+                  placeholder="Enter phone number"
+                  value={phone}
+                  onChange={setPhone}
+                  className="mt-1"
+                  defaultCountry="IN"
+                  disabled={otpSent}
+              />
+            </div>
+            {otpSent && (
+                <div>
+                    <Label htmlFor="otp">Enter OTP</Label>
+                    <Input
+                        id="otp"
+                        placeholder="Enter the 6-digit code"
+                        type="text"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                        className="mt-1"
+                        maxLength={6}
+                    />
+                </div>
+            )}
+            {!otpSent && (
+              <>
+                 <div>
+                    <Label htmlFor="password">Password</Label>
+                    <Input
+                        id="password"
+                        placeholder="Enter your password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="mt-1"
+                    />
+                </div>
+                <div>
+                    <Label htmlFor="confirm-password">Confirm Password</Label>
+                    <Input
+                        id="confirm-password"
+                        placeholder="Confirm your password"
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className="mt-1"
+                    />
+                </div>
+              </>
+            )}
+             <div>
               <Label htmlFor="role">I am a...</Label>
-              <Select onValueChange={setRole} defaultValue={role}>
+              <Select onValueChange={setRole} defaultValue={role} disabled={otpSent}>
                 <SelectTrigger id="role" className="mt-1">
                   <SelectValue placeholder="Select a role" />
                 </SelectTrigger>
@@ -308,14 +379,16 @@ function OnboardingStep4() {
                 id="terms"
                 checked={agreed}
                 onCheckedChange={(checked) => setAgreed(checked as boolean)}
+                disabled={otpSent}
               />
               <Label htmlFor="terms" className="ml-2 block text-sm">
                 I agree to the <Link href="#" className="font-medium text-primary hover:text-primary/80">Terms and Conditions</Link>
               </Label>
             </div>
+            <div ref={recaptchaContainerRef}></div>
             <div>
-              <Button type="submit" className="w-full text-base font-bold">
-                Sign Up
+              <Button type="submit" className="w-full text-base font-bold" disabled={isLoading}>
+                 {isLoading ? 'Processing...' : (otpSent ? 'Verify & Sign Up' : 'Send OTP')}
               </Button>
             </div>
           </form>
