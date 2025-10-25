@@ -45,13 +45,17 @@ export default function AiSuggestionsPage() {
                 </div>
 
                 <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
-                    <div className="relative flex gap-2 flex-wrap">
-                         <select className="w-full rounded-lg border-border bg-transparent text-foreground focus:ring-primary focus:border-primary text-sm appearance-none pr-8 pl-3 py-2">
-                            <option>Foxtail Millet</option>
-                            <option>Pearl Millet</option>
-                            <option>Finger Millet</option>
-                        </select>
-                        <span className="material-symbols-outlined absolute top-1/2 right-2 -translate-y-1/2 pointer-events-none text-muted-foreground">expand_more</span>
+                    <div className="flex gap-2 flex-wrap items-center">
+                         <Select defaultValue="foxtail">
+                            <SelectTrigger className="w-[180px]">
+                                <SelectValue placeholder="Select Millet" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="foxtail">Foxtail Millet</SelectItem>
+                                <SelectItem value="pearl">Pearl Millet</SelectItem>
+                                <SelectItem value="finger">Finger Millet</SelectItem>
+                            </SelectContent>
+                        </Select>
                         <button className="flex items-center gap-1.5 text-sm font-medium text-primary">
                             <span className="material-symbols-outlined text-base">add</span>
                             <span>Add Millet</span>
