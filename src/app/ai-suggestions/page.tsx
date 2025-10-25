@@ -147,12 +147,6 @@ export default function AiSuggestionsPage() {
                     <SelectItem value="Finger Millet">Finger Millet</SelectItem>
                   </SelectContent>
                 </Select>
-                <Button variant="link" className="p-0 h-auto text-primary">
-                  <span className="material-symbols-outlined text-base">
-                    add
-                  </span>
-                  <span>Add Millet</span>
-                </Button>
               </div>
               <Select value={timeframe} onValueChange={setTimeframe}>
                 <SelectTrigger className="w-auto rounded-lg border-border bg-background text-foreground focus:ring-primary focus:border-primary text-sm py-2">
