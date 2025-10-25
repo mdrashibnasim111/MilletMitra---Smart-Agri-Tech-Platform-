@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
@@ -10,6 +11,9 @@ type Language = {
 const languages: Language[] = [
   { id: 'en', name: 'English' },
   { id: 'hi', name: 'Hindi' },
+  { id: 'es', name: 'Spanish' },
+  { id: 'fr', name: 'French' },
+  { id: 'de', name: 'German' },
   { id: 'mr', name: 'Marathi' },
   { id: 'ta', name: 'Tamil' },
   { id: 'te', name: 'Telugu' },
