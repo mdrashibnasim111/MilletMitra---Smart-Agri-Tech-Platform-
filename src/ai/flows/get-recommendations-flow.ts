@@ -12,13 +12,13 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 // Input Schema
-export const GetRecommendationsInputSchema = z.object({
+const GetRecommendationsInputSchema = z.object({
   userContext: z.string().describe("A brief description of the user's recent activity, interests, or role (e.g., 'A farmer who recently bought pearl millet seeds')."),
 });
 export type GetRecommendationsInput = z.infer<typeof GetRecommendationsInputSchema>;
 
 // Individual Recommendation Schema
-export const RecommendationSchema = z.object({
+const RecommendationSchema = z.object({
     title: z.string().describe("The catchy title of the recommended product or content."),
     description: z.string().describe("A short, compelling one-sentence reason why this is recommended for the user."),
     fullDescription: z.string().describe("A detailed, two-paragraph explanation of the recommendation, providing depth and context."),
@@ -27,7 +27,7 @@ export const RecommendationSchema = z.object({
 export type Recommendation = z.infer<typeof RecommendationSchema>;
 
 // Output Schema
-export const GetRecommendationsOutputSchema = z.object({
+const GetRecommendationsOutputSchema = z.object({
   recommendations: z.array(RecommendationSchema).length(3).describe("A list of exactly 3 personalized recommendations."),
 });
 export type GetRecommendationsOutput = z.infer<typeof GetRecommendationsOutputSchema>;
