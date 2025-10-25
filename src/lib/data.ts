@@ -362,7 +362,7 @@ export const reviews = [
 ];
 
 export const dashboardStats = {
-  totalSales: '₹1,25,430',
+  totalSales: '1,25,430',
   salesChange: '+12.5%',
   newOrders: '215',
   ordersChange: '+5.2%',

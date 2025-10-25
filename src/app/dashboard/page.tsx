@@ -25,7 +25,7 @@ export default function DashboardPage() {
             <span className="material-symbols-outlined h-4 w-4 text-muted-foreground">attach_money</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{dashboardStats.totalSales}</div>
+            <div className="text-2xl font-bold">₹{dashboardStats.totalSales}</div>
             <p className="text-xs text-muted-foreground">
               {dashboardStats.salesChange} from last month
             </p>
