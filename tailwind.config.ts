@@ -24,7 +24,7 @@ export default {
       },
       colors: {
         'background-dark': '#182111',
-        'text-primary': '#5C4833',
+        'text-primary': '#5C4033',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
