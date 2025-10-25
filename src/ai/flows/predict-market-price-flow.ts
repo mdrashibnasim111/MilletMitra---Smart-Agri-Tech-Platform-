@@ -10,12 +10,12 @@
  */
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { format } from 'date-fns';
+import { format, subDays, addDays } from 'date-fns';
 
 // Input Schema
 const PredictMarketPriceInputSchema = z.object({
   milletType: z.string().describe("The type of millet for which to predict the price (e.g., 'Pearl Millet')."),
-  days: z.number().int().positive().describe("The number of days into the future to predict."),
+  days: z.number().int().describe("The number of days into the future (positive) or past (negative) to predict."),
 });
 export type PredictMarketPriceInput = z.infer<typeof PredictMarketPriceInputSchema>;
 
@@ -38,17 +38,17 @@ const marketPricePrompt = ai.definePrompt({
     name: 'marketPricePrompt',
     input: { schema: PredictMarketPriceInputSchema },
     output: { schema: PredictMarketPriceOutputSchema },
-    prompt: `You are an expert agricultural market analyst. Your task is to predict the market price for a given type of millet over a specified number of days.
+    prompt: `You are an expert agricultural market analyst. Your task is to predict the market price for a given type of millet over a specified number of days. If the number of days is positive, you are predicting the future. If it is negative, you are providing historical data.
 
-Generate a series of price predictions. For the output, create a JSON object containing a list of prediction points and a brief analysis.
+Generate a series of price points. For the output, create a JSON object containing a list of prediction points and a brief analysis.
 Each prediction point should have a 'date' and a 'price'. Generate roughly 10-15 data points, evenly spaced throughout the requested period.
 The dates should be formatted as 'MMM d' (e.g., 'Aug 5').
 The prices should fluctuate realistically based on historical trends, seasonality, and market demand for the specified millet.
 
 Millet Type: {{{milletType}}}
-Prediction Period: Next {{{days}}} days.
+Prediction Period: {{{days}}} days from today.
 
-Start the prediction from today's date: ${format(new Date(), 'MMM d, yyyy')}. Base the initial price on realistic current market values for millets in India (e.g., between ₹50 and ₹100 per kg).`,
+Base the price on realistic current market values for millets in India (e.g., between ₹50 and ₹100 per kg). The trend should be logical (e.g., future predictions might show an increase, historical data will show past fluctuations).`,
 });
 
 const predictMarketPriceFlow = ai.defineFlow(
@@ -62,7 +62,14 @@ const predictMarketPriceFlow = ai.defineFlow(
     if (!output) {
       throw new Error("AI model failed to generate price predictions.");
     }
-    return output;
+    // Ensure dates are sorted correctly regardless of past or future
+    const sortedPredictions = output.predictions.sort((a, b) => {
+        const dateA = new Date(a.date + `, ${new Date().getFullYear()}`);
+        const dateB = new Date(b.date + `, ${new Date().getFullYear()}`);
+        return dateA.getTime() - dateB.getTime();
+    });
+    
+    return { ...output, predictions: sortedPredictions };
   }
 );
 

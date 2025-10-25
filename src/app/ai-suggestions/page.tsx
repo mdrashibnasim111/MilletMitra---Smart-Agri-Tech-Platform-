@@ -194,6 +194,10 @@ export default function AiSuggestionsPage() {
                             <SelectItem value="30">Next 30 days</SelectItem>
                             <SelectItem value="90">Next 3 months</SelectItem>
                             <SelectItem value="180">Next 6 months</SelectItem>
+                            <SelectItem value="-1">1 day ago</SelectItem>
+                            <SelectItem value="-7">1 week ago</SelectItem>
+                            <SelectItem value="-30">1 month ago</SelectItem>
+                            <SelectItem value="-180">6 months ago</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
