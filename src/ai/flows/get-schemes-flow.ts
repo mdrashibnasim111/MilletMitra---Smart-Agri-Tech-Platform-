@@ -24,7 +24,7 @@ const SchemeSchema = z.object({
     description: z.string().describe("A concise, one-paragraph summary of the scheme's purpose and benefits."),
     tags: z.array(z.string()).describe("A list of relevant tags (e.g., 'Subsidy', 'Insurance', 'For Farmers', 'Central')."),
     impact: z.string().describe("A short paragraph explaining the real-world impact or significance of the scheme."),
-    link: z.string().describe("A valid, placeholder URL for the scheme details page (e.g., '#')."),
+    link: z.string().url().describe("The valid, official URL for the government scheme's details page."),
 });
 export type Scheme = z.infer<typeof SchemeSchema>;
 
@@ -46,7 +46,7 @@ Generate a list of up to 5 schemes. For each scheme, provide:
 2.  A concise, one-paragraph summary.
 3.  A list of relevant tags (e.g., 'Subsidy', 'Insurance', 'For Farmers', 'Central', 'State: [StateName]').
 4.  A short paragraph explaining the scheme's impact.
-5.  A placeholder '#' for the link URL.
+5.  The official government URL for the scheme's details page. Ensure this is a real and valid URL.
 
 Context:
 - User Filters: {{{json filters}}}
