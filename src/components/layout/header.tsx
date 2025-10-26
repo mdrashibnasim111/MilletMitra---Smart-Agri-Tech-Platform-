@@ -138,12 +138,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center px-2 md:px-8">
-        <MobileNav />
-        <div className="mr-4 hidden md:flex">
-          <Link href="/home" className="mr-6 flex items-center space-x-2">
-            <span className="font-bold font-headline inline-block text-primary">MilletMitra</span>
-          </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
+        <div className="flex items-center">
+            <MobileNav />
+            <Link href="/home" className="ml-2 flex items-center space-x-2">
+              <span className="font-bold font-headline inline-block text-primary">MilletMitra</span>
+            </Link>
+        </div>
+        
+        <nav className="ml-6 hidden md:flex items-center space-x-6 text-sm font-medium">
             <Link
               href="/home"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
@@ -176,14 +178,8 @@ export function Header() {
             >
               Translator
             </Link>
-          </nav>
-        </div>
-        <div className="flex-1 md:hidden">
-          <Link href="/home" className="ml-2 flex items-center space-x-2">
-              <span className="font-bold font-headline inline-block text-primary">MilletMitra</span>
-          </Link>
-        </div>
-
+        </nav>
+        
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
           <DropdownMenu>
@@ -209,6 +205,10 @@ export function Header() {
               )}
               <span className="sr-only">Shopping Cart</span>
           </Button>
+          
+          <div className="md:hidden">
+            {user ? <UserNav /> : null}
+          </div>
 
           <div className="hidden md:flex">
              <UserNav />
