@@ -206,11 +206,7 @@ export function Header() {
               <span className="sr-only">Shopping Cart</span>
           </Button>
           
-          <div className="md:hidden">
-            {user ? <UserNav /> : null}
-          </div>
-
-          <div className="hidden md:flex">
+          <div className="flex">
              <UserNav />
           </div>
 
