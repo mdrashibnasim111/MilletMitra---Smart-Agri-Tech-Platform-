@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Image from 'next/image';
@@ -9,15 +10,25 @@ import { products as allProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/cart-context';
 import { useToast } from '@/hooks/use-toast';
+import { useUser } from '@/firebase';
 
 function ProductVarieties({ category }: { category: string }) {
   const { addToCart } = useCart();
   const { toast } = useToast();
   const router = useRouter();
+  const { user } = useUser();
 
   const varieties = allProducts.filter((p) => p.category === category);
 
   const handleAddToCart = (variety: typeof allProducts[0]) => {
+    if (!user) {
+        toast({
+            title: "Please sign in",
+            description: "You need to be logged in to add items to your cart.",
+            action: <Button onClick={() => router.push('/login')}>Sign In</Button>
+        });
+        return;
+    }
     addToCart(variety);
     toast({
         title: "Added to cart",
@@ -26,6 +37,14 @@ function ProductVarieties({ category }: { category: string }) {
   }
 
   const handleBuyNow = (variety: typeof allProducts[0]) => {
+    if (!user) {
+        toast({
+            title: "Please sign in",
+            description: "You need to be logged in to buy products.",
+            action: <Button onClick={() => router.push('/login')}>Sign In</Button>
+        });
+        return;
+    }
     addToCart(variety);
     router.push('/checkout');
   }
@@ -89,5 +108,3 @@ export default function ProductDetailPage() {
 
   return <ProductVarieties category={product.category} />;
 }
-
-    

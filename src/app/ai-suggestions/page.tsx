@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useRef, ChangeEvent, useEffect } from 'react';
@@ -30,6 +31,8 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
 
 export default function AiSuggestionsPage() {
   const [diagnosisResult, setDiagnosisResult] =
@@ -38,6 +41,8 @@ export default function AiSuggestionsPage() {
   const [isDiagnosing, setIsDiagnosing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const { user } = useUser();
+  const router = useRouter();
 
   const [predictionResult, setPredictionResult] =
     useState<PredictMarketPriceOutput | null>(null);
@@ -70,6 +75,14 @@ export default function AiSuggestionsPage() {
   }, [milletType, timeframe, toast]);
 
   const handleUploadClick = () => {
+    if (!user) {
+        toast({
+            title: "Authentication Required",
+            description: "Please sign in to diagnose your crop.",
+        });
+        router.push('/login');
+        return;
+    }
     fileInputRef.current?.click();
   };
 
@@ -251,8 +264,7 @@ export default function AiSuggestionsPage() {
                     upload_file
                   </span>
                   <p className="text-muted-foreground">
-                    Upload a photo of your millet plant for an instant health
-                    diagnosis.
+                    {user ? "Upload a photo of your millet plant for an instant health diagnosis." : "Sign in to diagnose your crop with an AI assistant."}
                   </p>
                   <input
                     type="file"
@@ -265,7 +277,7 @@ export default function AiSuggestionsPage() {
                     <span className="material-symbols-outlined">
                       add_a_photo
                     </span>
-                    <span>Upload Photo</span>
+                    <span>{user ? "Upload Photo" : "Sign In to Upload"}</span>
                   </Button>
                 </div>
 

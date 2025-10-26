@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useMemo } from 'react';
@@ -19,7 +20,7 @@ export function withAuth(Component: React.ComponentType<any>, allowedRoles?: str
 
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
 
-    const isLoading = isUserLoading || isProfileLoading;
+    const isLoading = isUserLoading || (user && isProfileLoading);
 
     useEffect(() => {
       if (!isLoading && !user) {
@@ -29,19 +30,14 @@ export function withAuth(Component: React.ComponentType<any>, allowedRoles?: str
 
     const userRole = userProfile?.role as string;
     const isAuthorized = useMemo(() => {
-      if (isLoading || !user || !userRole) return false;
-      // Admin can access anything if allowedRoles includes 'admin'
-      if (userRole === 'admin' && allowedRoles?.includes('admin')) return true;
-      // If no specific roles are required, any authenticated user is allowed.
+      if (!user || !userRole) return false;
+      if (userRole === 'admin') return true;
       if (!allowedRoles || allowedRoles.length === 0) return true;
-      // Check if user's role is in the list of allowed roles.
       return allowedRoles.includes(userRole);
-    }, [user, userRole, allowedRoles, isLoading]);
+    }, [user, userRole, allowedRoles]);
 
     useEffect(() => {
       if (!isLoading && user && !isAuthorized) {
-        // If the user is logged in but not authorized for the current page,
-        // redirect them to their designated home page.
         const role = userProfile?.role as string;
          const roleToPath: Record<string, string> = {
             'admin': '/dashboard',

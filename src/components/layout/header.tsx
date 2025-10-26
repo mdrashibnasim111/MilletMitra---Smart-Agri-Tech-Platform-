@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -40,7 +41,7 @@ function UserNav() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      router.push('/');
+      router.push('/home');
     } catch (error) {
       console.error("Error signing out: ", error);
     }
@@ -48,7 +49,9 @@ function UserNav() {
 
   const getDashboardHref = () => {
     if (!userProfile || !userProfile.role) {
-      return "/login";
+      // If profile is not loaded or has no role, default to a safe page.
+      // This can happen briefly during login/logout.
+      return "/home";
     }
     const role = userProfile.role as string;
     const roleToPath: Record<string, string> = {
@@ -61,9 +64,8 @@ function UserNav() {
     return roleToPath[role] || '/home';
   }
 
-
   if (isUserLoading || (user && isProfileLoading)) {
-    return <Skeleton className="h-10 w-10 rounded-full" />;
+    return <Skeleton className="h-10 w-24 rounded-md" />;
   }
   
   if (user && userProfile) {
@@ -105,27 +107,31 @@ function UserNav() {
   }
 
   return (
-    <Button asChild>
-      <Link href="/?step=1">
-        Sign Up
-      </Link>
-    </Button>
+    <div className="flex items-center gap-2">
+        <Button variant="ghost" asChild>
+            <Link href="/login">Sign In</Link>
+        </Button>
+        <Button asChild>
+            <Link href="/home?step=4">Sign Up</Link>
+        </Button>
+    </div>
   )
 }
 
 export function Header() {
   const { user, isUserLoading } = useUser();
+  const router = useRouter();
   const pathname = usePathname();
   const { languages, setLanguage } = useLanguage();
   const { cart } = useCart();
 
 
-  // Determine if the header should be shown at all.
-  const noHeaderPaths = ['/', '/login', '/forgot-password', '/join-farmer'];
-  const showHeader = (user || !noHeaderPaths.includes(pathname)) && !isUserLoading;
-  
-  if (!showHeader) {
-    return null;
+  const handleCartClick = () => {
+    if (!user) {
+        router.push('/login');
+    } else {
+        router.push('/checkout');
+    }
   }
 
   return (
@@ -195,15 +201,12 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/checkout" className="relative">
+          <Button variant="ghost" size="icon" onClick={handleCartClick} className="relative">
               <span className="material-symbols-outlined h-5 w-5">shopping_cart</span>
                {cart.length > 0 && (
                 <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center p-0">{cart.reduce((acc, item) => acc + item.quantity, 0)}</Badge>
               )}
               <span className="sr-only">Shopping Cart</span>
-            </Link>
-
           </Button>
 
           <UserNav />
