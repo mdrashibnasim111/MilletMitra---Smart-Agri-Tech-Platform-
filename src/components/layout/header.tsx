@@ -65,7 +65,7 @@ function UserNav() {
   }
 
   if (isUserLoading || (user && isProfileLoading)) {
-    return <Skeleton className="h-10 w-24 rounded-md" />;
+    return <Skeleton className="h-10 w-10 rounded-full" />;
   }
   
   if (user && userProfile) {
@@ -106,6 +106,7 @@ function UserNav() {
     )
   }
 
+  // For Guest Users
   return (
     <div className="flex items-center gap-2">
         <Button variant="ghost" asChild>
@@ -209,7 +210,9 @@ export function Header() {
               <span className="sr-only">Shopping Cart</span>
           </Button>
 
-          <UserNav />
+          <div className="hidden md:flex">
+             <UserNav />
+          </div>
 
         </div>
       </div>
