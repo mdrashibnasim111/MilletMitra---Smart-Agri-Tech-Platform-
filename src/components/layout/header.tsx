@@ -109,7 +109,7 @@ function UserNav() {
   // For Guest Users
   return (
     <div className="flex items-center gap-2">
-        <Button variant="ghost" asChild>
+        <Button variant="secondary" asChild className="bg-secondary hover:bg-secondary/90">
             <Link href="/login">Sign In</Link>
         </Button>
     </div>
