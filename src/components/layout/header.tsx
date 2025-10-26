@@ -112,9 +112,6 @@ function UserNav() {
         <Button variant="ghost" asChild>
             <Link href="/login">Sign In</Link>
         </Button>
-        <Button asChild>
-            <Link href="/home?step=4">Sign Up</Link>
-        </Button>
     </div>
   )
 }
