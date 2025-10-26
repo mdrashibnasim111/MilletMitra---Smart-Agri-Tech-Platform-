@@ -53,7 +53,7 @@ const originalTexts = {
 
 function FarmingQuests() {
   return (
-    <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
+    <section className="w-full py-12 md:py-24 lg:py-32 bg-new-background">
       <div className="relative flex w-full flex-col items-center justify-start group/design-root overflow-x-hidden">
         <div className="@container w-full max-w-lg">
           <div className="flex flex-col gap-4 px-4 @[480px]:px-0">
