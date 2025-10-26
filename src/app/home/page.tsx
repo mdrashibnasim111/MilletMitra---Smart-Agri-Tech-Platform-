@@ -51,6 +51,72 @@ const originalTexts = {
     },
 };
 
+function FarmingQuests() {
+  return (
+    <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
+      <div className="relative flex w-full flex-col items-center justify-start group/design-root overflow-x-hidden">
+        <div className="@container w-full max-w-lg">
+          <div className="flex flex-col gap-4 px-4 @[480px]:px-0">
+            <div className="relative flex flex-col @[480px]:rounded-xl min-h-[500px] bg-[#141711] overflow-hidden">
+              <div
+                className="bg-cover bg-center flex flex-col justify-end overflow-hidden bg-[#141711] @[480px]:rounded-xl h-[400px]"
+                data-alt="An illustrative, almost cartoon-like depiction of a robot or AI assistant helping a farmer with millets."
+                style={{
+                  backgroundImage:
+                    'linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 25%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlU-K23WOstVOdQLufO3Nc4HRXOg0K99YPH_OD9iIa-nlm8s8QT2j_rO_H-upOxBRJpNH6uiMZWShq1R3DvCQ2xozo--UUunAh9NvHcHyx24i8R9BEmEFtWL6sN82_K-wHvtJddNbuuFS7Yv6j3ligrhQ-IKgv0h1d1yd5HJUWTWZq86pkrunkFrrVD1VbNHYnqttvCCLu7iPZ0OsSt1PsGOSIRnWJiHpCY3PVeegXC9MkoP6CMRmUH41WPg4BdTUUv8IFKPvEE6o")',
+                  backgroundPosition: 'center top',
+                }}
+              >
+                <div className="flex p-6">
+                  <p className="text-white tracking-tight text-4xl font-bold leading-tight">Your Farming Quests</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="relative w-full h-full">
+                  <div className="yield-location absolute left-[15%] top-[50%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-primary/70 rounded-full flex items-center justify-center text-white text-xs font-semibold cursor-pointer z-20 pointer-events-auto transition-transform duration-300 active:scale-95 group/location">
+                    <span className="text-center">Yield Challenge</span>
+                    <div className="absolute inset-0 flex-col items-center justify-center bg-[#2a361e] bg-opacity-90 transition-opacity duration-300 opacity-0 quest-details p-2 text-xs rounded-full scale-0 ease-out">
+                      <Image alt="Mini yield prediction graph" className="w-12 h-12 object-contain" width="48" height="48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR-QMwc_vQFB_AHBVhOnq_jl5oHUCsViXcoG1r1ewK12sEtZnV-bciUrW73BtxOmBmF8hXfiyk3AkCzj8H4WAbcoiGPT1UlO__9PFgFDKk6xr10rIZawzoAguikAh7J7T7uPLCs-00f7jcjJH0oBrCmx5SoRiUiX2kYvRcovMv8_6Ns_yz7CbkAd7Ai7TrruDEjICGw8SyYtWR-hhYZFXg3nO4DdVq0FAolA9fyOUzexF0bbpXLxR4DTjk0wwzZjPRxcJaVjWXFtg" />
+                      <p className="text-white mt-1 text-center">Optimal planting times for maximum yield!</p>
+                    </div>
+                  </div>
+                  <div className="market-location absolute left-[70%] top-[40%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-primary/70 rounded-full flex items-center justify-center text-white text-xs font-semibold cursor-pointer z-20 pointer-events-auto transition-transform duration-300 active:scale-95 group/location">
+                    <span className="text-center">Market Quest</span>
+                    <div className="absolute inset-0 flex-col items-center justify-center bg-[#2a361e] bg-opacity-90 transition-opacity duration-300 opacity-0 quest-details p-2 text-xs rounded-full scale-0 ease-out">
+                      <Image alt="Mini market trend line" className="w-12 h-12 object-contain" width="48" height="48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL_k0wjlxVcnzqrM5pBCqWM72aqD82_UTnOB-GqLobXhjYP2tD55lZ0sdmj06eJ7Xs1oyQqtk5173D14N2_Lmvc6fM5GQLqEVhmXNxdcZ66eR-6HhMok7jth6k0g98aHSVmP41L_VWsl-goZ8U2jkL1wrnqF7i9gxSC55CyOo1DAndUy0tMISCA8Z5_apBNDRO9JxlXXXz4a364vtW5y_dpK9HMzzJahTaOqcx3jBI-Z3wMMpgq4S1nGCT7hT8Lk8ar52Wu3ZeXHI" />
+                      <p className="text-white mt-1 text-center">Predict market shifts for better pricing!</p>
+                    </div>
+                  </div>
+                  <div className="disease-location absolute left-[30%] top-[75%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-primary/70 rounded-full flex items-center justify-center text-white text-xs font-semibold cursor-pointer z-20 pointer-events-auto transition-transform duration-300 active:scale-95 group/location">
+                    <span className="text-center">Disease Dungeon</span>
+                    <div className="absolute inset-0 flex-col items-center justify-center bg-[#2a361e] bg-opacity-90 transition-opacity duration-300 opacity-0 quest-details p-2 text-xs rounded-full scale-0 ease-out">
+                      <Image alt="Mini disease incidence map" className="w-12 h-12 object-contain" width="48" height="48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPR7NcpGJed7VbhMo6MxK0O3Dc8SBv-vEFea5bCWBQMuE5lgY6QT9HnQTBqwHnyzKdFeMRIF7d0Z2Qan9htCU2bEv0iNtH6ThCXzeHKhladgoOJLjzCJnRz7QG7_dtIx29-WuGR6-M6IbqM3cKg6OqWL2g-6zeMsPo3czf28rRNGw8e-TFyUNrpm_a0XNJ_PKaMcQLqyVeFjkoxPbbs3uaOS0BgdI8GljKzXGMnvCkdNmloCG-czhzXTkZgg-vEnG51KSdl4l2Pss" />
+                      <p className="text-white mt-1 text-center">Identify and conquer common millet diseases!</p>
+                    </div>
+                  </div>
+                  <div className="soil-location absolute left-[85%] top-[65%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-primary/70 rounded-full flex items-center justify-center text-white text-xs font-semibold cursor-pointer z-20 pointer-events-auto transition-transform duration-300 active:scale-95 group/location">
+                    <span className="text-center">Soil Health Quest</span>
+                    <div className="absolute inset-0 flex-col items-center justify-center bg-[#2a361e] bg-opacity-90 transition-opacity duration-300 opacity-0 quest-details p-2 text-xs rounded-full scale-0 ease-out">
+                      <Image alt="Mini soil health chart" className="w-12 h-12 object-contain" width="48" height="48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDymHJFSsCqYGm07FursLLKy2eMmLzeh_XPXt9KTJJeLn4d4Oujc-difGNfhDTiz1xQmf8LZhIwwHWFDSfTY_kHaOeIPepseehNWgS4D6uDmXJsi8jL1A2jeBbB8nByYP1fkjZLYPh6YYycxz6Ahj-ef6jpelkb0JMN4Qt0JnQpILWUJFvr8zGPaXUdqgCtEQMWJT_3pia8Abuc43-eFh-DxpsHwsf3HNR2DE1fFaJQR-7kDDJiu-D-D7sz8_VfMCX0n4vI70-6Kn8" />
+                      <p className="text-white mt-1 text-center">Unearth the secrets to nutrient-rich soil!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p className="text-foreground text-base font-normal leading-normal pb-3 pt-1 text-center"> Embark on farming quests! Get AI-powered disease diagnosis from photos, yield prediction based on data, and market trend analysis for better pricing. </p>
+            <div className="flex px-4 py-3 justify-center">
+              <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 flex-1 bg-primary text-background-dark text-base font-bold leading-normal tracking-[0.015em]">
+                <span className="truncate">Start Your Adventure</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const { language, translateObject } = useLanguage();
   const [translatedTexts, setTranslatedTexts] = useState(originalTexts);
@@ -155,6 +221,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FarmingQuests />
 
       <section id="schemes" className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
         <div className="container px-4 md:px-6">

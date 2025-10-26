@@ -68,6 +68,20 @@
     .PhoneInputCountry {
         @apply mr-2;
     }
+
+    .yield-location:hover .quest-details,
+    .market-location:hover .quest-details,
+    .disease-location:hover .quest-details,
+    .soil-location:hover .quest-details {
+      @apply opacity-100 scale-100 flex;
+    }
+
+    .yield-location:hover > span,
+    .market-location:hover > span,
+    .disease-location:hover > span,
+    .soil-location:hover > span {
+      @apply opacity-0;
+    }
 }
 
 @keyframes fill-progress {
